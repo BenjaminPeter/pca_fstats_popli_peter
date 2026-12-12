@@ -1,4 +1,4 @@
-eb13d4a365ac0cc528371fe136baf2bd1899083e244770d9d59ba8992eee8648  ./CITATION.cff
+45cb9b7f85261d85fdb3902eea57856431e7506a1a3c1266d246de31998a9ae4  ./CITATION.cff
 efe58508cfe52d7c733fa685af7f8eaed66e9141437b5da5c2611187e673e133  ./data/aadr_v66p1_HO.md5
 ff664093ea5557519c060d972755390f9bf3ab4cd7c0eba88c25b6ac94d718bf  ./data/README_data.md
 a3fb79e59424852bd9a9cb7650c23c7b521ec7dfbb4ca220b75cc0c04659deaa  ./intermediate/aadr_v66p1/at2/ancxph_v66_at2pw_f2.csv
@@ -10518,12 +10518,12 @@ d206d9c08e90dcec98405e5675de1597eb06fad6ddeadfd21b632dd8d83ff612  ./paper/GENETI
 cc0d3ff0d4be9233de49d5b09f81760d62cb2c4e0b95c61c25735178b84ef099  ./paper/GENETICSturquoise.pdf
 2b2d49612c522f2b79fe6ff88fb07d01966a5b8c08b1ef3bb2b6933483c62c4f  ./paper/gsajnl.cls
 dfe31230bd45ecf617583228fa250c00734b486454b29be97ac84f5a0db52e22  ./paper/main.bbl
-f35fd2be6997db50a7b697840cfa962a9453fc79256f785eb53ec778e4e3d505  ./paper/main.pdf
-57dc09d4eb0351b05bc08cbec628cd8ee03cff31cae832ddcbb5a3191d5618fc  ./paper/main.tex
+d5fdc14a514babb61b03852585ef28de630f781644a57dd4420eec0258b029e3  ./paper/main.pdf
+feebe140fac537a188ebb5c0ba77bdf4f1600dd85d57f109870c32d9a9b234bc  ./paper/main.tex
 a56df77c5ff79362c0f9f018fd09a76a4e30848927790469cf179fee1beb05ee  ./paper/references.bib
 68d7f791eb6dfd93f88105ab2b5ed15f265c67b48176392516fa820127bf1bb5  ./paper/styles/inv.sty
 32a9861070ffdfc117e962e5cf8684354f96f6c0a46a35d71ab0db7b9770459a  ./paper/supplement.bbl
-a0588685a37b55db4722432d1ffc8d45969e96a6df6d02d21060b045c4a1972c  ./paper/supplement.pdf
+82d7f6e5a34ec3a5cf1055fc8c6ef37d5957b26a993826b7febae8df225d3057  ./paper/supplement.pdf
 d077aaf1bb70e93c519b28e9c3dfa5c10e37fddac02329a50443ce5f81981b57  ./paper/supplement.tex
 aa0bde58c249a152043bcc96edc6b10549b2f2fae734842303d9b8601eef82fc  ./pipeline/config/config.yaml
 20f513dbfd42955b5b5683e9f92b32be7fb61c85e66648faf10d84fd2160578f  ./pipeline/config/smoke.yaml
@@ -10674,4 +10674,4 @@ c23668ae0f8408c07d3f8754cb6300cc0a2b141e03c21fa51e0489f561e84c58  ./results/tabl
 ac9447aaf65d668b5191ba172cdb46bd89a883f2d7c489192f965f6000a27c5b  ./results/tables/ploidy_inference_check.csv
 241efd930437fdf2acffb02a10902fc8dfdd6f078075b4fe41f2d260760007b0  ./results/tables/tableS_ancient_groups.csv
 1adfb84833153cd9d9fecdb7c6433e430cb58a1bbd13385a32759c63e6c4171e  ./results/tables/tableS_ancient_groups.tex
-b0c4169812b8a2f37e77c394cc8f44a17d2f0a7a653a2887be370f7da65858c2  ./.zenodo.json
+4f10653be3534a44cf640c93da7fc269f033183065c1ede5aebc264b729f6ff3  ./.zenodo.json

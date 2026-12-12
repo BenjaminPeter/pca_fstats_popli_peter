@@ -117,7 +117,9 @@ In this case, the PCA only describes differences between populations, so that tw
 Probabilistic PCA (PPCA) makes this idea explicit. We think of population
 structure as the differences between population allele frequencies. Each sample
 from the population (i.e. each individual) is a noisy estimator of those allele
-frequencies. Mathematically, this corresponds to decomposing the observed
+frequencies. Thus, we refer to the difference between sample allele frequency and
+population allele frequency as sampling noise.
+Mathematically, this corresponds to decomposing the observed
 covariance matrix into a diagonal matrix corresponding to this sampling noise,
 or within-population variation, and a covariance matrix that models population
 structure.
@@ -627,10 +629,11 @@ Population-aggregated hcPCA and PPCA use the same per-pair site sets. For indivi
 
 \section{Availability of data and materials}
 
-An open-source implementation of our snakemake pipeline to estimate PCA and $F$-statistics, along with a toy example dataset, and the scripts to generate our simulations are available on GitHub \url{https://github.com/benjaminpeter/pca_fstats_paper}. Human Origins data are part of the Allen Ancient DNA Resource version 66.p1 (Harvard Dataverse, doi:10.7910/DVN/FFIDCW, version 14).
+An open-source implementation of our snakemake pipeline to estimate PCA and $F$-statistics, along with a toy example dataset, and the scripts to generate our simulations are available on GitHub \url{https://github.com/BenjaminPeter/pca_fstats_popli_peter}. Human Origins data are part of the Allen Ancient DNA Resource version 66.p1 (Harvard Dataverse, doi:10.7910/DVN/FFIDCW, version 14).
 
 \section{Acknowledgments}
-During the revision of this manuscript, the authors used Claude (Anthropic), via the Claude Science application (versions 0.1.49-0.1.76), to assist with running analysis code (including the Snakemake pipeline that produces all simulations, figures and quoted numbers), generating figures, checking the code and math for accuracy, checking references and cross-references (including in the response to the reviewers). AI was not used for the original study design, the initial analyses or the first version of the manuscript. The authors reviewed and verified all AI-assisted code, results and text, and take full responsibility for the content of the manuscript.
+This project has received funding from the European Research Council (ERC) under the European Union's Horizon 2020 research and innovation programme (grant agreement No. 101042421).
+During the revision of this manuscript, the authors used Claude (Anthropic), via the Claude Science (versions 0.1.49-0.1.76), and Claude Code Application (versions 2.1.330-2.1.346) to assist with running analysis code (including the Snakemake pipeline that produces all simulations, figures and quoted numbers), generating figures, checking the code and math for accuracy, checking references and cross-references (including in the response to the reviewers). AI was not used for the original study design, the initial analyses or the first version of the manuscript. The authors reviewed and verified all AI-assisted code, results and text, and take full responsibility for the content of the manuscript.
 
 \section{Appendix}\label{appendix}
 

@@ -14,7 +14,7 @@ authors:
 version: "1.0"
 date-released: "2026-12-12"
 license: [MIT, CC-BY-4.0]
-repository-code: "https://github.com/benjaminpeter/pca_fstats_paper"
+repository-code: "https://github.com/BenjaminPeter/pca_fstats_popli_peter"
 keywords: [population structure, principal component analysis, F-statistics, ancient DNA, Snakemake]
 preferred-citation:
   type: article
