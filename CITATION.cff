@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this deposit, please cite the paper and the deposit."
+title: "A joint framework for studying population structure using principal component analysis and F-statistics: code, results and data"
+type: dataset
+authors:
+  - family-names: Popli
+    given-names: Divyaratan
+    orcid: "https://orcid.org/0000-0002-0305-6427"
+    affiliation: "Max-Planck Institute for Evolutionary Anthropology, Leipzig, Germany"
+  - family-names: Peter
+    given-names: Benjamin M.
+    orcid: "https://orcid.org/0000-0003-2526-8081"
+    affiliation: "Max-Planck Institute for Evolutionary Anthropology, Leipzig, Germany; University of California, Los Angeles, CA, USA"
+version: "1.0"
+date-released: "2026-12-12"
+license: [MIT, CC-BY-4.0]
+repository-code: "https://github.com/benjaminpeter/pca_fstats_paper"
+keywords: [population structure, principal component analysis, F-statistics, ancient DNA, Snakemake]
+preferred-citation:
+  type: article
+  title: "A joint framework for studying population structure using principal component analysis and F-statistics"
+  authors:
+    - family-names: Popli
+      given-names: Divyaratan
+    - family-names: Peter
+      given-names: Benjamin M.
+  journal: "Genetics"
+  year: 2026
+  notes: "In revision; preprint bioRxiv doi:10.1101/2024.09.25.615036"

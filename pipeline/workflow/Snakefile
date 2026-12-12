@@ -1,0 +1,93 @@
+# Popli & Peter, GENETICS revision: PCA and F-statistics.
+# One workflow that regenerates every figure, table and summary number of the revised manuscript (main Figs 1-6, Supplementary Figs S1-S6,
+# the ancient-groups table) from simulations and the AADR v66.p1 Human Origins release.
+# Run from the repository root:
+#   snakemake -n                                         # dry run, full configuration (config/config.yaml)
+#   snakemake --profile profiles/local                   # full run on one machine
+#   snakemake --profile profiles/local --configfile config/smoke.yaml   # pipeline test at small scale (minutes)
+import hashlib, os
+
+configfile: "config/config.yaml"
+
+W = config["workdir"].rstrip("/")
+OUT = config["outdir"].rstrip("/")
+SC = os.path.join(workflow.basedir, "scripts")          # scripts called from shell rules
+RES = os.path.join(workflow.basedir, "..", "resources")
+SIMC = config["sim"]
+SP0 = SIMC["main_sp"]
+MUS = [str(m) for m in config["mu_list"]]
+MU5 = "0.05"
+assert MU5 in MUS
+RUNS_F4 = list(range(1, config["runs_f4"] + 1))
+RUNS_C = list(range(1, config["runs_complete"] + 1))
+RUNS_PL = list(range(1, config["ploidy_check_runs"] + 1))
+SPS = [str(s) for s in config["divergence"]["sp_list"]]
+RUNS_D = list(range(1, config["divergence"]["runs"] + 1))
+assert str(SP0) in SPS and config["runs_complete"] <= config["divergence"]["runs"]
+GC = config["graphs"]
+Q = config["q"]
+EM = config["em"]
+AADR_ON = bool(config["aadr"]["enabled"])
+
+# ------------------------------------------------------------------ seed scheme (unchanged from the revision runs)
+def seed(stage, *keys):
+    """Seed of every simulation / mask / bootstrap: SHA-256(global_seed|stage|keys) mod 2^31-4 (room for seed+1, seed+2)."""
+    h = hashlib.sha256((str(config["global_seed"]) + "|" + stage + "|" + "|".join(str(k) for k in keys)).encode()).hexdigest()
+    return int(h[:12], 16) % (2 ** 31 - 4)
+
+wildcard_constraints:
+    sp="[0-9]+", mu="[0-9.]+", run="[0-9]+", depth="[0-9]+", k="[0-9]+", gid="[0-9]+", rid="[0-9]+",
+    scen="A|B", mode="pop|ind", panel="we_v66|world_v66|ancx_v66|ancxph_v66|weph_v66"
+
+# ------------------------------------------------------------------ path helpers and replicate sets
+def sim(sp, mu, run): return f"{W}/sim/sp{sp}/mu{mu}/run{run}"
+def gdir(depth, k, gid, rid): return f"{W}/graphs/depth{depth}/k{k}/g{gid}/run{rid}"
+EF = lambda sp, mu, run, name: f"{W}/est/sp{sp}/mu{mu}/run{run}/{name}"
+INP = lambda sp, mu, run: multiext(sim(sp, mu, run) + "/eigen", ".geno", ".ind", ".snp")
+MPRE = lambda sp, mu, run, scen: sim(sp, mu, run) + ("/missing0.5" if scen == "A" else "/missingB") + "/eigen_pop"   # masked EIGENSTRAT prefix
+MASK = lambda sp, mu, run, scen: multiext(MPRE(sp, mu, run, scen), ".geno", ".ind", ".snp")
+MAIN = [(SP0, m, r) for m in MUS for r in RUNS_F4]                    # Supplementary Fig. S2 (missing-data F4 tests)
+DIV = [(s, MU5, r) for s in SPS for r in RUNS_D]                      # Figs 2D and 3 (all time scalings, mu = 0.05)
+COMPLETE = [(SP0, MU5, r) for r in RUNS_C]                            # exact-identity check
+GRAPH_REPS = [(d, k, g, r) for d in GC["depths"] for k in GC["ks"] for g in range(1, GC["n_graphs"] + 1) for r in range(1, GC["n_reps"] + 1)]
+F1 = config["fig1"]
+assert (F1["depth"], F1["k"], F1["gid"], F1["rid"]) in GRAPH_REPS, "the Fig 1 replicate must be one of the random-graph replicates"
+
+include: "rules/simulate.smk"
+include: "rules/estimate.smk"
+include: "rules/test.smk"
+include: "rules/aadr.smk"
+FIGD = OUT + "/figures"
+include: "rules/figures.smk"
+include: "rules/numbers.smk"
+
+FIGS_SIM = ["fig1_framework", "fig2_example_graph", "fig3_f2_vs_pcs", "fig4_random_graphs", "figS1_pcs_methods", "figS2_f4_missing_tests", "figS3_graphs_by_pulse"]
+FIGS_AADR = ["fig5_aadr_modern", "fig6_aadr_ancient", "figS4_aadr_modern_pcs", "figS5_aadr_world", "figS6_aadr_ancient_pcs", "figS8_aadr_ancient_biplots", "figS9_ancient_f3_mds", "figS7_aadr_ancient_pseudohaploid"]
+
+rule all:
+    input:
+        expand(FIGD + "/{f}.{ext}", f=FIGS_SIM + (FIGS_AADR if AADR_ON else []), ext=["pdf", "png"]),
+        [OUT + "/tables/tableS_ancient_groups.tex", OUT + "/tables/aadr"] if AADR_ON else [],
+        OUT + "/tables/equality_hcpca_vs_admixtools2.csv", OUT + "/tables/ploidy_inference_check.csv",
+        OUT + "/numbers.csv",
+        OUT + "/seeds.csv"
+
+rule simulations:
+    """everything except the Human Origins stage"""
+    input: expand(FIGD + "/{f}.pdf", f=FIGS_SIM), OUT + "/seeds.csv"
+
+rule seeds_table:
+    """every seed used by the workflow (stage, keys, seed)"""
+    output: OUT + "/seeds.csv"
+    run:
+        rows = [("global_seed", "", config["global_seed"])]
+        for sp, mu, r in sorted({(str(a), str(b), c) for a, b, c in MAIN + DIV + [(SP0, m, r) for m in MUS for r in RUNS_PL]}):
+            rows.append(("sim", f"sp{sp},mu{mu},run{r}", seed("sim", sp, mu, r)))
+        for sp, mu, r in DIV: rows.append(("maskA", f"sp{sp},mu{mu},run{r}", seed("maskA", sp, mu, r)))
+        for sp, mu, r in sorted({(str(a), str(b), c) for a, b, c in MAIN + DIV}): rows.append(("maskB", f"sp{sp},mu{mu},run{r}", seed("maskB", sp, mu, r)))
+        for d, k, g, r in GRAPH_REPS: rows.append(("graph", f"depth{d},k{k},g{g},run{r}", seed("graph", d, k, g, r)))
+        for s in ("fig2_bootstrap", "fig5_bootstrap", "fig3_jitter"): rows.append((s, "", seed(s)))
+        os.makedirs(os.path.dirname(output[0]), exist_ok=True)
+        with open(output[0], "w") as fh:
+            fh.write("stage,keys,seed\n")
+            for a, b, c in rows: fh.write(f'{a},"{b}",{c}\n')

@@ -1,0 +1,25 @@
+"method","what","k","n","frac","lo","hi","label","family"
+"at2_allsnps","mu = 0: |Z| > 2",4,100,0.04,0.0110044939861882,0.0992571567126599,"ADMIXTOOLS 2, allsnps = TRUE","ADMIXTOOLS 2"
+"at2_maxmiss1","mu = 0: |Z| > 2",6,100,0.06,0.0223348860713164,0.126029934580823,"ADMIXTOOLS 2, maxmiss = 1","ADMIXTOOLS 2 (old setting)"
+"b_pairwise_hcPCA_9","mu = 0: |Z| > 2",5,100,0.05,0.0164318791820521,0.112834911105463,"hcPCA, pairwise, 9 PCs","hcPCA"
+"b_pairwise_hcPCA_all","mu = 0: |Z| > 2",6,100,0.06,0.0223348860713164,0.126029934580823,"hcPCA, pairwise, all PCs","hcPCA"
+"e_obscorr_PPCA_9","mu = 0: |Z| > 2",5,100,0.05,0.0164318791820521,0.112834911105463,"PPCA, 9 PCs
+observed-site corrected","PPCA"
+"f_EM_PPCA9_PPCA_9","mu = 0: |Z| > 2",47,100,0.47,0.369405164194395,0.572418515109955,"PPCA, 9 PCs
+EM imputation (≤ 30 iterations)","PPCA"
+"at2_allsnps","mu = 0.05: Z < -2",37,100,0.37,0.275566579614551,0.472351640551683,"ADMIXTOOLS 2, allsnps = TRUE","ADMIXTOOLS 2"
+"at2_maxmiss1","mu = 0.05: Z < -2",11,100,0.11,0.0562070202854875,0.188301132196443,"ADMIXTOOLS 2, maxmiss = 1","ADMIXTOOLS 2 (old setting)"
+"b_pairwise_hcPCA_9","mu = 0.05: Z < -2",41,100,0.41,0.312619976567571,0.512855796233229,"hcPCA, pairwise, 9 PCs","hcPCA"
+"b_pairwise_hcPCA_all","mu = 0.05: Z < -2",23,100,0.23,0.151731611301048,0.324858732775103,"hcPCA, pairwise, all PCs","hcPCA"
+"e_obscorr_PPCA_9","mu = 0.05: Z < -2",40,100,0.4,0.303294768702877,0.502790849577665,"PPCA, 9 PCs
+observed-site corrected","PPCA"
+"f_EM_PPCA9_PPCA_9","mu = 0.05: Z < -2",84,100,0.84,0.753212402589138,0.905689710026054,"PPCA, 9 PCs
+EM imputation (≤ 30 iterations)","PPCA"
+"at2_allsnps","mu = 0.01: Z < -2",3,100,0.03,0.0062299715383064,0.08517605297428,"ADMIXTOOLS 2, allsnps = TRUE","ADMIXTOOLS 2"
+"at2_maxmiss1","mu = 0.01: Z < -2",1,100,0.01,0.000253146032977421,0.0544593853920806,"ADMIXTOOLS 2, maxmiss = 1","ADMIXTOOLS 2 (old setting)"
+"b_pairwise_hcPCA_9","mu = 0.01: Z < -2",5,100,0.05,0.0164318791820521,0.112834911105463,"hcPCA, pairwise, 9 PCs","hcPCA"
+"b_pairwise_hcPCA_all","mu = 0.01: Z < -2",4,100,0.04,0.0110044939861882,0.0992571567126599,"hcPCA, pairwise, all PCs","hcPCA"
+"e_obscorr_PPCA_9","mu = 0.01: Z < -2",4,100,0.04,0.0110044939861882,0.0992571567126599,"PPCA, 9 PCs
+observed-site corrected","PPCA"
+"f_EM_PPCA9_PPCA_9","mu = 0.01: Z < -2",25,100,0.25,0.168779738099342,0.346552495758808,"PPCA, 9 PCs
+EM imputation (≤ 30 iterations)","PPCA"

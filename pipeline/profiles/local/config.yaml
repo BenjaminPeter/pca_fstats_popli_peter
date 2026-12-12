@@ -1,0 +1,7 @@
+# Local run on one machine (Rainbow: 12 cores, 30 GB RAM). ADMIXTOOLS 2 one replicate at a time (up to ~8-10 GB each).
+cores: 12
+resources: [at2=1, mem_mb=26000]
+rerun-incomplete: true
+keep-going: true
+printshellcmds: true
+latency-wait: 30

@@ -1,0 +1,184 @@
+\documentclass[12pt, letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage[super]{nth}
+\usepackage{hyperref}
+\usepackage{lineno}
+\usepackage[
+singlelinecheck=false
+]{caption}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{csvsimple}
+\usepackage{booktabs}
+\usepackage[section]{placeins}
+\usepackage{longtable}
+\usepackage{natbib}
+
+\title{Supplementary Information: A joint framework for studying population structure using principal component analysis and $F$-statistics}
+\author{Divyaratan Popli, Benjamin M. Peter}
+%\date{5 August 2021}
+\linenumbers
+
+\setlength{\parskip}{1em}
+\setlength{\parindent}{0em}
+
+\newcommand{\BZ}{\mathbf{Z}}
+\newcommand{\BD}{\mathbf{D}}
+\newcommand{\BN}{\mathbf{N}}
+\newcommand{\BH}{\mathbf{H}}
+\newcommand{\Btheta}{\pmb{\theta}}
+
+
+\usepackage{xcolor}
+\providecommand{\red}[1]{{\color{red}#1}}
+\begin{document}
+\maketitle
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\figurename}{Fig.}
+
+\section*{Supplementary Figures}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{figures/supp/figS1_pcs_methods.pdf}
+\caption{Positions of the 104 individuals on the first nine PCs for classical PCA, PPCA ($q=9$) and hcPCA, for the simulation shown in Fig.~2B--C. Percentages are given as in Fig.~2C: for classical PCA, the share of the total variance; for PPCA and hcPCA, the contribution of the PC to $F_{ST}$ (first number; Theory and Methods of the main text) and its share of the population-structure variance captured by the nine PCs (second number). All three methods give nearly identical PCs; classical PCA differs mainly in the variance attributed to each PC, because its total variance includes the sampling noise.}
+\label{fig:pcs_methods}
+\end{figure}
+
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{figures/supp/figS2_f4_missing_tests.pdf}
+\caption{Individual-based $F_4(X_1,X_2;X_3,X_4)$ with missing genotypes under scenario B. \textbf{A}. Difference from the complete-data estimate for the same simulation, pooled over 100 runs per migration rate ($0$, $0.01$, $0.05$). Boxes show medians and interquartile ranges, whiskers extend to 1.5 times that range, and diamonds show means. \textbf{B}. Null fraction with $|Z|>2$; the dashed line is at 0.0455. \textbf{C}. Detections with $Z<-2$ at 5\% (filled) and 1\% (open) migration. Bars in B and C are 95\% binomial confidence intervals. }
+\label{fig:lse_missing}
+\end{figure}
+
+\clearpage
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figures/supp/figS3_graphs_by_pulse.pdf}
+\caption{Random admixture graphs (main text Fig.~4B and C) split by the number of admixture pulses (rows: 0, 1 and 2 pulses; 10 graphs with 10 simulations each per root age). \textbf{A}. $F_2$, $F_3$ and $F_4$ RMSE normalized by the mean true $F_2$, by root age; PCA methods use 4 PCs. \textbf{B}. $F_2$ error relative to ADMIXTOOLS 2 against the number of PCs $q$; the dotted line marks the median hcPCA noise edge. Lines and bands show medians and interquartile ranges over simulations.}
+\label{fig:graphs_by_pulse}
+\end{figure}
+
+\clearpage
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/supp/figS4_aadr_modern_pcs.pdf}
+\caption{Position of each of the 1,133 present-day West Eurasian individuals on the first eight PCs of smartpca, individual-level pairwise hcPCA and PPCA. Percentages are as in Fig.~2C: for smartpca, the share of the total variance; for hcPCA and PPCA, the contribution of the PC to $F_{ST}$ (first number; Methods of the main text) and its share of the population-structure variance captured by the first ten PCs (second number).}
+\label{fig:aadr_modern_pcs}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{figures/supp/figS5_aadr_world.pdf}
+\caption{\textbf{Worldwide Human Origins panel}.  \textbf{A--C}. PC1 against PC2 for smartpca, hcPCA and PPCA, coloured by region. Axis labels give the variance explained by each PC: for smartpca as a percentage of the total variance; for hcPCA and PPCA as the contribution of the PC to $F_{ST}$ (first number) and as a percentage of the population-structure variance captured by the first ten PCs (second number). \textbf{D--F}. Population $F_2$ against ADMIXTOOLS 2: smartpca $F_2$ (D), hcPCA (E) and PPCA (F) with 2, 10 and all PCs (orange, green and blue). $r$ is the Pearson correlation over the 528 population pairs. }
+\label{fig:aadr_world}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/supp/figS6_aadr_ancient_pcs.pdf}
+\caption{Position of each of the 1,928 individuals of the ancient panel on the first eight PCs of smartpca (fitted on the present-day individuals, ancient individuals projected with \texttt{lsqproject}), of individual-level hcPCA with the heterozygosity term estimated from the group allele frequency, and of PPCA fitted on all individuals. Present-day individuals are coloured by region and ancient individuals by the period of their group. smartpca eigenvectors are multiplied by the square root of their eigenvalue, converted to allele-frequency units with the same factor as for the smartpca $F_2$ (Methods of the main text), so that all three methods are shown as PC scores on the same scale. Percentages are given as in Fig.~2C: for smartpca, the share of the total variance; for hcPCA and PPCA, the contribution of the PC to $F_{ST}$ (first number; Methods of the main text) and its share of the population-structure variance captured by the first ten PCs (second number).}
+\label{fig:aadr_ancient_pcs}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{figures/supp/figS7_aadr_ancient_pseudohaploid.pdf}
+\caption{Ancient panel with pseudo-haploid present-day individuals. Same analysis and layout as Fig.~6 of the main text, after replacing every heterozygous genotype of the 1,133 present-day individuals by one randomly chosen allele, so that all 1,928 individuals are pseudo-haploid; ancient individuals and SNPs are unchanged. smartpca was fitted on the pseudo-haploid present-day individuals and the ancient individuals were projected (\texttt{lsqproject}); ADMIXTOOLS 2 $F_2$ was recomputed on the modified panel (r = 0.9995 with the $F_2$ of Fig.~6). PC signs are matched to Fig.~6. hcPCA is essentially unaffected: the scores on the first eight PCs correlate with those of Fig.~6 at $r\geq0.995$, and the $F_2$ correlations with ADMIXTOOLS 2 are unchanged (r = 0.89, 0.96 and 0.99 for 2, 10 and all PCs). $F_{ST}$ summed over all hcPCA PCs decreases from 0.022 to 0.020; the contribution of the first ten PCs is unchanged (0.0155 and 0.0155), so the difference comes from the many small higher PCs. PPCA PCs 1--5 correlate with Fig.~6 at $r\geq0.95$ (higher PCs, with similar eigenvalues, are reordered), $F_{ST}$ (10 PCs) stays at 0.015, and the $F_2$ correlations are unchanged. smartpca is most affected: the share of the total variance of PC1 halves (0.8\% to 0.4\%), PCs 4 and higher change, and the correlation of $F_2$ with ADMIXTOOLS 2 over all pairs falls from 0.62 to 0.52 (2 PCs) and from 0.56 to 0.47 (10 PCs), while it is unchanged among present-day pairs (0.87 and 0.85).}
+\label{fig:aadr_pseudohaploid}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.9\textheight,keepaspectratio]{figures/supp/figS8_aadr_ancient_biplots.pdf}
+\caption{Expanded PCA plots for the ancient panel, with every group shown by its own combination of colour and symbol. \textbf{A}. smartpca fitted on the present-day individuals, ancient individuals projected (\texttt{lsqproject}). \textbf{B}. Individual-level hcPCA with the heterozygosity term estimated from the group allele frequency. \textbf{C}. PPCA ($q=10$) fitted on all individuals.}
+\label{fig:aadr_ancient_biplots}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.6\linewidth,keepaspectratio]{figures/supp/figS9_ancient_f3_mds.pdf}
+\caption{Classical multidimensional scaling (MDS) on $1-f_3$, as commonly used in ancient DNA studies \citep{nakatsuka_ancient_2020,posth_palaeogenomics_2023}, in the ancient panel. Drawn as in Fig.~6: present-day individuals are coloured by region (as in Fig.~5) and ancient individuals are triangles coloured by the median date of their group. For every pair of individuals $i\neq j$ we computed the outgroup statistic $f_3(\mathrm{Mbuti}; i, j)$. The diagonal of the dissimilarity matrix is set to 0. }
+\label{fig:ancient_f3_mds}
+\end{figure}
+
+\begin{longtable}{llrrr}
+\caption{Ancient groups in the expanded Human Origins panel (AADR v66.p1), $n$: individuals used; SNPs: median number of covered Human Origins SNPs per individual (AADR annotation).}\label{tab:ancient}\\
+\toprule
+Group & Country & Median date (BP) & $n$ & SNPs \\
+\midrule
+\endfirsthead
+\toprule
+Group & Country & Median date (BP) & $n$ & SNPs \\
+\midrule
+\endhead
+Serbia\_IronGates\_Mesolithic & Serbia & 8,838 & 15 & 537,865 \\
+Turkey\_N & Turkey & 8,205 & 15 & 492,271 \\
+Ukraine\_N & Ukraine & 7,313 & 15 & 101,258 \\
+Russia\_Samara\_Eneolithic\_Ekaterinovka & Russia & 7,215 & 15 & 463,759 \\
+Austria\_N\_LBK & Austria & 7,100 & 15 & 452,304 \\
+Germany\_DerenburgMeerenstieg2\_N\_LBK & Germany & 7,100 & 15 & 254,846 \\
+Slovakia\_N\_LBK & Slovakia & 7,100 & 15 & 398,539 \\
+Hungary\_MN\_AVK & Hungary & 7,075 & 15 & 364,673 \\
+Russia\_Saratov\_Eneolithic\_Khvalynsk & Russia & 6,782 & 15 & 535,635 \\
+Hungary\_LN\_Tisza & Hungary & 6,600 & 15 & 406,225 \\
+France\_Yonne\_N & France & 6,574 & 15 & 317,642 \\
+Hungary\_LN\_Lengyel & Hungary & 6,550 & 15 & 244,585 \\
+Romania\_C\_Gumelnita & Romania & 6,474 & 15 & 318,883 \\
+Bulgaria\_Varna\_C & Bulgaria & 6,464 & 15 & 255,254 \\
+Hungary\_C\_Bodrogkeresztur & Hungary & 6,100 & 15 & 464,703 \\
+Croatia\_C\_Lasinja & Croatia & 6,050 & 15 & 368,432 \\
+Romania\_C\_Bodrogkeresztur & Romania & 5,900 & 15 & 427,427 \\
+England\_EN\_Megalithic & United Kingdom & 5,575 & 15 & 481,586 \\
+England\_N & United Kingdom & 5,526 & 15 & 338,487 \\
+Czechia\_N & Czechia & 5,521 & 15 & 338,727 \\
+Denmark\_EN & Denmark & 5,485 & 15 & 244,437 \\
+Turkey\_C & Turkey & 5,450 & 15 & 215,065 \\
+Ireland\_MN & Ireland & 5,407 & 15 & 440,796 \\
+Germany\_Niedertiefenbach\_LN\_Wartberg & Germany & 5,150 & 15 & 450,685 \\
+Scotland\_N & United Kingdom & 5,138 & 15 & 502,176 \\
+France\_Occitanie\_Gard\_AvendelaBoucle\_N & France & 5,100 & 15 & 99,369 \\
+Spain\_MLN & Spain & 5,050 & 15 & 156,950 \\
+Sweden\_N & Sweden & 4,955 & 15 & 385,863 \\
+Russia\_Samara\_EBA\_Yamnaya & Russia & 4,924 & 15 & 447,248 \\
+Switzerland\_LN & Switzerland & 4,899 & 15 & 241,192 \\
+Russia\_Kalmykia\_EBA\_Yamnaya & Russia & 4,850 & 15 & 371,654 \\
+Poland\_GlobularAmphora & Poland & 4,747 & 15 & 427,002 \\
+Russia\_MBA\_Caucasus & Russia & 4,686 & 15 & 139,632 \\
+Czechia\_EBA\_CordedWare & Czechia & 4,592 & 15 & 410,788 \\
+Spain\_C & Spain & 4,550 & 15 & 119,062 \\
+Czechia\_BellBeaker & Czechia & 4,194 & 15 & 347,522 \\
+Russia\_MLBA\_Caucasus & Russia & 4,081 & 15 & 171,283 \\
+Greece\_Crete\_HgCharalambos\_EMBA & Greece & 4,050 & 15 & 158,659 \\
+Germany\_Leubingen1\_EBA\_Unetice & Germany & 4,025 & 15 & 311,601 \\
+England\_EBA\_C & United Kingdom & 3,995 & 15 & 385,907 \\
+Czechia\_EBA\_Unetice & Czechia & 3,975 & 15 & 311,382 \\
+Serbia\_EBA\_Maros & Serbia & 3,900 & 15 & 405,579 \\
+Russia\_Chelyabinsk\_MLBA\_Sintashta & Russia & 3,825 & 15 & 169,596 \\
+Spain\_EBA & Spain & 3,825 & 15 & 227,008 \\
+Russia\_Chelyabinsk\_BA & Russia & 3,734 & 15 & 514,770 \\
+Turkey\_MLBA & Turkey & 3,705 & 15 & 371,746 \\
+Spain\_BA & Spain & 3,600 & 15 & 200,875 \\
+Israel\_MLBA & Israel & 3,500 & 15 & 230,337 \\
+Poland\_BA\_Trzciniec & Poland & 3,430 & 15 & 133,257 \\
+England\_MBA & United Kingdom & 3,380 & 15 & 368,987 \\
+Greece\_Crete\_LBA & Greece & 3,225 & 15 & 195,420 \\
+Armenia\_Karashamb\_LBA\_EIA & Armenia & 3,100 & 15 & 464,050 \\
+Croatia\_MLBA & Croatia & 3,100 & 15 & 253,323 \\
+\bottomrule
+\end{longtable}
+
+\clearpage
+
+
+
+\bibliographystyle{genetics}
+\bibliography{references}
+\end{document}

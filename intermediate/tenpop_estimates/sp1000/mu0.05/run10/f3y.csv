@@ -1,0 +1,7 @@
+design,method,q,f3y
+Population-based,classical PCA,9,-0.014354441670904456
+Population-based,hcPCA,9,-0.015987391101905696
+Population-based,PPCA,9,-0.015301963707533183
+Individual-based,classical PCA,9,-0.014757069849863774
+Individual-based,hcPCA,9,-0.01529658690676445
+Individual-based,PPCA,9,-0.015435143679293502

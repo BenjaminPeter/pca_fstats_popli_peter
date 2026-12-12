@@ -1,0 +1,54 @@
+pop,n,median_bp,country,snps_ho,lat,lon
+Armenia_Karashamb_LBA_EIA,15,3100.0,Armenia,464050.0,40.405,44.576389
+Austria_N_LBK,15,7100.0,Austria,452304.0,48.579752,16.46931
+Bulgaria_Varna_C,15,6464.0,Bulgaria,255254.0,43.2131,27.8644
+Croatia_C_Lasinja,15,6050.0,Croatia,368432.0,45.4482,17.6388
+Croatia_MLBA,15,3100.0,Croatia,253323.0,44.8520052,15.4199444
+Czechia_BellBeaker,15,4194.0,Czechia,347522.0,50.1217475,14.3667267
+Czechia_EBA_CordedWare,15,4592.0,Czechia,410788.0,50.365945,14.344968
+Czechia_EBA_Unetice,15,3975.0,Czechia,311382.0,50.119278,15.119066
+Czechia_N,15,5521.0,Czechia,338727.0,50.137677,14.446606
+Denmark_EN,15,5485.0,Denmark,244437.0,55.601,11.576
+England_EBA_C,15,3995.0,United Kingdom,385907.0,51.405327,-1.36
+England_EN_Megalithic,15,5575.0,United Kingdom,481586.0,51.861211,-1.883011
+England_MBA,15,3380.0,United Kingdom,368987.0,52.122402,-0.511365
+England_N,15,5526.0,United Kingdom,338487.0,51.49275,-1.640942
+France_Occitanie_Gard_AvendelaBoucle_N,15,5100.0,France,99369.0,43.52,3.56
+France_Yonne_N,15,6574.0,France,317642.0,47.97,3.56
+Germany_DerenburgMeerenstieg2_N_LBK,15,7100.0,Germany,254846.0,51.87,10.91
+Germany_Leubingen1_EBA_Unetice,15,4025.0,Germany,311601.0,51.190278,11.169722
+Germany_Niedertiefenbach_LN_Wartberg,15,5150.0,Germany,450685.0,50.442,8.136
+Greece_Crete_HgCharalambos_EMBA,15,4050.0,Greece,158659.0,35.17725,25.4411
+Greece_Crete_LBA,15,3225.0,Greece,195420.0,35.5172563,24.0149291
+Hungary_C_Bodrogkeresztur,15,6100.0,Hungary,464703.0,47.816775,21.100547
+Hungary_LN_Lengyel,15,6550.0,Hungary,244585.0,47.671155,19.476136
+Hungary_LN_Tisza,15,6600.0,Hungary,406225.0,47.866493,21.116581
+Hungary_MN_AVK,15,7075.0,Hungary,364673.0,47.846464,21.149429
+Ireland_MN,15,5407.0,Ireland,440796.0,52.985499,-9.111454
+Israel_MLBA,15,3500.0,Israel,230337.0,32.584242,35.185456
+Poland_BA_Trzciniec,15,3430.0,Poland,133257.0,50.465,20.796
+Poland_GlobularAmphora,15,4747.0,Poland,427002.0,50.170137,20.579034
+Romania_C_Bodrogkeresztur,15,5900.0,Romania,427427.0,47.7467,22.395
+Romania_C_Gumelnita,15,6474.0,Romania,318883.0,44.06806,26.15617
+Russia_Chelyabinsk_BA,15,3734.0,Russia,514770.0,52.904,60.126
+Russia_Chelyabinsk_MLBA_Sintashta,15,3825.0,Russia,169596.0,52.816667,60.466667
+Russia_Kalmykia_EBA_Yamnaya,15,4850.0,Russia,371654.0,46.007856,44.797139
+Russia_MBA_Caucasus,15,4686.0,Russia,139632.0,45.379643,42.716199
+Russia_MLBA_Caucasus,15,4081.0,Russia,171283.0,44.848512,42.902567
+Russia_Samara_EBA_Yamnaya,15,4924.0,Russia,447248.0,53.58975,50.675349
+Russia_Samara_Eneolithic_Ekaterinovka,15,7215.0,Russia,463759.0,53.085611,49.465911
+Russia_Saratov_Eneolithic_Khvalynsk,15,6782.0,Russia,535635.0,52.3533695,48.0783667
+Scotland_N,15,5138.0,United Kingdom,502176.0,57.907525,-3.602456
+Serbia_EBA_Maros,15,3900.0,Serbia,405579.0,45.934722,20.404444
+Serbia_IronGates_Mesolithic,15,8838.0,Serbia,537865.0,44.533055,22.04991
+Slovakia_N_LBK,15,7100.0,Slovakia,398539.0,48.283312,18.085484
+Spain_BA,15,3600.0,Spain,200875.0,38.184703,-1.508
+Spain_C,15,4550.0,Spain,119062.0,42.333333,-2.621938
+Spain_EBA,15,3825.0,Spain,227008.0,37.952759,-1.508
+Spain_MLN,15,5050.0,Spain,156950.0,41.4391,-2.2154
+Sweden_N,15,4955.0,Sweden,385863.0,58.1644,13.4547
+Switzerland_LN,15,4899.0,Switzerland,241192.0,47.3122,7.601691
+Turkey_C,15,5450.0,Turkey,215065.0,38.381944,36.444255
+Turkey_MLBA,15,3705.0,Turkey,371746.0,36.23778,36.38472
+Turkey_N,15,8205.0,Turkey,492271.0,40.3037,29.6085
+Ukraine_N,15,7313.0,Ukraine,101258.0,48.123,35.098

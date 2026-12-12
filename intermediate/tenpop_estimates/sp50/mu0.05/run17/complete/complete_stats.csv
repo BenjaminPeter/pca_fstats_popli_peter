@@ -1,0 +1,57 @@
+design,method,q,statistic,value
+Population-based,PPCA,9,"f2(X1,X2)",0.0021174945455267142
+Population-based,PPCA,9,"f2(X3,X4)",0.004161861586682879
+Population-based,PPCA,9,"f2(X2,X3)",0.011098128724151281
+Population-based,PPCA,9,"f2(X1,X4)",0.011516618232738533
+Population-based,PPCA,9,"f3(X1;X3,X4)",0.009403642108743162
+Population-based,PPCA,9,"f3(X4;X1,X2)",0.010211935831240465
+Population-based,PPCA,9,"f4(X1,X3;X2,X4)",0.00816769541234011
+Population-based,hcPCA,9,"f2(X1,X2)",0.0020977929178804516
+Population-based,hcPCA,9,"f2(X3,X4)",0.004045274819568333
+Population-based,hcPCA,9,"f2(X2,X3)",0.011045466112539027
+Population-based,hcPCA,9,"f2(X1,X4)",0.01140336721817443
+Population-based,hcPCA,9,"f3(X1;X3,X4)",0.009357511541297561
+Population-based,hcPCA,9,"f3(X4;X1,X2)",0.010160259346979849
+Population-based,hcPCA,9,"f4(X1,X3;X2,X4)",0.008152882796632337
+Population-based,hcPCA (all PCs),104,"f2(X1,X2)",0.0024114546472249216
+Population-based,hcPCA (all PCs),104,"f2(X3,X4)",0.004129342319197755
+Population-based,hcPCA (all PCs),104,"f2(X2,X3)",0.011158487975531858
+Population-based,hcPCA (all PCs),104,"f2(X1,X4)",0.01167265204466191
+Population-based,hcPCA (all PCs),104,"f3(X1;X3,X4)",0.00953505476867836
+Population-based,hcPCA (all PCs),104,"f3(X4;X1,X2)",0.010214968483802201
+Population-based,hcPCA (all PCs),104,"f4(X1,X3;X2,X4)",0.008145171526885547
+Population-based,classical PCA,9,"f2(X1,X2)",0.004395104112086292
+Population-based,classical PCA,9,"f2(X3,X4)",0.007279841556509253
+Population-based,classical PCA,9,"f2(X2,X3)",0.014094525012181365
+Population-based,classical PCA,9,"f2(X1,X4)",0.014120044783712078
+Population-based,classical PCA,9,"f3(X1;X3,X4)",0.010464985924011573
+Population-based,classical PCA,9,"f3(X4;X1,X2)",0.011695460835490326
+Population-based,classical PCA,9,"f4(X1,X3;X2,X4)",0.008269812063648949
+Individual-based,PPCA,9,"f2(X1,X2)",0.002646262109867051
+Individual-based,PPCA,9,"f2(X3,X4)",0.007174342948616609
+Individual-based,PPCA,9,"f2(X2,X3)",0.01461788357574349
+Individual-based,PPCA,9,"f2(X1,X4)",0.014452872867560335
+Individual-based,PPCA,9,"f3(X1;X3,X4)",0.010637613817709455
+Individual-based,PPCA,9,"f3(X4;X1,X2)",0.012561291100497782
+Individual-based,PPCA,9,"f4(X1,X3;X2,X4)",0.009625075692410081
+Individual-based,hcPCA,9,"f2(X1,X2)",0.0030412263296876463
+Individual-based,hcPCA,9,"f2(X3,X4)",0.007356775054171661
+Individual-based,hcPCA,9,"f2(X2,X3)",0.015457985809861255
+Individual-based,hcPCA,9,"f2(X1,X4)",0.014548181763296988
+Individual-based,hcPCA,9,"f3(X1;X3,X4)",0.01105660688925109
+Individual-based,hcPCA,9,"f3(X4;X1,X2)",0.012389614784657003
+Individual-based,hcPCA,9,"f4(X1,X3;X2,X4)",0.009804083094649467
+Individual-based,hcPCA (all PCs),104,"f2(X1,X2)",0.005187306885585996
+Individual-based,hcPCA (all PCs),104,"f2(X3,X4)",0.00402580121337881
+Individual-based,hcPCA (all PCs),104,"f2(X2,X3)",0.017366201312614127
+Individual-based,hcPCA (all PCs),104,"f2(X1,X4)",0.009596517738334143
+Individual-based,hcPCA (all PCs),104,"f3(X1;X3,X4)",0.00997992737770359
+Individual-based,hcPCA (all PCs),104,"f3(X4;X1,X2)",0.008446288820225911
+Individual-based,hcPCA (all PCs),104,"f4(X1,X3;X2,X4)",0.008874805475991732
+Individual-based,classical PCA,9,"f2(X1,X2)",0.005415644093100434
+Individual-based,classical PCA,9,"f2(X3,X4)",0.01328605615919475
+Individual-based,classical PCA,9,"f2(X2,X3)",0.020240583477780696
+Individual-based,classical PCA,9,"f2(X1,X4)",0.019217259507207124
+Individual-based,classical PCA,9,"f3(X1;X3,X4)",0.0123403994745825
+Individual-based,classical PCA,9,"f3(X4;X1,X2)",0.01520502930130637
+Individual-based,classical PCA,9,"f4(X1,X3;X2,X4)",0.010378071366346317

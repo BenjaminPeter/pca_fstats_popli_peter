@@ -1,0 +1,458 @@
+\begin{thebibliography}{73}
+
+\bibitem[{Agrawal {\em et~al.\/}}(2020){Agrawal, Chiu, Le, Halperin, {\rm and}
+  Sankararaman}]{agrawal_scalable_2020}
+{Agrawal, A., A.~M. Chiu, M.~Le, E.~Halperin, {\rm and} S.~Sankararaman}, 2020
+  Scalable probabilistic {PCA} for large-scale genetic variation data. PLOS
+  Genetics {\bf 16}: e1008773, Publisher: Public Library of Science.
+
+\bibitem[{Alexander {\em et~al.\/}}(2009){Alexander, Novembre, {\rm and}
+  Lange}]{alexander_fast_2009}
+{Alexander, D.~H., J.~Novembre, {\rm and} K.~Lange}, 2009 Fast model-based
+  estimation of ancestry in unrelated individuals. Genome Research {\bf 19}:
+  1655--1664.
+
+\bibitem[{Allendorf}(2017)]{allendorf_genetics_2017}
+{Allendorf, F.~W.}, 2017 Genetics and the conservation of natural populations:
+  allozymes to genomes. Molecular Ecology {\bf 26}: 420--430, \_eprint:
+  https://onlinelibrary.wiley.com/doi/pdf/10.1111/mec.13948.
+
+\bibitem[{Baumdicker {\em et~al.\/}}(2022){Baumdicker, Bisschop, Goldstein,
+  Gower, Ragsdale, Tsambos, Zhu, Eldon, Ellerman, Galloway, Gladstein, Gorjanc,
+  Guo, Jeffery, Kretzschumar, Lohse, Matschiner, Nelson, Pope, Quinto-Cortés,
+  Rodrigues, Saunack, Sellinger, Thornton, van Kemenade, Wohns, Wong, Gravel,
+  Kern, Koskela, Ralph, {\rm and} Kelleher}]{baumdicker_efficient_2022}
+{Baumdicker, F., G.~Bisschop, D.~Goldstein, G.~Gower, A.~P. Ragsdale, {\em
+  et~al.\/}}, 2022 Efficient ancestry and mutation simulation with msprime 1.0.
+  Genetics {\bf 220}: iyab229.
+
+\bibitem[{Bhatia {\em et~al.\/}}(2013){Bhatia, Patterson, Sankararaman, {\rm
+  and} Price}]{bhatia_estimating_2013}
+{Bhatia, G., N.~Patterson, S.~Sankararaman, {\rm and} A.~L. Price}, 2013
+  Estimating and interpreting {$F_{ST}$}: the impact of rare variants. Genome
+  Research {\bf 23}: 1514--1521.
+
+\bibitem[{Cabreros {\rm and} Storey}(2019)]{cabreros_likelihood-free_2019}
+{Cabreros, I. {\rm and} J.~D. Storey}, 2019 A {Likelihood}-{Free} {Estimator}
+  of {Population} {Structure} {Bridging} {Admixture} {Models} and {Principal}
+  {Components} {Analysis}. Genetics {\bf 212}: 1009--1029.
+
+\bibitem[{Cavalli-Sforza {\rm and} Cavalli-Sforza}(1995)]{sforza_great_1995}
+{Cavalli-Sforza, L.~L. {\rm and} F.~Cavalli-Sforza}, 1995 {\em The Great Human
+  Diasporas: The History of Diversity and Evolution\/}. Addison-Wesley,
+  Reading, MA.
+
+\bibitem[{Cavalli-Sforza {\em et~al.\/}}(1994){Cavalli-Sforza, Menozzi, {\rm
+  and} Piazza}]{l_l_cavalli-sforza_history_1996}
+{Cavalli-Sforza, L.~L., P.~Menozzi, {\rm and} A.~Piazza}, 1994 {\em The History
+  and Geography of Human Genes\/}. Princeton University Press, Princeton, NJ.
+
+\bibitem[{Cavalli-Sforza {\rm and} Piazza}(1975)]{cavalli-sforza_analysis_1975}
+{Cavalli-Sforza, L.~L. {\rm and} A.~Piazza}, 1975 Analysis of evolution:
+  evolutionary rates, independence and treeness. Theoretical Population Biology
+  {\bf 8}: 127--165.
+
+\bibitem[{Charlesworth}(2009)]{charlesworth_effective_2009}
+{Charlesworth, B.}, 2009 Effective population size and patterns of molecular
+  evolution and variation. Nature Reviews Genetics {\bf 10}: 195--205,
+  Publisher: Nature Publishing Group.
+
+\bibitem[{Chen {\rm and} Storey}(2015)]{chen_consistent_2015}
+{Chen, X. {\rm and} J.~D. Storey}, 2015 Consistent estimation of
+  low-dimensional latent structure in high-dimensional data. arXiv:1510.03497.
+
+\bibitem[{DeGiorgio {\rm and} Rosenberg}(2013)]{degiorgio_geographic_2013}
+{DeGiorgio, M. {\rm and} N.~A. Rosenberg}, 2013 Geographic {Sampling} {Scheme}
+  as a {Determinant} of the {Major} {Axis} of {Genetic} {Variation} in
+  {Principal} {Components} {Analysis}. Molecular Biology and Evolution {\bf
+  30}: 480--488.
+
+\bibitem[{Durand {\em et~al.\/}}(2011){Durand, Patterson, Reich, {\rm and}
+  Slatkin}]{durand_testing_2011}
+{Durand, E.~Y., N.~Patterson, D.~Reich, {\rm and} M.~Slatkin}, 2011 Testing for
+  ancient admixture between closely related populations. Molecular Biology and
+  Evolution {\bf 28}: 2239--2252.
+
+\bibitem[{Elhaik}(2022)]{elhaik_principal_2022}
+{Elhaik, E.}, 2022 Principal {Component} {Analyses} ({PCA})-based findings in
+  population genetic studies are highly biased and must be reevaluated.
+  Scientific Reports {\bf 12}: 14683.
+
+\bibitem[{Ellegren {\rm and} Galtier}(2016)]{ellegren_determinants_2016}
+{Ellegren, H. {\rm and} N.~Galtier}, 2016 Determinants of genetic diversity.
+  Nature Reviews Genetics {\bf 17}: 422--433, Publisher: Nature Publishing
+  Group.
+
+\bibitem[{Engelhardt {\rm and} Stephens}(2010)]{engelhardt_analysis_2010}
+{Engelhardt, B.~E. {\rm and} M.~Stephens}, 2010 Analysis of {Population}
+  {Structure}: {A} {Unifying} {Framework} and {Novel} {Methods} {Based} on
+  {Sparse} {Factor} {Analysis}. PLOS Genetics {\bf 6}: e1001117, Publisher:
+  Public Library of Science.
+
+\bibitem[{Excoffier {\rm and} Foll}(2011)]{excoffier_fastsimcoal_2011}
+{Excoffier, L. {\rm and} M.~Foll}, 2011 fastsimcoal: a continuous-time
+  coalescent simulator of genomic diversity under arbitrarily complex
+  evolutionary scenarios. Bioinformatics {\bf 27}: 1332--1334.
+
+\bibitem[{Felsenstein}(1973)]{felsenstein_maximum-likelihood_1973}
+{Felsenstein, J.}, 1973 Maximum-likelihood estimation of evolutionary trees
+  from continuous characters. American Journal of Human Genetics {\bf 25}:
+  471--492.
+
+\bibitem[{Flegontova {\em et~al.\/}}(2025){Flegontova, I{\c{s}}{\i}ldak,
+  Y{\"u}nc{\"u}, Williams, Huber, Ko{\v{c}}{\'i}, Vyazov, Changmai, {\rm and}
+  Flegontov}]{flegontova_performance_2025}
+{Flegontova, O., U.~I{\c{s}}{\i}ldak, E.~Y{\"u}nc{\"u}, M.~P. Williams, C.~D.
+  Huber, {\em et~al.\/}}, 2025 Performance of {qpAdm}-based screens for genetic
+  admixture on graph-shaped histories and stepping stone landscapes. Genetics
+  {\bf 230}: iyaf047.
+
+\bibitem[{Gopalan {\em et~al.\/}}(2016){Gopalan, Hao, Blei, {\rm and}
+  Storey}]{gopalan_scaling_2016}
+{Gopalan, P., W.~Hao, D.~M. Blei, {\rm and} J.~D. Storey}, 2016 Scaling
+  probabilistic models of genetic variation to millions of humans. Nature
+  Genetics {\bf 48}: 1587--1590, Number: 12 Publisher: Nature Publishing Group.
+
+\bibitem[{Gower}(1966)]{gower_distance_1966}
+{Gower, J.~C.}, 1966 Some {Distance} {Properties} of {Latent} {Root} and
+  {Vector} {Methods} {Used} in {Multivariate} {Analysis}. Biometrika {\bf 53}:
+  325--338, Publisher: [Oxford University Press, Biometrika Trust].
+
+\bibitem[{Green {\em et~al.\/}}(2010){Green, Krause, Briggs, Maricic, Stenzel,
+  Kircher, Patterson, Li, Zhai, Fritz, Hansen, Durand, Malaspinas, Jensen,
+  Marques-Bonet, Alkan, Prüfer, Meyer, Burbano, Good, Schultz, Aximu-Petri,
+  Butthof, Höber, Höffner, Siegemund, Weihmann, Nusbaum, Lander, Russ, Novod,
+  Affourtit, Egholm, Verna, Rudan, Brajkovic, Kucan, Gušic, Doronichev,
+  Golovanova, Lalueza-Fox, de~la Rasilla, Fortea, Rosas, Schmitz, Johnson,
+  Eichler, Falush, Birney, Mullikin, Slatkin, Nielsen, Kelso, Lachmann, Reich,
+  {\rm and} Pääbo}]{green_draft_2010}
+{Green, R.~E., J.~Krause, A.~W. Briggs, T.~Maricic, U.~Stenzel, {\em
+  et~al.\/}}, 2010 A {Draft} {Sequence} of the {Neandertal} {Genome}. Science
+  {\bf 328}: 710--722.
+
+\bibitem[{Gutenkunst {\em et~al.\/}}(2009){Gutenkunst, Hernandez, Williamson,
+  {\rm and} Bustamante}]{gutenkunst_inferring_2009}
+{Gutenkunst, R.~N., R.~D. Hernandez, S.~H. Williamson, {\rm and} C.~D.
+  Bustamante}, 2009 Inferring the {Joint} {Demographic} {History} of {Multiple}
+  {Populations} from {Multidimensional} {SNP} {Frequency} {Data}. PLOS Genetics
+  {\bf 5}: e1000695, Publisher: Public Library of Science.
+
+\bibitem[{Haak {\em et~al.\/}}(2015){Haak, Lazaridis, Patterson, Rohland,
+  Mallick, Llamas, Brandt, Nordenfelt, Harney, Stewardson, Fu, Mittnik,
+  Bánffy, Economou, Francken, Friederich, Pena, Hallgren, Khartanovich,
+  Khokhlov, Kunst, Kuznetsov, Meller, Mochalov, Moiseyev, Nicklisch, Pichler,
+  Risch, Rojo~Guerra, Roth, Szécsényi-Nagy, Wahl, Meyer, Krause, Brown,
+  Anthony, Cooper, Alt, {\rm and} Reich}]{haak_massive_2015}
+{Haak, W., I.~Lazaridis, N.~Patterson, N.~Rohland, S.~Mallick, {\em et~al.\/}},
+  2015 Massive migration from the steppe was a source for {Indo}-{European}
+  languages in {Europe}. Nature {\bf 522}: 207--211.
+
+\bibitem[{Hellenthal {\em et~al.\/}}(2014){Hellenthal, Busby, Band, Wilson,
+  Capelli, Falush, {\rm and} Myers}]{hellenthal_genetic_2014}
+{Hellenthal, G., G.~B. Busby, G.~Band, J.~F. Wilson, C.~Capelli, {\em
+  et~al.\/}}, 2014 A genetic atlas of human admixture history. Science {\bf
+  343}: 747--751.
+
+\bibitem[{Hudson {\em et~al.\/}}(1992){Hudson, Slatkin, {\rm and}
+  Maddison}]{hudson_estimation_1992}
+{Hudson, R.~R., M.~Slatkin, {\rm and} W.~P. Maddison}, 1992 Estimation of
+  levels of gene flow from {DNA} sequence data. Genetics {\bf 132}: 583--589.
+
+\bibitem[{Jay {\em et~al.\/}}(2013){Jay, Sjödin, Jakobsson, {\rm and}
+  Blum}]{jay_anisotropic_2013}
+{Jay, F., P.~Sjödin, M.~Jakobsson, {\rm and} M.~G. Blum}, 2013 Anisotropic
+  {Isolation} by {Distance}: {The} {Main} {Orientations} of {Human} {Genetic}
+  {Differentiation}. Molecular Biology and Evolution {\bf 30}: 513--525.
+
+\bibitem[{Kamm {\em et~al.\/}}(2020){Kamm, Terhorst, Durbin, {\rm and}
+  Song}]{kamm_efficiently_2020}
+{Kamm, J., J.~Terhorst, R.~Durbin, {\rm and} Y.~S. Song}, 2020 Efficiently
+  {Inferring} the {Demographic} {History} of {Many} {Populations} {With}
+  {Allele} {Count} {Data}. Journal of the American Statistical Association {\bf
+  115}: 1472--1487, Publisher: Taylor \& Francis \_eprint:
+  https://doi.org/10.1080/01621459.2019.1635482.
+
+\bibitem[{Kelleher {\em et~al.\/}}(2019){Kelleher, Wong, Wohns, Fadil, Albers,
+  {\rm and} McVean}]{kelleher_inferring_2019}
+{Kelleher, J., Y.~Wong, A.~W. Wohns, C.~Fadil, P.~K. Albers, {\em et~al.\/}},
+  2019 Inferring whole-genome histories in large population datasets. Nature
+  Genetics {\bf 51}: 1330--1338.
+
+\bibitem[{Kunsch}(1989)]{kunsch_jackknife_1989}
+{Kunsch, H.~R.}, 1989 The {Jackknife} and the {Bootstrap} for {General}
+  {Stationary} {Observations}. The Annals of Statistics {\bf 17}: 1217--1241,
+  Publisher: Institute of Mathematical Statistics.
+
+\bibitem[{Lawson {\em et~al.\/}}(2012){Lawson, Hellenthal, Myers, {\rm and}
+  Falush}]{lawson_inference_2012}
+{Lawson, D.~J., G.~Hellenthal, S.~Myers, {\rm and} D.~Falush}, 2012 Inference
+  of {Population} {Structure} using {Dense} {Haplotype} {Data}. PLoS Genetics
+  {\bf 8}: e1002453.
+
+\bibitem[{Lazaridis {\em et~al.\/}}(2014){Lazaridis, Patterson, Mittnik,
+  Renaud, Mallick, Kirsanow, Sudmant, Schraiber, Castellano, Lipson, Berger,
+  Economou, Bollongino, Fu, Bos, Nordenfelt, Li, de~Filippo, Prüfer, Sawyer,
+  Posth, Haak, Hallgren, Fornander, Rohland, Delsate, Francken, Guinet, Wahl,
+  Ayodo, Babiker, Bailliet, Balanovska, Balanovsky, Barrantes, Bedoya, Ben-Ami,
+  Bene, Berrada, Bravi, Brisighelli, Busby, Cali, Churnosov, Cole, Corach,
+  Damba, van Driem, Dryomov, Dugoujon, Fedorova, Gallego~Romero, Gubina,
+  Hammer, Henn, Hervig, Hodoglugil, Jha, Karachanak-Yankova, Khusainova,
+  Khusnutdinova, Kittles, Kivisild, Klitz, Kučinskas, Kushniarevich, Laredj,
+  Litvinov, Loukidis, Mahley, Melegh, Metspalu, Molina, Mountain,
+  Näkkäläjärvi, Nesheva, Nyambo, Osipova, Parik, Platonov, Posukh, Romano,
+  Rothhammer, Rudan, Ruizbakiev, Sahakyan, Sajantila, Salas, Starikovskaya,
+  Tarekegn, Toncheva, Turdikulova, Uktveryte, Utevska, Vasquez, Villena,
+  Voevoda, Winkler, Yepiskoposyan, Zalloua, Zemunik, Cooper, Capelli, Thomas,
+  Ruiz-Linares, Tishkoff, Singh, Thangaraj, Villems, Comas, Sukernik, Metspalu,
+  Meyer, Eichler, Burger, Slatkin, Pääbo, Kelso, Reich, {\rm and}
+  Krause}]{lazaridis_ancient_2014}
+{Lazaridis, I., N.~Patterson, A.~Mittnik, G.~Renaud, S.~Mallick, {\em
+  et~al.\/}}, 2014 Ancient human genomes suggest three ancestral populations
+  for present-day {Europeans}. Nature {\bf 513}: 409--413, Number: 7518
+  Publisher: Nature Publishing Group.
+
+\bibitem[{Lenormand}(2002)]{lenormand_gene_2002}
+{Lenormand, T.}, 2002 Gene flow and the limits to natural selection. Trends in
+  Ecology \& Evolution {\bf 17}: 183--189.
+
+\bibitem[{Lewontin}(1972)]{lewontin_apportionment_1972}
+{Lewontin, R.~C.}, 1972 The {Apportionment} of {Human} {Diversity}. In {\em
+  Evolutionary {Biology}: {Volume} 6\/}, edited by T.~Dobzhansky, M.~K. Hecht,
+  {\rm and} W.~C. Steere, pp. 381--398, Springer US, New York, NY.
+
+\bibitem[{Maier {\em et~al.\/}}(2023){Maier, Flegontov, Flegontova,
+  I{\c{s}}{\i}ldak, Changmai, {\rm and} Reich}]{maier_limits_2022}
+{Maier, R., P.~Flegontov, O.~Flegontova, U.~I{\c{s}}{\i}ldak, P.~Changmai, {\em
+  et~al.\/}}, 2023 On the limits of fitting complex models of population
+  history to f-statistics. eLife {\bf 12}: e85492.
+
+\bibitem[{Mallick {\em et~al.\/}}(2024){Mallick, Micco, Mah, Ringbauer,
+  Lazaridis, Olalde, Patterson, {\rm and} Reich}]{mallick_allen_2024}
+{Mallick, S., A.~Micco, M.~Mah, H.~Ringbauer, I.~Lazaridis, {\em et~al.\/}},
+  2024 The {Allen Ancient DNA Resource} ({AADR}) a curated compendium of
+  ancient human genomes. Scientific Data {\bf 11}: 182.
+
+\bibitem[{Mathieson {\rm and} Scally}(2020)]{mathieson_what_2020}
+{Mathieson, I. {\rm and} A.~Scally}, 2020 What is ancestry? PLOS Genetics {\bf
+  16}: e1008624, Publisher: Public Library of Science.
+
+\bibitem[{McVean}(2009)]{mcvean_genealogical_2009}
+{McVean, G.}, 2009 A {Genealogical} {Interpretation} of {Principal}
+  {Components} {Analysis}. PLoS Genetics {\bf 5}: e1000686.
+
+\bibitem[{Meisner {\em et~al.\/}}(2021{a}){Meisner, Albrechtsen, {\rm and}
+  Hanghøj}]{meisner_detecting_2021}
+{Meisner, J., A.~Albrechtsen, {\rm and} K.~Hanghøj}, 2021{a} Detecting
+  selection in low-coverage high-throughput sequencing data using principal
+  component analysis. BMC Bioinformatics {\bf 22}: 470.
+
+\bibitem[{Meisner {\em et~al.\/}}(2021{b}){Meisner, Liu, Huang, {\rm and}
+  Albrechtsen}]{meisner_large-scale_2021}
+{Meisner, J., S.~Liu, M.~Huang, {\rm and} A.~Albrechtsen}, 2021{b} Large-scale
+  inference of population structure in presence of missingness using {PCA}.
+  Bioinformatics {\bf 37}: 1868--1875.
+
+\bibitem[{Menozzi {\em et~al.\/}}(1978){Menozzi, Piazza, {\rm and}
+  Cavalli-Sforza}]{menozzi_synthetic_1978}
+{Menozzi, P., A.~Piazza, {\rm and} L.~Cavalli-Sforza}, 1978 Synthetic {Maps} of
+  {Human} {Gene} {Frequencies} in {Europeans}. Science {\bf 201}: 786--792,
+  Publisher: American Association for the Advancement of Science.
+
+\bibitem[{Nakatsuka {\em et~al.\/}}(2020){Nakatsuka, Luisi, Motti, Salemme,
+  Santiago, D’Angelo~del Campo, Vecchi, Espinosa-Parrilla, Prieto, Adamski,
+  Lawson, Harper, Culleton, Kennett, Lalueza-Fox, Mallick, Rohland,
+  Guich{\'o}n, Cabana, Nores, {\rm and} Reich}]{nakatsuka_ancient_2020}
+{Nakatsuka, N., P.~Luisi, J.~M.~B. Motti, M.~Salemme, F.~Santiago, {\em
+  et~al.\/}}, 2020 Ancient genomes in {South Patagonia} reveal population
+  movements associated with technological shifts and geography. Nature
+  Communications {\bf 11}: 3868.
+
+\bibitem[{Nielsen {\em et~al.\/}}(2025){Nielsen, Vaughn, {\rm and}
+  Deng}]{nielsen_vaughn_deng_2025}
+{Nielsen, R., A.~H. Vaughn, {\rm and} Y.~Deng}, 2025 Inference and applications
+  of ancestral recombination graphs. Nature Reviews Genetics {\bf 26}: 47--58.
+
+\bibitem[{Novembre}(2022)]{novembre_background_2022}
+{Novembre, J.}, 2022 The background and legacy of {Lewontin}'s apportionment of
+  human genetic diversity. Philosophical Transactions of the Royal Society B:
+  Biological Sciences {\bf 377}: 20200406, Publisher: Royal Society.
+
+\bibitem[{Novembre {\em et~al.\/}}(2008){Novembre, Johnson, Bryc, Kutalik,
+  Boyko, Auton, Indap, King, Bergmann, Nelson, Stephens, {\rm and}
+  Bustamante}]{novembre_genes_2008}
+{Novembre, J., T.~Johnson, K.~Bryc, Z.~Kutalik, A.~R. Boyko, {\em et~al.\/}},
+  2008 Genes mirror geography within {Europe}. Nature {\bf 456}: 98--101.
+
+\bibitem[{Novembre {\rm and} Peter}(2016)]{novembre_recent_2016}
+{Novembre, J. {\rm and} B.~M. Peter}, 2016 Recent advances in the study of
+  fine-scale population structure in humans. Current Opinion in Genetics \&
+  Development {\bf 41}: 98--105.
+
+\bibitem[{Novembre {\rm and} Stephens}(2008)]{novembre_interpreting_2008}
+{Novembre, J. {\rm and} M.~Stephens}, 2008 Interpreting principal component
+  analyses of spatial population genetic variation. Nature Genetics {\bf 40}:
+  646--649, Number: 5 Publisher: Nature Publishing Group.
+
+\bibitem[{Orlando {\em et~al.\/}}(2021){Orlando, Allaby, Skoglund,
+  Der~Sarkissian, Stockhammer, {\'A}vila-Arcos, Fu, Krause, Willerslev, Stone,
+  {\rm and} Warinner}]{orlando_ancient_2021}
+{Orlando, L., R.~Allaby, P.~Skoglund, C.~Der~Sarkissian, P.~W. Stockhammer,
+  {\em et~al.\/}}, 2021 Ancient {DNA} analysis. Nature Reviews Methods Primers
+  {\bf 1}: 14.
+
+\bibitem[{Oteo {\rm and} Oteo-García}(2024)]{oteo_geometry_2024}
+{Oteo, J.-A. {\rm and} G.~Oteo-García}, 2024 The geometry of admixture in
+  population genetics: the blessing of dimensionality. Genetics {\bf 228}:
+  iyae134.
+
+\bibitem[{Oteo-García {\rm and} Oteo}(2021)]{oteo-garcia_geometrical_2021}
+{Oteo-García, G. {\rm and} J.-A. Oteo}, 2021 A {Geometrical} {Framework} for
+  f-{Statistics}. Bulletin of Mathematical Biology {\bf 83}: 14.
+
+\bibitem[{Patterson {\em et~al.\/}}(2012){Patterson, Moorjani, Luo, Mallick,
+  Rohland, Zhan, Genschoreck, Webster, {\rm and}
+  Reich}]{patterson_ancient_2012}
+{Patterson, N., P.~Moorjani, Y.~Luo, S.~Mallick, N.~Rohland, {\em et~al.\/}},
+  2012 Ancient {Admixture} in {Human} {History}. Genetics {\bf 192}:
+  1065--1093.
+
+\bibitem[{Patterson {\em et~al.\/}}(2006){Patterson, Price, {\rm and}
+  Reich}]{patterson_population_2006}
+{Patterson, N., A.~L. Price, {\rm and} D.~Reich}, 2006 Population {Structure}
+  and {Eigenanalysis}. PLOS Genetics {\bf 2}: e190, Publisher: Public Library
+  of Science.
+
+\bibitem[{Peter}(2016)]{peter_admixture_2016}
+{Peter, B.~M.}, 2016 Admixture, {Population} {Structure}, and {F}-{Statistics}.
+  Genetics {\bf 202}: 1485--1501.
+
+\bibitem[{Peter}(2022)]{peter_geometric_2022}
+{Peter, B.~M.}, 2022 A geometric relationship of {F2}, {F3} and {F4}-statistics
+  with principal component analysis. Philosophical Transactions of the Royal
+  Society B: Biological Sciences {\bf 377}: 20200413, Publisher: Royal Society.
+
+\bibitem[{Peter {\em et~al.\/}}(2020){Peter, Petkova, {\rm and}
+  Novembre}]{peter_genetic_2020}
+{Peter, B.~M., D.~Petkova, {\rm and} J.~Novembre}, 2020 Genetic {Landscapes}
+  {Reveal} {How} {Human} {Genetic} {Diversity} {Aligns} with {Geography}.
+  Molecular Biology and Evolution {\bf 37}: 943--951.
+
+\bibitem[{Petr {\em et~al.\/}}(2023){Petr, Haller, Ralph, {\rm and}
+  Racimo}]{petr_slendr_2022}
+{Petr, M., B.~C. Haller, P.~L. Ralph, {\rm and} F.~Racimo}, 2023 slendr: a
+  framework for spatio-temporal population genomic simulations on geographic
+  landscapes. Peer Community Journal {\bf 3}: e121.
+
+\bibitem[{Popejoy {\rm and} Fullerton}(2016)]{popejoy_genomics_2016}
+{Popejoy, A.~B. {\rm and} S.~M. Fullerton}, 2016 Genomics is failing on
+  diversity. Nature {\bf 538}: 161--164, Number: 7624 Publisher: Nature
+  Publishing Group.
+
+\bibitem[{Posth {\em et~al.\/}}(2023){Posth, Yu, Ghalichi, Rougier, Crevecoeur,
+  Huang, Ringbauer, Rohrlach, N{\"a}gele, Villalba-Mouco, Radzeviciute, Ferraz,
+  Stoessel, Tukhbatova, Drucker, Lari, Modi, Vai, Saupe, Scheib, Catalano,
+  Pagani, Talamo, Fewlass, Klaric, Morala, Ru{\'e}, Madelaine, Cr{\'e}pin,
+  Caverne, Bocaege, Ricci, Boschin, Bayle, Maureille, Le~Brun-Ricalens, Bordes,
+  Oxilia, Bortolini, Bignon-Lau, Debout, Orliac, Zazzo, Sparacello, Starnini,
+  Sineo, van~der Plicht, Pecqueur, Merceron, Garcia, Leuvrey, Garcia,
+  G{\'o}mez-Olivencia, Po{\l}towicz-Bobak, Bobak, Le~Luyer, Storm, Hoffmann,
+  Kabaci{\'n}ski, Filimonova, Shnaider, Berezina, Gonz{\'a}lez-Rabanal,
+  Gonz{\'a}lez~Morales, Mar{\'i}n-Arroyo, L{\'o}pez, Alonso-Llamazares,
+  Ronchitelli, Polet, Jadin, Cauwe, Soler, Coromina, Ruf{\'i}, Cottiaux, Clark,
+  Straus, Julien, Renhart, Talaa, Benazzi, Romandini, Amkreutz, Bocherens,
+  Wi{\ss}ing, Villotte, de~Pablo, G{\'o}mez-Puche, Esquembre-Bebia, Bodu,
+  Smits, Souffi, Jankauskas, Kozakaitė, Cupillard, Benthien, Wehrberger,
+  Schmitz, Feine, Sch{\"u}ler, Thevenet, Grigorescu, L{\"u}th, Kotula,
+  Piezonka, Schopper, Svoboda, S{\'a}zelov{\'a}, Chizhevsky, Khokhlov, Conard,
+  Valentin, Harvati, Semal, Jungklaus, Suvorov, Schulting, Moiseyev, Mannermaa,
+  Buzhilova, Terberger, Caramelli, Altena, Haak, {\rm and}
+  Krause}]{posth_palaeogenomics_2023}
+{Posth, C., H.~Yu, A.~Ghalichi, H.~Rougier, I.~Crevecoeur, {\em et~al.\/}},
+  2023 Palaeogenomics of {Upper Palaeolithic} to {Neolithic European}
+  hunter-gatherers. Nature {\bf 615}: 117--126.
+
+\bibitem[{Price {\em et~al.\/}}(2006){Price, Patterson, Plenge, Weinblatt,
+  Shadick, {\rm and} Reich}]{price_principal_2006}
+{Price, A.~L., N.~J. Patterson, R.~M. Plenge, M.~E. Weinblatt, N.~A. Shadick,
+  {\em et~al.\/}}, 2006 Principal components analysis corrects for
+  stratification in genome-wide association studies. Nature Genetics {\bf 38}:
+  904--909, Number: 8 Publisher: Nature Publishing Group.
+
+\bibitem[{Pritchard {\em et~al.\/}}(2000){Pritchard, Stephens, {\rm and}
+  Donnelly}]{pritchard_inference_2000}
+{Pritchard, J.~K., M.~Stephens, {\rm and} P.~Donnelly}, 2000 Inference of
+  {Population} {Structure} {Using} {Multilocus} {Genotype} {Data}. Genetics
+  {\bf 155}: 945--959.
+
+\bibitem[{{R Core Team}}(2025)]{r_core_team_r_2025}
+{{R Core Team}}, 2025 {\em R: A Language and Environment for Statistical
+  Computing\/}. R Foundation for Statistical Computing, Vienna, Austria.
+
+\bibitem[{Reich {\em et~al.\/}}(2009){Reich, Thangaraj, Patterson, Price, {\rm
+  and} Singh}]{reich_reconstructing_2009}
+{Reich, D., K.~Thangaraj, N.~Patterson, A.~L. Price, {\rm and} L.~Singh}, 2009
+  Reconstructing {Indian} {Population} {History}. Nature {\bf 461}: 489--494.
+
+\bibitem[{Rosenberg {\em et~al.\/}}(2005){Rosenberg, Mahajan, Ramachandran,
+  Zhao, Pritchard, {\rm and} Feldman}]{rosenberg_clines_2005}
+{Rosenberg, N.~A., S.~Mahajan, S.~Ramachandran, C.~Zhao, J.~K. Pritchard, {\em
+  et~al.\/}}, 2005 Clines, {Clusters}, and the {Effect} of {Study} {Design} on
+  the {Inference} of {Human} {Population} {Structure}. PLOS Genetics {\bf 1}:
+  e70, Publisher: Public Library of Science.
+
+\bibitem[{Schraiber {\rm and} Akey}(2015)]{schraiber_methods_2015}
+{Schraiber, J.~G. {\rm and} J.~M. Akey}, 2015 Methods and models for
+  unravelling human evolutionary history. Nature Reviews Genetics {\bf 16}:
+  727--740, Number: 12 Publisher: Nature Publishing Group.
+
+\bibitem[{Serre {\rm and} Pääbo}(2004)]{serre_evidence_2004}
+{Serre, D. {\rm and} S.~Pääbo}, 2004 Evidence for gradients of human genetic
+  diversity within and among continents. Genome Research {\bf 14}: 1679--1685.
+
+\bibitem[{Shringarpure {\rm and} Xing}(2014)]{shringarpure_effects_2014}
+{Shringarpure, S. {\rm and} E.~P. Xing}, 2014 Effects of {Sample} {Selection}
+  {Bias} on the {Accuracy} of {Population} {Structure} and {Ancestry}
+  {Inference}. G3: Genes, Genomes, Genetics {\bf 4}: 901--911.
+
+\bibitem[{Simon {\rm and} Coop}(2024)]{simon_contribution_2023}
+{Simon, A. {\rm and} G.~Coop}, 2024 The contribution of gene flow, selection,
+  and genetic drift to five thousand years of human allele frequency change.
+  Proceedings of the National Academy of Sciences {\bf 121}: e2312377121.
+
+\bibitem[{Song {\em et~al.\/}}(2006){Song, Dey, {\rm and}
+  Holsinger}]{song_differentiation_2006}
+{Song, S., D.~K. Dey, {\rm and} K.~E. Holsinger}, 2006 Differentiation among
+  populations with migration, mutation, and drift: implications for genetic
+  inference. Evolution {\bf 60}: 1--12.
+
+\bibitem[{Speidel {\em et~al.\/}}(2019){Speidel, Forest, Shi, {\rm and}
+  Myers}]{speidel_method_2019}
+{Speidel, L., M.~Forest, S.~Shi, {\rm and} S.~R. Myers}, 2019 A method for
+  genome-wide genealogy estimation for thousands of samples. Nature Genetics
+  {\bf 51}: 1321--1329, Number: 9 Publisher: Nature Publishing Group.
+
+\bibitem[{Tang {\em et~al.\/}}(2005){Tang, Peng, Wang, {\rm and}
+  Risch}]{tang_estimation_2005}
+{Tang, H., J.~Peng, P.~Wang, {\rm and} N.~J. Risch}, 2005 Estimation of
+  individual admixture: analytical and study design considerations. Genetic
+  Epidemiology {\bf 28}: 289--301.
+
+\bibitem[{Tipping {\rm and} Bishop}(1999)]{tipping_probabilistic_1999-1}
+{Tipping, M.~E. {\rm and} C.~M. Bishop}, 1999 Probabilistic {Principal}
+  {Component} {Analysis}. Journal of the Royal Statistical Society Series B:
+  Statistical Methodology {\bf 61}: 611--622.
+
+\bibitem[{van Waaij {\em et~al.\/}}(2023){van Waaij, Li, Garcia-Erill,
+  Albrechtsen, {\rm and} Wiuf}]{van_waaij_evaluation_2023}
+{van Waaij, J., S.~Li, G.~Garcia-Erill, A.~Albrechtsen, {\rm and} C.~Wiuf},
+  2023 Evaluation of population structure inferred by principal component
+  analysis or the admixture model. Genetics {\bf 225}: iyad157.
+
+\bibitem[{Wang {\em et~al.\/}}(2015){Wang, Zhan, Liang, Abecasis, {\rm and}
+  Lin}]{wang_improved_2015}
+{Wang, C., X.~Zhan, L.~Liang, G.~R. Abecasis, {\rm and} X.~Lin}, 2015 Improved
+  ancestry estimation for both genotyping and sequencing data using projection
+  procrustes analysis and genotype imputation. American Journal of Human
+  Genetics {\bf 96}: 926--937.
+
+\end{thebibliography}

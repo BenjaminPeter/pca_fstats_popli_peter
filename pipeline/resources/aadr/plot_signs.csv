@@ -1,0 +1,10 @@
+panel,method,pc,sign
+we_v66,smartpca,1,-1
+we_v66,hcPCA,2,-1
+we_v66,PPCA,2,-1
+ancx_v66,smartpca,1,-1
+ancx_v66,hcPCA,1,-1
+ancx_v66,PPCA,1,-1
+we_v66_strips,smartpca,1,-1
+we_v66_strips,hcPCA,1,-1
+we_v66_strips,PPCA,1,-1

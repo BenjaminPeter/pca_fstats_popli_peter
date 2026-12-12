@@ -1,0 +1,663 @@
+\documentclass[9pt,twocolumn,twoside,lineno]{gsajnl}
+\graphicspath{{./}}
+\usepackage[super]{nth}
+\usepackage{xcolor}
+\providecommand{\red}[1]{{\color{red}#1}}   % red = text changed by the assistant; black = author text
+\usepackage{longtable,csvsimple,array}
+\articletype{inv}
+\runningtitle{PCA and F-statistics}
+\runningauthor{Popli and Peter}
+\title{A joint framework for studying population structure using principal component analysis and F-statistics}
+\author[1]{Divyaratan Popli}
+\author[1,2,3, $\ast$]{Benjamin M. Peter}
+\affil[1]{Max-Planck Institute for Evolutionary Anthropology, Leipzig, Germany}
+\affil[2]{Department of Ecology and Evolutionary Biology, University of California, Los Angeles, CA, USA}
+\affil[3]{Institute for Quantitative and Computational Biosciences, University of California, Los Angeles, CA, USA}
+% Add $\ast$ to the corresponding author's optional author argument above.
+% If both authors share an affiliation, use the same affiliation number.
+\correspondingauthoraffiliation[$\ast$]{Corresponding author: bpeter@ucla.edu.}
+\keywords{population structure; principal component analysis; F-statistics; ancient DNA}
+\newcommand{\BY}{\mathbf{Y}}
+\newcommand{\BU}{\mathbf{U}}
+\newcommand{\BI}{\mathbf{I}}
+\newcommand{\BZ}{\mathbf{Z}}
+\newcommand{\BD}{\mathbf{D}}
+\newcommand{\BN}{\mathbf{N}}
+\newcommand{\BH}{\mathbf{H}}
+\newcommand{\BP}{\mathbb{P}}
+\newcommand{\Btheta}{\pmb{\theta}}
+\newcommand{\MX}{\mathbf{X}}
+\newcommand{\MS}{\mathbf{S}}
+\newcommand{\MP}{\mathbf{P}}
+\newcommand{\MG}{\mathbf{G}}
+\newcommand{\MZ}{\mathbf{Z}}
+\newcommand{\ML}{\mathbf{L}}
+\newcommand{\COV}[2]{\text{Cov}(#1,#2)}
+
+\newcommand{\CX}{X}
+
+
+
+\begin{abstract}
+\noindent Principal component analysis (PCA) and $F$-statistics are routinely
+    used in population genetic and archaeogenetic studies.  Here, we present a
+    statistical framework to combine them into a joint analysis, showing where
+    they coincide, and where slightly different assumptions made can lead to
+    different outcomes. We compare classical PCA with probabilistic PCA and
+    heterozygosity-corrected PCA, showing that the latter results in a
+    decomposition that corresponds to $F$-statistics exactly when all PCs are
+    used, and results in approximately unbiased estimates for a sufficiently large subset of PCs.
+    We further investigate how missing data can be incorporated into this framework, finding that using pairwise-complete data is the simplest and most robust approach.
+    After testing our framework on simulated data, we apply it to Human
+    variation data, finding that while biplots differ little between approaches,
+    quantitative results differ substantially, and that the common practice of
+    projecting ancient individuals onto present-day variation underemphasizes
+    past genetic diversity.
+Taken together, these results emphasize that PCA and $F$-statistics view genetic
+    data through the same summary, and show that a joint framework can
+    facilitate interpretation.
+\end{abstract}
+
+\begin{document}
+\maketitle
+\thispagestyle{firststyle}
+
+\section{Introduction}
+Most populations live in heterogeneous and changing environments, and thus will exhibit some degree of population structure, which we expect to change over time \citep{charlesworth_effective_2009,allendorf_genetics_2017}. Over short time scales, there are two principal evolutionary forces at play: First is genetic drift, which increases differentiation between populations over time due to isolation \citep{song_differentiation_2006}. Second, gene flow between previously isolated populations causes intermediate genotypes and thus reduces differentiation \citep{lenormand_gene_2002}. For the purpose of this paper, we treat the terms gene flow, admixture and migration synonymously. A common goal in population genetics is to characterize the genetic variation caused by these processes, and to use observed data to infer the processes that caused them \citep{ellegren_determinants_2016}.
+
+In particular for humans, there has been a long-standing debate on how we conceptualize genetic population structure, whether populations as discrete units exist, or to what degree they are the result of biased sampling designs \citep{serre_evidence_2004, rosenberg_clines_2005, peter_genetic_2020}, and how they affect ancestry estimation \citep{mathieson_what_2020, simon_contribution_2023} and impact association studies \citep{price_principal_2006}. These questions are of fundamental importance because they impact how we think about race in the context of genetics \citep{lewontin_apportionment_1972, novembre_background_2022}, how we measure and provide equitable access to genetic medicine \citep{popejoy_genomics_2016},  and how we conceptualize genetic variation in general.
+
+
+\subsection{Overview of methods to study admixture}
+There is a large array of approaches and methods available to make inferences about population structure \citep[reviewed by][]{schraiber_methods_2015}, aiming at different time scales, making different modelling assumptions or treating data differently.
+One wide class of methods are global ancestry methods. They summarize the entirety of the genome into a small number of summary statistics, with the idea that different genomic loci are (pseudo-) independent replicates of the historical process \citep{pritchard_inference_2000, gopalan_scaling_2016, patterson_ancient_2012,alexander_fast_2009, tang_estimation_2005}. Global ancestry methods stand in contrast to local ancestry methods, that use an ancestral recombination graph or an approximation thereof, to infer the detailed ancestry of each locus  \citep{lawson_inference_2012, hellenthal_genetic_2014, speidel_method_2019, kelleher_inferring_2019, nielsen_vaughn_deng_2025}. Global ancestry methods are widely used because they tend to be much simpler and easier to interpret than local ancestry methods, and are sufficient for many applications \citep{pritchard_inference_2000, patterson_population_2006}.
+
+For large datasets with dozens of individuals spanning a wide range of sampling locations, we can further classify global methods into joint analyses that use data from all individuals in a multivariate framework, such as Principal Component Analysis (PCA) \citep{cavalli-sforza_analysis_1975, patterson_population_2006, novembre_genes_2008}, structure-like methods \citep{pritchard_inference_2000, alexander_fast_2009}, and summary-statistic-based approaches relying on statistics that include two or a small number of populations (e.g. $F_{ST}$-based or site-frequency-spectrum based methods), and use large numbers of these summaries to build more complex models \citep{excoffier_fastsimcoal_2011, kamm_efficiently_2020, gutenkunst_inferring_2009}.
+
+\subsection{$F$-statistics} A popular framework based on summary statistics, particularly in the studies of ancient human populations \citep{orlando_ancient_2021}, relies on a set of statistics called $F$-statistics \citep{patterson_ancient_2012, peter_admixture_2016}. As we will define in full detail in the theory section, $F$-statistics measure the genetic drift shared between two, three, or four populations \citep{patterson_ancient_2012, peter_admixture_2016}. These patterns of shared drift are then compared to a null model corresponding to a population tree connecting the sampled individuals. Gene flow between distinct populations violates the assumption of treeness, and causes a deviation from the null hypothesis. Thus, $F$-statistics form the basis of an intuitive and powerful framework to test hypotheses of admixture (Fig. \ref{fig1:overview}C).
+
+Despite their name, $F$-statistics should be thought of as parameters, that are defined in terms of \textit{population} allele frequencies. Since we typically only have genotype data from a small number of individuals, the population allele frequencies are unobserved, and $F$-statistics must be estimated from \emph{sample} allele frequencies. This estimation is not trivial: Patterson et al. showed that a naive estimator would be biased, and introduced a bias-corrected estimator \citep{patterson_ancient_2012}.
+
+To do inference, we use combinations of statistics that include two, three or four populations. Thus, treating each individual independently would give us the potential to compute more statistics, and thus the highest resolution representation of the underlying population structure. However, large numbers of statistics will be harder to interpret, and would have relatively low statistical accuracy.
+
+Thus, samples are typically grouped into populations \textit{a priori}, to improve statistical accuracy and to make the interpretation easier. This creates a trade-off between a fine-scale view of population structure with low statistical accuracy, and a coarser-scale representation that has the danger of an overly simplistic view of the genetic structure of the studied species.
+
+This issue is compounded by missing data: In ancient DNA, the amount of
+preserved DNA is often a limiting factor, and hence low-coverage genomes, and
+heterogeneous data quality are the norm \citep{orlando_ancient_2021}. In studies
+with dozens of individuals, variable levels of missingness add additional
+variation that make individual-based statistics even less accurate, leading to a larger pressure to group individuals, and hence simplify the population structure.
+
+To rectify this trade-off between analysis resolution and statistical accuracy, we use the theoretical results linking PCA and $F$-statistics from \cite{peter_geometric_2022} to develop a PCA-based framework that jointly estimates $F$-statistics between all sets of individuals in a large data set.
+
+\subsection{PCA}
+PCA is one of the most widely used global ancestry methods to uncover population
+structure \citep{cavalli-sforza_analysis_1975, mcvean_genealogical_2009,
+engelhardt_analysis_2010}. PCA has the advantage that it makes minimal
+assumptions on the underlying data, and thus can be applied flexibly even when
+little is known about the underlying patterns of genetic variation. The key
+empirical feature of PCA is that it tends to cluster similar individuals nearby,
+and provides an easy to understand and often useful visualization of the genetic
+variation in the data. PCA is also widely used to model population structure in
+association studies, where structure is an undesired covariate that has to be
+regressed out \citep{price_principal_2006}. The big drawback of PCA
+is that it can be difficult to interpret, since there is no underlying mechanistic model, nor does it lend itself to model comparisons or formal tests of admixture \citep{mcvean_genealogical_2009, novembre_interpreting_2008}.
+
+PCA was introduced and popularized as a tool to study human genetic structure by Cavalli-Sforza et al., and using just a handful of genetic loci, they were able to use PCA to accurately describe patterns of human genetic variation, and to make inference about their possible causes, although the way these patterns were analyzed were typically qualitative \citep{menozzi_synthetic_1978, sforza_great_1995, l_l_cavalli-sforza_history_1996}. As is still the norm with $F$-statistics, Cavalli-Sforza aggregated individuals into populations before performing PCA. With the availability of genomic data, PCA is now more commonly applied to individual-level data, which results in higher resolution, and does not require grouping of individuals into populations \citep{patterson_population_2006, novembre_genes_2008}.
+
+
+\subsection{Probabilistic PCA and Heterozygosity-corrected PCA}
+In this manuscript, we will refer to this version of PCA as classical PCA.
+One important aspect to consider is what happens if we have multiple individuals
+from the same panmictic population in an individual-based analysis. The
+genotypes of these individuals will differ from each other, and that difference will be reflected by a classical PCA. This may lead to issues if sampling is uneven or populations differ greatly in their diversity \citep{elhaik_principal_2022}.
+An alternative approach is to use a probabilistic framework, where we only aim to separate between-population and within-population variation.
+In this case, the PCA only describes differences between populations, so that two individuals from the same population will (in expectation) fall on the same spot in PCA-space. This is analogous to $F$-statistics, where the statistic has the same expectation irrespective of sample size.
+
+Probabilistic PCA (PPCA) makes this idea explicit. We think of population
+structure as the differences between population allele frequencies. Each sample
+from the population (i.e. each individual) is a noisy estimator of those allele
+frequencies. Mathematically, this corresponds to decomposing the observed
+covariance matrix into a diagonal matrix corresponding to this sampling noise,
+or within-population variation, and a covariance matrix that models population
+structure.
+
+The difference is illustrated in Fig. \ref{fig1:overview}A: For PPCA, the
+within-individual variance is similar to the covariance of two individuals from
+the same population, Whereas the sampling noise increases the variance
+for classical PCA.
+
+Thus, the distances in classical-PCA space are distorted in a consistent way; in
+that the genetic difference between two individuals is always larger than the
+difference
+between the population allele frequencies. We call this difference bias, and it
+turns out to be the same bias as in $f$-statistics.
+
+PPCA was introduced by \citet{tipping_probabilistic_1999-1} in a Gaussian
+setting, where the sampling noise is normally distributed, and each individual is assumed to have the same variance.
+However, in population genetics, genotypes are discrete and thus variation is
+binomially distributed. Furthermore, individuals coming from populations with
+different effective population sizes will have different heterozygosities.
+Thus a more sophisticated model that assumes
+different binomial sampling noise for each individual has been implemented
+\citep{chen_consistent_2015, van_waaij_evaluation_2023,
+cabreros_likelihood-free_2019}. In \cite{chen_consistent_2015} it was called
+latent subspace estimation whereas \cite{van_waaij_evaluation_2023} called it
+PCA1. Here, we call it heterozygosity-corrected PCA (hcPCA), since this best conveys the spirit of the method. We give a detailed
+description of classical PCA, PPCA and hcPCA in the Theory section.
+
+
+\subsection{Missing data}
+It can be difficult to estimate $F$-statistics when there is high amount of missing data. A conservative approach is to only retain sites where data is present from every single individual in the data set. However, even for moderately large data sets that quickly becomes prohibitive: in a data set with 100 (haploid) individuals with 10\% missing data, and 1,000,000 sites. Out of those, only 26 are expected to be covered in every single individual
+
+Thus, grouping individuals into populations can dramatically increase the number
+of sites retained. A common practice is to retain sites if at least one
+individual in each population has data. In the above example, if we grouped the
+100 individuals into 10 populations of 10 individuals each, and retained sites
+where at least one individual in each population carried data, we would expect
+no missing sites in almost all cases. However, grouping individuals may not be
+justified when they do not form discrete clusters, when there are very few
+samples whose population assignments are known, or if we would like the
+population assignment to be a result rather than an \textit{a priori} assumption.
+
+A second approach is to calculate pairwise statistics on all the sites that are available
+for this statistic only. While this maximizes the number of sites retained,
+statistics with higher missigness will have much higher uncertainties, which may
+affect downstream analyses and is not easily incorporated into multivariate
+analyses. It also makes equations \ref{eq:f3_f4} approximate rather than exact,
+as the different statistics there might be calculated over different SNPs.
+
+In ADMIXTOOLS 2, the first strategy is used by setting \texttt{maxmiss=1}, the second by setting \texttt{allsnps=TRUE}, which performs well in simulations and is widely used for admixture tests \citep{flegontova_performance_2025}.
+
+Missing data is also a challenging problem while computing PCA, since SVD and eigendecompositions cannot be performed with missing data. One way to implement a PCA in case of missing data is to start with assigning the mean genotype to the missing values (mean imputation), and then perform PCA to reconstruct the missing values, and keep iterating this expectation-maximization (EM) algorithm until convergence. This can be done both for classical PCA \citep{meisner_large-scale_2021} and for PPCA \citep{tipping_probabilistic_1999-1}.
+
+Another popular way to deal with missing data is to first construct a PCA using
+samples that have no missing data, and then project the low-coverage samples on
+this PCA \citep{patterson_population_2006, price_principal_2006}. Projection is
+a useful way to check if the low-coverage samples from the same population fall
+into the same position as the high coverage ones. In this approach, one needs to
+make sure that the PCA constructed from the reference samples is not distorted
+by within-structure variation (such as in the case of classical PCA), or as is done
+more commonly, add a \textit{post hoc} correction for the distortion \citep{patterson_population_2006}.
+
+\subsection{Linking  PCA and $F$-statistics}
+A common analysis paradigm in ancient DNA is to use classical PCA for exploratory and descriptive analyses, and then follow them up with methods based on $F$-statistic for a more formal treatment (typically in a third step, methods that synthesize many $F$-statistics are also applied, although we will not cover those here) \citep{orlando_ancient_2021}. Because they were developed independently and occur at different stages of the analyses, classical PCA and $F$-statistics use different data groupings and different normalizations, and are usually not quantitatively compared.
+
+$F$-statistics. We show how in particular the choice of the PCA-algorithm
+(classical PCA, PPCA, hcPCA) greatly impacts the results. We show that hcPCA is mathematically equivalent to $F$-statistics if all components are used, and an excellent approximation otherwise. We illustrate our results on an example graph and random graphs with varying split times and show the effect of missing data. We then apply our method to Human Origins data with present-day and ancient individuals.
+
+\section{Theory}\label{theory}
+In this section, we give a more detailed and formal overview of $F$-statistics
+and PCA, and their estimators. We show that the model underlying
+$F$-statistics is very similar to that of PPCA, and identical to that of hcPCA.
+These findings will then be substantiated in the results section using simulated and real data.
+
+\subsection{$F$-statistics}\label{fstats}
+We follow the original notation of \cite{patterson_ancient_2012}, and distinguish between the \textit{parameters} $F_2$, $F_3$ and $F_4$, and their \textit{estimators} from empirical data, denoted by lower-case $f_2$, $f_3$ and $f_4$. The three $F$-statistics are defined in terms of population allele frequencies as follows:
+
+\begin{align}\label{eq:f_intro}
+F_2(X_1,X_4) &= \frac{1}{S}\sum_{s=1}^S(\CX_{1s} - \CX_{4s})^2\nonumber\\
+F_3(X_1;X_3,X_4) &= \frac{1}{S}\sum_{s=1}^S(\CX_{1s} - \CX_{3s})(\CX_{1s} - \CX_{4s})\nonumber\\
+F_4(X_1,X_2;X_3,X_4) &= \frac{1}{S}\sum_{s=1}^S(\CX_{1s} - \CX_{2s})(\CX_{3s} - \CX_{4s}).\nonumber\\
+\end{align}
+
+Here, $S$ is the total number of SNPs, and $\CX_{is}$ is the
+(unobserved) population allele frequency in population $X_i$ at SNP $s$. We deal
+with the complete-data first, and discuss how these equations can be adjusted
+for missing data later.
+
+Assuming a tree-like relationship between populations, the interpretation of the $F$-statistics are given in Figure \ref{fig1:overview}C: $F_2(X_1,X_4)$ is interpreted as the branch length between populations $X_1$ and $X_4$, and reflects the expected amount of drift that occurred between $X_1$ and $X_4$. $F_3(X_1;X_3,X_4)$ represents the amount of drift that occurred on the external branch connecting $X_1$ to the common ancestor node of $X_3$ and $X_4$. Under a tree-like model, $F_3$ will always be non-negative. However, in the case where $X_1$ is admixed between $X_3$ and $X_4$, $F_3(X_1;X_3,X_4)$ may be negative, and hence this is used as a test for admixture \citep{peter_admixture_2016, patterson_ancient_2012}. $F_4(X_1,X_4;X_2,X_3)$ represents the internal branch between the common ancestor populations of $X_1,X_4$ and $X_2,X_3$. $F_4$- statistic, with a different permutation of the populations, can be used as test of admixture. $F_4(X_1,X_2;X_3,X_4)$ is expected to be 0 if $X_1$, $X_2$, $X_3$, $X_4$ are related by a tree in which $X_1$ and $X_2$ form one clade and $X_3$ and $X_4$ the other; this $F_4$-test is equivalent to the ABBA-BABA test \citep{green_draft_2010, durand_testing_2011}.
+
+It is straightforward to verify that $F_3$ and $F_4$ can be written in terms of $F_2$s as:
+
+\begin{align}\label{eq:f3_f4}
+F_3(X_1;X_3,X_4)
+ &= \tfrac12\bigl[F_2(X_1,X_3)+F_2(X_1,X_4)\nonumber\\
+ &\qquad{}-F_2(X_3,X_4)\bigr],\nonumber\\
+F_4(X_1,X_2;X_3,X_4)
+ &= \tfrac12\bigl[F_2(X_1,X_3)+F_2(X_2,X_4)\nonumber\\
+ &\qquad{}-F_2(X_1,X_4)-F_2(X_2,X_3)\bigr].
+\end{align}
+
+Hence, in practice, all $F$-statistics can be calculated from linear
+combinations of $F_2$, which is the strategy taken in ADMIXTOOLS 2
+\citep{maier_limits_2022}.
+
+\paragraph{Correcting for within-population variation}
+The $F$-statistics are defined in terms of population allele frequencies, but we only have access to sample allele frequencies.  Thus, \cite{patterson_ancient_2012} introduced the bias-corrected $f$-statistics
+\begin{align}\label{eq:f2_correction}
+f_2(X_1,X_4)
+ &= \frac{1}{S}\sum_{s=1}^S\biggl[(x_{1s}-x_{4s})^2\nonumber\\
+ &\qquad{}-\frac{x_{1s}(1-x_{1s})}{n_{1s}-1}
+           -\frac{x_{4s}(1-x_{4s})}{n_{4s}-1}\biggr].
+\end{align}
+
+Here, we denote the sample allele frequency for population $X_i$ at SNP $s$ as $x_{is}$, and the number of (haploid) samples in population $X_i$ at SNP $s$ as $n_{is}$. When only a single pseudo-haploid individual is sampled from population $X_i$, $n_{is}=1$ and the unbiased estimators do not exist for single pseudohaploid samples.
+
+Note that $f_2$ in eq. \ref{eq:f2_correction} is an estimator of the squared
+distance between two \emph{population}, it is not itself a distance between the observed sample points. Like any unbiased estimator of a non-negative quantity, it can therefore be negative
+when $F_2$ is close to zero. If the sample size is low (i.e. for a single
+diploid individual), the bias-correction term is often larger than $F_2$. This
+increases the variance of the estimate, but it remains unbiased.
+
+Using eq. \ref{eq:f3_f4}, we can see that this bias also affects the calculation of $f_3$,  but the correction terms cancel out for $f_4$, and the equations for $f_4$ and $F_4$ coincide:
+
+\begin{align}\label{eq:f3_correction}
+f_3(X_1;X_3,X_4) &=\frac{1}{S} \sum_{s=1}^S\left[(x_{1s} - x_{3s})(x_{1s} - x_{4s}) - \frac{x_{1s}(1-x_{1s})}{n_{1s}-1}\right]
+\end{align}\label{eq:f3_error}
+
+\begin{align}\label{eq:f4_correction}
+f_4(X_1,X_2;X_3,X_4) &= \frac{1}{S}\sum_{s=1}^S(x_{1s} - x_{2s})(x_{3s} - x_{4s}) \text{.}
+\end{align}\label{eq:f4_error}
+
+
+Because eq. \ref{eq:f4_correction} contains no correction term, within-population structure does not bias $f_4$; it only contributes to its variance.
+
+\cite{oteo-garcia_geometrical_2021} showed that $F$-statistics can be defined more generally in a geometrical framework representing each population as a point in a high-dimensional allele frequency space. We define the vector of allele frequencies of population $i$ as $\Vec{\CX_i} = X_{i1}, \dots, X_{iS})$. Then, $F_2(X_1, X_4)$ is the  squared Euclidean distance between points $X_1$ and $X_4$ (Fig. \ref{fig1:overview}D) and $F_3$ and $F_4$ have interpretations as dot products:
+
+\begin{align}\label{eq:f_geometric}
+F_2(X_1,X_4) &= \frac{1}{S}||\Vec{\CX_{1}} - \vec{\CX_{4}}||^2\nonumber\\
+F_3(X_1;X_3,X_4) &= \frac{1}{S} \langle\vec{\CX_{1}} - \vec{\CX_{3}},\vec{\CX_{1}} - \vec{\CX_{4}}\rangle\nonumber\\
+F_4(X_1,X_2;X_3,X_4) &= \frac{1}{S}\langle\vec{\CX_{1}} - \vec{\CX_{2}},\vec{\CX_{3}} - \vec{\CX_{4}}\rangle\nonumber\\
+\end{align}
+
+Furthermore, the space is very high-dimensional. While this has advantages \citep{oteo_geometry_2024}, it is not possible to visualize population vectors in such a high dimensional space. \cite{peter_geometric_2022} showed that one can do dimensionality reduction on such datasets with PCA, and use the top PCs to estimate $F$-statistics efficiently.
+
+We illustrate this in Fig. \ref{fig1:overview}E showing that the interpretations of $F$-statistics in Euclidean space can be approximated in PCA space. The projections are therefore proportional to the statistics, and the test statistic is zero exactly when the two vectors are orthogonal. See \cite{peter_geometric_2022} for full details.
+
+
+Crucially, these interpretations only hold for the (unobserved) population
+allele frequencies, but not for the (observed) sample allele frequencies. Hence,
+the $F$-statistics (parameters) are a distance in the mathematical sense, but
+the $f$-statistics estimated from data are not, instead they are an unbiased
+estimator of a distance.
+
+One illustrative example is to think of the distance of two independent
+subsamples $X_1$ and $X'_1$ from the same population: A distance requires that $F_2(X_1,X'_1)=
+\sum(X_{i1}-X_{i1})^2=0$. This is true if the population allele frequencies
+$X_{i1}$ are known. However, for $f_2$ between distinct samples, we may have
+differences just by chance. Thus $f_2(X_1, X'_1)$ is zero \emph{in expectation},
+which means in practice it may be slightly positive or even negative.
+
+
+
+\begin{figure*}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_overview.png}
+\caption{\textbf{Joint framework for PCA and $F$-statistics.} \textbf{A}. Covariance
+    matrices for classical PCA, PPCA and hcPCA, differing mainly on the diagonals.
+    \textbf{B}. Eigenvalues on a common scale, with the PPCA noise estimate $\psi$ (dashed) and the hcPCA noise
+    band (light green); PPCA uses $q=4$.
+    \textbf{C}. Tree interpretations of $F_2$, $F_3$ and two $F_4$ statistics.
+    \textbf{D}. Corresponding SNP-space geometry. \textbf{E}. PC-space geometry, corresponding to the plane in D.
+    Blue segments are proportional to the squared distances for $F_2$ and projections for $F_3$ and $F_4$.}
+\label{fig1:overview}
+\end{figure*}
+
+
+\subsection{Classical PCA and $F$-statistics}\label{theory-pca-fstats}
+Let us assume our
+dataset $\mathbf{X}$ has $M$ individuals and $S$ SNPs, such that our allele
+frequency matrix $\MX$ has the dimension $[M \times S]$. The $i$-th row of $\MX$
+corresponds to the $S$-dimensional row-vector $\Vec{X_i}$ whose entries are
+allele frequencies $\in$ [0,1].
+A common algorithm to estimate PCs is via Singular Value Decomposition (SVD). For this approach, we first mean-center $\MX$ to a  matrix $\MX_c$ by subtracting the mean genotype $\mu_s$ from all the rows of $\MX$, and then decompose the centered data matrix $\MX_c$ itself into an orthonormal matrix $\mathbf{U}$, a diagonal matrix $\Lambda$ of singular values, and another orthonormal matrix $\mathbf{V^T}$:
+Geometrically, this corresponds to a projection of the $S$-dimensional data onto
+a $q$ dimensional subspace, where $q < M$. $q = M-1$ represents the case where
+we retain all the PCs, in which case we simply rotate the data $\MX$. However, in practice we often only need few PCs ($q \ll M$) to explain most of the variation in the genetic data \citep{peter_geometric_2022}, which can greatly simplify calculations and visualizations.
+
+To add terminology, the SVD can be written as
+$$\MX_c = (\mathbf{U}\Lambda) \mathbf{V}^T = \mathbf{PL},$$
+
+where $\mathbf{P} = \mathbf{U}\Lambda$ and $\mathbf{L} = \mathbf{V}^T$. This is equivalent to the eigendecomposition of the covariance matrix between individuals, $\mathbf{C} = \frac{1}{S}\MX_c\MX_c^T = \mathbf{U}\left(\frac{1}{S}\Lambda^2\right)\mathbf{U}^T$: the eigenvectors of $\mathbf{C}$ are the columns of $\mathbf{U}$, and its eigenvalues are $\lambda_j = \Lambda_{jj}^2/S$. In the context of PCA, $\mathbf{P}_{[M\times M]}$ is a matrix of principal components (where the $i$-th column corresponds to the $i$-th PC) and contains information about structure, while $\mathbf{L}_{[M\times S]}$, the SNP loadings, contains the contribution of each SNP to each PC \citep{gower_distance_1966}, and can be used to identify outlier SNPs that may be potential candidates for selection \citep{meisner_detecting_2021}.
+
+Since $F$-statistics can be written as dot products in an allele frequency space (eq. \ref{eq:f_geometric}), and dot products are invariant to rotation, classical PCA will not change $F$-statistics as long as we retain all PCs and we can calculate $F$-statistics from the PCs directly \citep{peter_geometric_2022}:
+
+\begin{align}\label{eq:f_pca}
+F_2(X_1,X_4) &= \frac{1}{S}\sum_{s=1}^S(\CX_{1s} - \CX_{4s})^2\nonumber\\
+&= \frac{1}{S}\sum_{s=1}^S\left((\CX_{1s} - \mu_s)- (\CX_{4s} - \mu_s)\right)^2 = F_2(X_{c1},X_{c4})\nonumber\\
+&=\frac{1}{S} \sum_{j=1}^{M}(p_{1j} - p_{4j})^2 = F_2(\MP_1,\MP_4)\nonumber\\
+\end{align}
+
+
+The same argument applies to $F_3$ and $F_4$, which are likewise dot products and can be calculated directly from the PCs.
+%\begin{align}\label{eq:f_pca_f3f4}
+%F_3(X_1;X_3,X_4) &= \frac{1}{S}\sum_{j=1}^{M}(p_{1j} - p_{3j})(p_{1j} - p_{4j})\nonumber\\
+%F_4(X_1,X_2;X_3,X_4) &= \frac{1}{S}\sum_{j=1}^{M}(p_{1j} - p_{2j})(p_{3j} - p_{4j}).
+%\end{align}
+One advantage of this formulation is that decomposing the statistic into one term per PC shows which axes of variation contribute to, for example, a negative $F_3$ or a non-zero $F_4$.
+
+A difficulty in the practical application is that the geometric considerations of \cite{oteo-garcia_geometrical_2021} and \cite{peter_geometric_2022} only hold for the $F$-statistics, but not for the $f$-statistics we can actually estimate from data. Thus, applying the PCA-based estimator (eq. \ref{eq:f_pca}) on individual-level genotype data results in biased estimates of $F_2$ and $F_3$.
+
+\subsection{PPCA and $F$-statistics}\label{theory-ppca}
+At each SNP, the observed allele-frequency difference between two
+samples contains the difference due to population-allele frequency, plus deviation due to sampling. Squaring this deviation adds the sampling variances that the bias term in eq.~\ref{eq:f2_correction} removes. Thus, we need an analogous procedure for PCA.
+
+Probabilistic PCA (PPCA) models population structure using $q$ components and assumes a common residual variance $\Psi$ across samples \citep{tipping_probabilistic_1999-1,agrawal_scalable_2020}. For complete data, PPCA uses the same leading eigenvectors as classical PCA. It estimates $\Psi$ as the mean of the trailing eigenvalues, $\hat{\Psi}=\sum_{j>q}\lambda_j/(M-q-1)$, and subtracts $\hat{\Psi}$ from each of the $q$ retained eigenvalues.
+
+Let $\lambda_j$ and $\mathbf{u}_j$ denote the eigenvalues and
+eigenvectors of the centered cross-product matrix
+$\mathbf{C}=\MX_c\MX_c^T/S$, ordered by decreasing eigenvalue.
+The $j$-th column of the fitted PPCA coordinate matrix
+$\hat{\mathbf{P}}$ is
+$\hat{\mathbf{p}}_j=\mathbf{u}_j\sqrt{\lambda_j-\hat{\Psi}}$
+for $j=1,\dots,q$. We estimate $F_2$ from the squared difference
+between the fitted coordinates:
+\begin{equation}\label{eq:f_ppca}
+    f_2^{\text{(PPCA)}}(X_1,X_4)
+    = \sum_{j=1}^{q}(\hat{p}_{1j}-\hat{p}_{4j})^2.
+\end{equation}
+We calculate $F_3$ and $F_4$ analogously using dot products of
+coordinate differences. The resulting estimates depend on $q$:
+retaining too few PCs can omit structure, while changing $q$
+also changes the estimate of $\Psi$.
+
+\subsection{hcPCA and $F$-statistics}\label{theory-lse}
+For diploid individuals, hcPCA and the bias-corrected $f_2$ estimator
+use the same heterozygosity correction:
+The matrix used by hcPCA is
+\begin{equation}\label{eq:hcpca_G}
+    \MG = \frac{1}{S}\MX\MX^T - \mathbf{D},
+\end{equation}
+where $\mathbf{D}$ is diagonal. Its entry $d_{ii}$ is the exact same correction term as in  eq.~\ref{eq:f2_correction}.
+
+In the appendix, we show that the entries of $\MG$ correspond exactly to the bias-corrected $f_2$ estimates.
+
+Performing an eigendecomposition of $\MG$ yields both positive and negative eigenvalues.  In PC coordinates, the contributions of negative eigenvalues have to be subtracted.
+Writing $\lambda_j$ for the eigenvalue of PC $j$ and
+$\tilde{p}_{ij}=v_{ij}\sqrt{|\lambda_j|}$ for the coordinate of
+individual $i$ on that PC, where $v_{ij}$ is entry $i$ of eigenvector
+$j$, we obtain
+\begin{equation}\label{eq:f_lse}
+    f_2(X_1,X_4)
+    = \sum_{j=1}^{M} \operatorname{sign}(\lambda_j)
+      (\tilde{p}_{1j}-\tilde{p}_{4j})^2.
+\end{equation}
+
+Summing over all $M$ PCs recovers the bias-corrected $f_2$ exactly
+(see Results). The same follows for $f_3$ and $f_4$, since both are
+linear combinations of pairwise $f_2$ estimates. If only the leading
+PCs are retained, the difference between the full and truncated
+estimates is the sum of the omitted PCs' signed contributions.
+
+\paragraph{Percent variance explained and $F_{ST}$}\label{theory-fst}
+For classical PCA, the variance explained by the $k$-th PC $k$ is usually reported as $\lambda_k/\operatorname{tr}(\mathbf{C})$, i.e the proportion of the $k$-th eigenvalue \citep{novembre_recent_2016}. Since classical PCA does not implicitly differentiates population-structure from individual-level differences, for human data each PC only explains a small fraction of the variation.
+
+hcPCA and PPCA both split $\mathbf{C}$ into a structure part and a noise part, $\mathbf{C}=(\mathbf{C}-\mathbf{D}_c)+\mathbf{D}_c$, where $\mathbf{D}_c$ is the double-centred noise matrix with trace $c\operatorname{tr}(\mathbf{D})$, $c=1-1/M$. For hcPCA, $\mathbf{D}$ is the diagonal heterozygosity correction of eq.~\ref{eq:hcpca_G}, and $\mathbf{C}-\mathbf{D}_c=\MG$. For PPCA, $\mathbf{D}=\hat\Psi\mathbf{I}$, and the structure part has eigenvalues $\tilde\lambda_k=\lambda_k-\hat\Psi$ for $k\le q$ and zero otherwise.
+
+This split defines a natural analogue of the percentage of variance explained. We treat each individual as a deme. The structure part then measures the variance between demes, $V_B=\operatorname{tr}(\mathbf{C})-c\operatorname{tr}(\mathbf{D})=\sum_k\tilde\lambda_k$. The noise part measures the variance within demes. Since $d_{ii}$ is the sampling variance of the allele frequency $x_{is}$ estimated from the $n_i$ alleles of individual $i$, i.e.\ $p(1-p)/n_i$, the corresponding within-deme heterozygosity is $n_id_{ii}$ (twice the correction for diploid, once for pseudo-haploid individuals). Summing over individuals gives $V_W=c\sum_i n_id_{ii}$. In analogy to Hudson's $F_{ST}$, which divides the between-population term $F_2$ by $F_2$ plus the within-population heterozygosities \citep{hudson_estimation_1992,bhatia_estimating_2013}, we define
+\begin{equation}\label{eq:fst_eig}
+F_{ST}=\frac{V_B}{V_B+V_W}=\frac{\sum_k\tilde\lambda_k}{\sum_k\tilde\lambda_k+c\sum_i n_id_{ii}}.
+\end{equation}
+For diploid individuals ($n_i=2$), this is simply
+\begin{equation}\label{eq:fst_trace}
+F_{ST}=\frac{\operatorname{tr}(\mathbf{C})-c\operatorname{tr}(\mathbf{D})}{\operatorname{tr}(\mathbf{C})+c\operatorname{tr}(\mathbf{D})}.
+\end{equation}
+For hcPCA, eq.~\ref{eq:fst_eig} becomes $F_{ST}=\sum_{k=1}^M\lambda_k/(\sum_{k=1}^M\lambda_k+c\sum_in_id_{ii})$. For PPCA, the split depends on the number of retained PCs $q$; the discarded PCs are within-deme variation. Using $\sum_{k\le q}(\lambda_k-\hat\Psi_q)=\operatorname{tr}(\mathbf{C})-(M-1)\hat\Psi_q$, diploid data give
+\begin{equation}\label{eq:fst_ppca}
+F_{ST}^{(q)}=\frac{\operatorname{tr}(\mathbf{C})-(M-1)\hat\Psi_q}{\operatorname{tr}(\mathbf{C})+(M-1)\hat\Psi_q},
+\end{equation}
+which increases with $q$ because $\hat\Psi_q$ decreases.
+
+The denominator of eq.~\ref{eq:fst_eig} is fixed once the method and $q$ are chosen. The contribution of PC $k$, $\tilde\lambda_k/(V_B+V_W)$, is therefore additive, and the contributions sum to $F_{ST}$; this is the quantity we report on the PC axes. For classical PCA, $\mathbf{D}=\mathbf{0}$, so all variance is attributed to structure and eq.~\ref{eq:fst_eig} gives $F_{ST}=1$. This is the reason why the percentage of total variance cannot be compared with the hcPCA and PPCA contributions.
+
+
+\paragraph{Estimating Standard Errors}
+For statistical tests, we need to calculate the standard errors of
+$f$-statistics. We follow \cite{patterson_ancient_2012} and use a block-jackknife, since
+individual sites along a genome are not independent. In some cases, we can obtain a speed-up since the estimators only depend on sums over SNPs, which can be precomputed. For details on how we implement the block-jackknife, see Methods.
+
+
+\section{Results}
+\subsection{Example admixture graph}\label{sec:example}
+We simulated ten populations with 104 diploid individuals in total, five of which ($X_6$--$X_{10}$) arose through pairwise admixture among $X_1$--$X_5$, with gene flow from $X_3$ to $X_2$ at rate $\mu$ (Fig. \ref{fig2:sim}A; Methods); we use $\mu=0.05$ unless stated otherwise.
+
+\begin{figure*}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_example_graph.pdf}
+\caption{\textbf{Example graph.} \textbf{A}. Ten-population graph, with times in generations before present. Dashed lines show admixture events and the red arrow shows migration from $X_3$ to $X_2$. \textbf{B}. hcPCA biplots for one simulation at $\mu=0.05$.  \textbf{C}. Positions of all individuals on each of the first nine hcPCA components. Axis labels (B) and percentages (C) give, for each PC, its contribution to $F_{ST}$ (first number) and its share of the population-structure variance captured by the nine PCs (second number) \textbf{D}. Estimated $F_3(X_{10};X_1,X_2)$ (top) and $F_3(X_8;X_2,X_3)$ (bottom) for ADMIXTOOLS 2, classical PCA, PPCA and hcPCA. All split and gene-flow times were scaled so the $X_{10}$ admixture occurred 10, 40, 100 or 200 generations ago and the $X_8$ admixture 5, 20, 50 or 100 generations ago ($\mu=0.05$); Points show means over 20 simulations and bars show 95\% bootstrap intervals of the mean; the dashed line is the mean over simulations. PCA methods use nine PCs.}
+\label{fig2:sim}
+\end{figure*}
+
+\paragraph{Interpreting the PCs.}
+We show the resulting hcPCA-biplots in Fig. \ref{fig2:sim}B, and individual PCs in Fig. \ref{fig2:sim}C; the corresponding plots for classical PCA and PPCA are nearly identical (Supplementary Fig.~S1). The structure generated by the admixture graph is apparent in both visualization: The first PC mainly separates the ``left'' clade ($X_1$, $X_2$ and $X_{10}$)
+ from the clade containing $X_3$, $X_4$ and $X_7$. PC2, on the other hand, primarily separates out the outgroup $X_5$ from the remaining samples. Thus, even though $X_5$ has the deepest split, this is not apparent from PC1, where it falls close to zero. The larger number of individuals and higher divergence time make that split more important to explain variation in the data set; instead, the distance of $X_5$ to the remaining populations is captured by the overall large distance summed over all PCs, primarily concentrated on PC2.
+
+ Next, PC3 shows the axis of variation between $X_9$ and the remaining populations. Due to the old admixture event, it is hard to detect the signal for admixture: ($f_3(X_9; X_1, X_4) = 0.0179$). In comparison, the more recent admixture between $X_1$ and $X_2$ is
+ detectable: $f_3(X_{10}; X_1, X_2) = -0.0011$. PC4 and PC5 mainly model variation within the ``right'' clade, and PC6 splits up the ``left clade''. In all three of the PCs, populations outside the clades plot very close to zero, consistent with the idea that within-clade variation is independent of that of individuals outside the clade \citep{felsenstein_maximum-likelihood_1973}. Thus, for trees and admixture graph models, most PCs tend to show variation within a single clade, and we need a fairly large number of PCs to tease out the full tree, as the number of PCs required to represent a population trees is the number of populations minus one \citep{patterson_population_2006,felsenstein_maximum-likelihood_1973}.
+
+\subsection{Changing split times on the example graph}\label{sec:divergence}
+Lower divergence times result in smaller $F$-statistics, making them harder to estimate. We kept the topology and migration proportion fixed, but reduced all split and gene-flow  by a constant scaling factor (Fig. \ref{fig2:sim}D) Overall, shallower divergences resulted in much higher relative errors. For $F_3(X_{10};X_1,X_2)$, which is negative because $X_{10}$ is an admixture of $X_1$ and $X_2$ (Fig. \ref{fig2:sim}A), none of the methods were able to detect admixture in the two lowest divergence scenarios on individual-based data, but all of them except classical PCA detected admixture in the highest-divergence scenario. Population-based estimates are better, with much lower standard deviations. In contrast, the admixture event between the more deeply diverged populations $X_2$ and $X_3$ is easier to detect, particularly for population-level data.
+
+ \paragraph{PCA-based $F$-statistics.}We next compare how estimates of $F$-statistics differ between methods and the number of PCs retained. We calculate $F_2(X_1,X_4)$ from the example simulation, with all split and gene-flow times scaled by 0.05, 0.2 and 1 (Fig. \ref{fig:comparison}).
+
+For all analyses, we confirm the theoretical expectations that hcPCA converges to the true value, and PPCA and classical PCA both converge to the biased value as the number of PCs increases. However, while classical PCA consistently increases, PPCA has a plateau and for the scaling of 0.2 and 1, even 30 PCs remain very close to the true value. In contrast, for the lowest split time the bias is larger, likely because within-population variation is much larger.
+
+We also find that particularly for individual-based statistics and low divergence times, the bias term is substantially larger than the true value, for a scaling of 0.05; $f_2(X_1, X_4)~= 0.06$ and $F_2(X_1, X_4)~= 0.01$. We find that for 9 PCs, both hcPCA and PPCA are approximately unbiased, with standard deviations smaller than using all PCs (with 9 PCs, hcPCA gives 0.0121 and PPCA 0.0122, both with SD 0.0019, against a true value of 0.0114; hcPCA with all PCs gives 0.0100 with SD 0.0031).
+
+For hcPCA, we find that adding PCs in order of the absolute eigenvalue yields estimates very close to the true value between 9 and 30 PCs, whereas adding them in signed order induces a slight overestimate.
+
+
+
+\begin{figure*}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_f2_vs_pcs.pdf}
+\caption{\textbf{Example graph $F_2(X_1,X_4)$ with complete and missing data.} Columns: all times of the ten-population graph scaled by 0.05, 0.2 and 1 (left to right), with $\mu=0.05$. \textbf{A--C}. Complete data, population-based estimates (11 individuals per population). \textbf{D--F}. Complete data, individual-based estimates (one diploid individual per population). \textbf{G--I}. Missing data, scenario A (50\% of genotypes missing in every individual), individual-based. \textbf{J--L}. Missing data, scenario B (variable missingness), individual-based.  With missing data, PCA estimates use pairwise-complete covariances.
+hcPCA components are ordered either by signed eigenvalue (green) or by absolute eigenvalue (dark blue);
+Points and bars show means and $\pm2$ SD across simulations.
+The rightmost position uses all 103 PCs, and we plot ADMIXTOOLS 2 as a comparison.
+Dashed lines show the true value and dotted lines the uncorrected estimate. The vertical line marks $q=9$.}
+\label{fig:comparison}
+\end{figure*}
+
+\paragraph{Missing data}\label{sec:missing}
+We next investigate how missing data affects $F$-statistics. We consider two scenarios: (A) 50\% of genotypes are missing in every individual, and (B) each individual has a missing rate drawn uniformly between 0\% and 90\%, to mimic the variable missingness typical for ancient DNA data. Overall, we obtained the same quantitative patterns as for complete data, although standard deviations between simulations were consistently higher, as expected from less data. In admixture tests with missing data (scenario B), pairwise-complete hcPCA and observed-site-corrected PPCA with nine PCs were well calibrated ($|Z|>2$ in 5 of 100 null simulations each) and detected a 5\% pulse in 41 and 40 of 100 simulations, compared with 37 for ADMIXTOOLS 2 with \texttt{allsnps=TRUE}, whereas PPCA with EM imputation gave 47 false positives in 100 null simulations (Supplementary Fig.~S2).
+
+
+
+\paragraph{Admixture-test calibration}\label{sec:admixture-test}
+To measure how well admixture can be detected by different strategies to deal with missing data, we compare $F_4(X_1, X_2; X_3, X_4)$ in the example graph with migration rates of 0, 0.01 and 0.05 (100 simulations each) between simulations with missing data and complete data (Fig.~S2). We find that EM-imputation gives overall much higher false positive rates (about half of the simulations without gene flow had a |Z| > 2), whereas the pairwise strategies were better controlled. We found that admixtools using pairwise complete SNPs (\texttt{allsnps=TRUE}) had similar power to the PPCA and hcPCA approaches using 9 PC, and slightly higher than using all PCs. Removing any sites with missing data gave much noisier estimates.
+
+\subsection{Random admixture graphs}\label{sec:graphs}
+To test whether the results extend to other population histories, we simulated random admixture graphs with five sampled populations and 0, 1 or 2 pulses of admixture (Fig. \ref{fig:graphs}A), with root ages of 100, 300 or 1,000 generations (Methods).
+
+The results are overall consistent with those on the example graph, with PPCA and hcPCA tracking ADMIXTOOLS 2 closely, and classical PCA consistently overestimating $F_2$ (Fig. \ref{fig:graphs}B), with ADMIXTOOLS 2 performing very slightly better at the lowest depth, although well within a standard deviation of the simulations. Varying the number of PCs again shows the same behavior as in the example graph, with hcPCA performing consistently as long as the number of PCs is sufficient, and PPCA having a plateau at intermediate number of PCs. Split by the number of admixture pulses, the results are the same for graphs with 0, 1 and 2 pulses, with errors growing slightly with the number of pulses for all methods (Supplementary Fig.~S3).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig4_random_graphs.pdf}
+\caption{\textbf{Random admixture graphs.} \textbf{A}. Example graphs with 0, 1 and 2 admixture pulses. \textbf{B}. $F_2$, $F_3$ and $F_4$ RMSE (for $F_4$, all 15 four-population statistics), normalized by mean true $F_2$. Lines and bands show medians and interquartile ranges over 300 simulations per root age; PCA methods use 4 PCs. \textbf{C}. $F_2$ error relative to ADMIXTOOLS 2 against the number of PCs $q$ (300 simulations per root age; lines and bands show medians and interquartile ranges). The dotted vertical line marks the median hcPCA noise edge. }
+\label{fig:graphs}
+\end{figure}
+
+
+\subsection{Applications to the Allen Ancient DNA Resource}\label{sec:aadr} We analyzed present-day and ancient individuals genotyped on the Human Origins array \citep{lazaridis_ancient_2014,patterson_ancient_2012}. We used 1,133 present-day individuals from 61 West Eurasian populations, 616 individuals from 33 populations sampled worldwide, and the West Eurasian panel together with 795 ancient individuals from 53 West Eurasian groups dated between about 3,000 and 9,000 years ago (1,928 individuals; Supplementary Table~S1 and Methods). Missing genotypes were rare in the present-day individuals ($1.0\%$ and $0.4\%$), but affected $45.4\%$ of the genotypes of the ancient individuals, all of which are pseudo-haploid.
+
+We first compare PCA biplots from the Western Eurasian data with smartpca, hcPCA and PPCA (Fig. \ref{fig:aadr_modern}A-C). While the biplots are very similar, differences become apparent if we compare the PCA with the predicted $F_2$-statistics. Using just two PCs, smartpca predicts $F_2$ between populations about as well as hcPCA (r=0.87 and r=0.84). Using ten PCs, however, hcPCA improves (r=0.94) whereas smartpca does not (r=0.85). PPCA behaves like hcPCA (r=0.84 with two PCs, r=0.94 with ten PCs and r=0.996 with all PCs; Fig. \ref{fig:aadr_modern}D--F). Using all the PCs gives an almost perfect correlation (r=0.996; for both methods the population $F_2$ excludes the self-covariance of each individual, which removes the sampling noise, Methods), which increases to a perfect match when we use a population-level PCA instead. Positions on the first eight PCs are compared across methods in Supplementary Fig.~S4. We express the variance explained by each hcPCA and PPCA PC as its contribution to $F_{ST}$ (Methods), so that the contributions sum to $F_{ST}$. PC1 contributes $0.0041$ (hcPCA) and $0.0040$ (PPCA), i.e.\ 44\% and 45\% of the structure captured by the first ten PCs, whereas in smartpca it explains 0.8\% of the total variance. Summing the contributions (eq.~\ref{eq:fst_eig}) gives $F_{ST}=0.017$ for hcPCA (all PCs) and $0.009$ for PPCA ($q=10$) in West Eurasia, $0.130$ and $0.112$ in the worldwide panel, and $0.022$ (hcPCA with group heterozygosity) and $0.015$ (PPCA) in the ancient panel. We repeated the analysis for the worldwide panel, with similar results (Supplementary Fig.~S5).
+
+\subsubsection{Ancient Panel}
+We next turn our attention to the ancient panel including the ancient pseudo-haploid individuals (Fig. \ref{fig:aadr_ancient}). For smartpca, the PCs were fitted on the present-day individuals only and the ancient individuals were projected onto them (\texttt{lsqproject}), reflecting the current practice \citep{lazaridis_ancient_2014,haak_massive_2015}. For PPCA, all 1,928 individuals were included directly in the fit, using the observed-site-corrected covariance matrix. hcPCA is undefined for pseudo-haploid data since the heterozygosity term $x_{is}(1-x_{is})/(n_{is}-1)$ would divide by zero. Instead, we approximate each individual using the heterozygosity term from its group (Methods).
+
+We show the results in biplots for Fig. \ref{fig:aadr_ancient}A--C) and for the first eight PCs in Supplementary Fig.~S6. Overall, while hcPCA and PPCA are again similar, they are substantially different from the smartpca biplot of the same data.
+For hcPCA, the Mesolithic and early Neolithic individuals lie in the most extreme positions in PCA space, consistent with them being highly differentiated populations. Present-day Eurasians fall in a much smaller subspace, highlighting that present-day genetic variation is a result of admixture between these ancient groups. In contrast, most ancient populations are projected much closer to present-day people using smartpca.
+Fig \ref{fig:aadr_ancient}D reveals that this issue is systemic, and the projected samples consistently plot closer to the references than they actually are.
+
+To check that these differences are not due to mixing diploid and pseudo-haploid
+individuals, we redid the analysis making all present-day individuals
+pseudo-haploid by sampling one random allele (Supplementary Fig.~S7). hcPCA and
+PPCA were very similar, whereas smartpca fitted the ancient groups slightly less
+well $F_2$ correlation over all pairs 0.52 instead of 0.62 with two PCs).
+
+
+\begin{figure*}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_aadr_modern.pdf}
+\caption{\textbf{PCA and $F_2$ on present-day data.} \textbf{A--C}. First two PCs from smartpca, hcPCA and PPCA ($q=10$), all shown as PC scores in allele-frequency units (smartpca eigenvectors are scaled by the square root of their eigenvalues, converted as for the smartpca $F_2$; Methods). Axis labels give the variance explained by each PC: for smartpca as a percentage of the total variance; for hcPCA and PPCA as the contribution of the PC to $F_{ST}$ (first number) and as a percentage of the population-structure variance captured by the first ten PCs (second number). Individuals are coloured by region: Northern Europe (dark blue), Western and Southern Europe (light blue), Eastern Europe and the Volga (teal), Caucasus (green), Anatolia, Iran and the Levant (yellow), Arabian Peninsula (red), Jewish populations (purple). \textbf{D--F}. $F_2$ for the 1,830 population pairs against ADMIXTOOLS 2. smartpca: population-$F_2$ from the eigenvalue-weighted PCs (2 and 10 PCs). hcPCA and PPCA: individual-level estimates truncated at 2, 10, 30 and all PCs (orange, green, pink and blue). Labels inside each panel give the Pearson correlation with ADMIXTOOLS 2.}
+\label{fig:aadr_modern}
+\end{figure*}
+
+\begin{figure*}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_aadr_ancient.pdf}
+\caption{\textbf{PCA and $F_2$ including ancient DNA.} \textbf{A--C}. First two PCs from smartpca fitted on the present-day individuals with the ancient individuals projected, from individual-level hcPCA with the heterozygosity term estimated from the group allele frequency, and from PPCA fitted on all individuals. Axis labels and titles as in Fig.~\ref{fig:aadr_modern}; a version with every group labelled is shown in Supplementary Fig.~S8. Present-day individuals are coloured by region as in Fig.~\ref{fig:aadr_modern}; ancient individuals are triangles coloured by the median date of their group (key between the rows).
+\textbf{D--F}. $F_2$ for the 6,441 group pairs against ADMIXTOOLS 2 on pairwise-complete site sets (each pair uses the SNPs
+with at least two observed alleles in both groups); open triangles mark pairs involving an ancient group.
+\textbf{D}, smartpca $F_2$ from the eigenvalue-weighted PCs with 2 and 10 PCs; the labels give the Pearson correlation among present-day pairs only (the populations used to fit the PCs) and among all pairs including the projected ancient groups. E, individual-level hcPCA with group heterozygosity (2, 10 and all PCs; orange, green and blue). F, individual-level PPCA with 2, 10 and all PCs. Labels give Pearson correlations with ADMIXTOOLS 2.}
+
+\label{fig:aadr_ancient}
+\end{figure*}
+
+
+\section{Discussion}
+In this study, we present a statistical framework to jointly compute PCA and $F$-statistics. Many studies of population history, particularly using ancient DNA, use both of these tools, but use different assumptions, different models and different software for them. In contrast, our joint framework allows us to make sure that assumptions are consistent throughout the analysis. The key advantage is that the effect of modelling assumptions becomes apparent, and this also allows us to make novel recommendations about how PCA-based analyses should be performed and interpreted. The connections between $F$-statistics and PCA allow us to provide a better understanding on how different algorithms and normalizations emphasize different parts of the data.
+
+\subsubsection{Interpreting PCA plots}
+There is a considerable literature aimed at interpreting PCA-plots, which generally fall in two approaches: First, for simple models, such as lattice models \citep{novembre_interpreting_2008} and isolation-without-migration models \citep{mcvean_genealogical_2009}, the eigenvectors, and hence the PCs, can be calculated analytically. These approaches are powerful to understand the ``inner workings'' of PCA, but do not deal with the messiness inherent in genetic data. Thus, much more common are interpretations based on empirical observations, such as that the first PC commonly aligns with the axis of an expansion \citep{l_l_cavalli-sforza_history_1996}, that PCs tend to align with the branches of a population tree \citep{cavalli-sforza_analysis_1975} or that the first two PCs recap a map of Europe \citep{novembre_genes_2008}.
+
+However, these observational guidelines have proved not to hold particularly well in simulations, and have been shown to be strongly influenced by sampling schemes, simulation details and other factors \citep{novembre_interpreting_2008, degiorgio_geographic_2013, jay_anisotropic_2013} enough that interpretations of the first few PCs in terms of demographic history are frequently discouraged \citep{elhaik_principal_2022}.
+
+Our link between PCA and $F$-statistics provides a different way of interpreting PCA-plot, by studying PCA in terms of the embedded $F$-statistics. A key difference is that our approach is quantitative, and provides exact results when  all PCs are used, and good approximations when only the first few PCs are used \citep{peter_geometric_2022}. Then, $F$-statistics can directly be calculated from one-dimensional PCA-plots such as that in Figure \ref{fig2:sim}B: $F_2(X_1, X_2)$ is the sum, over the panels (PCs) of that figure, of the squared difference between the positions of $X_1$ and $X_2$ on each PC. Each PC thus contributes one term to $F_2(X_1, X_2)$, and the PC on which the two populations are furthest apart contributes the largest term.
+The drawback of our approach is that $F$-statistics are not directly interpretable in terms of demographic history, and we need additional steps to link them with what we are typically interested in.
+
+\subsubsection{Comparing PCA methods}\label{compare_pca_discussion}
+The three different PCA methods we discuss here differ primarily in how they consider within-population differentiation. Classical PCA is mathematically the simplest, and currently the most widely used method for visualizing population structure. It has an interpretation in terms of pairwise coalescent times \citep{mcvean_genealogical_2009}. However, because classical PCA incorporates \emph{all} variation in the data, it does not distinguish between population structure and sampling noise. Thus, in our opinion classical PCA should be the primary choice for analyses primarily aimed at quality control, because incorporating noise allows it to reveal technical artifacts and outliers. Effects of different sequencing or capturing techniques will very often be visible on a PCA-plot, while they may be more hidden and only partially corrected in PPCA.
+
+Our results suggest that the methods that separate sampling noise from population structure, such as PPCA and hcPCA, are preferable to classical PCA when the primary goal is to depict population structure. The advantage is that if we added an additional individual from a population already represented in the data, it is expected to fall on the same point as the other individuals in the population.
+
+
+hcPCA goes one step further by modelling heterozygosity explicitly, resulting in the same modelling assumptions that underly $F$-statistics, making them directly comparable. One advantage of hcPCA is that the eigenvalues corresponding to the PCs irrelevant for population variation have an expectation of zero. Since these eigenvalues are directly proportional to the amount of variance explained per PC, and to the contribution to $F$-statistics,
+we found that truncating them will yield good results (Figure \ref{fig:comparison}).
+
+These issues based on PCA algorithm are compounded when using software that uses different assumptions. By default, smartpca weights SNPs by the inverse of their expected variance \citep{patterson_population_2006}, whereas $F$-statistics calculated using admixtools weighs all SNPs equally. Either convention is defendable, and usually result in little difference in a PCA-biplot, with the weighted emphasizing rare variants, and thus recent structure, more.
+To our knowledge, these differences are mainly due to historical conventions and ease-of-use of software packages, with no biological reason why the normalization should differ between PCA and $F$-statistics. In contrast, the joint framework makes the assumptions consistent, and thus makes hcPCA and $F$-statistics directly comparable.
+
+We note that the existing approach of using MDS on outgroup-$f_3$-statistics (typically on $1-f_3$ relative to Mbuti; \citealp{nakatsuka_ancient_2020,posth_palaeogenomics_2023}) reproduces the individual-level hcPCA almost exactly ($r=0.999$ and $0.997$ for the first two dimensions; Supplementary Fig.~S9). However, the arbitrary constant (1) slightly distorts the projections, and consequentially precludes interpretation of the MDS axes in terms of variance explained.
+
+When dealing with missing data, we found that covariances computed from pairwise complete observations give estimates that are close to the truth for a moderate number of PCs, and that hcPCA with all PCs agrees with ADMIXTOOLS 2.
+
+
+A further approach that is used for ancient DNA is to project low-coverage data onto a ``reference''-data set. This has three useful advantages: First, the overall shape of the PCA only depends on the reference data set. Thus, PCA-plots using the same reference data become directly comparable, which can be useful as a quick way of assessing population variation, e.g. using the Western Eurasian PCA used in studies of Holocene ancient DNA studies from Europe and Western Asia \citep{haak_massive_2015}. Second, it deals with missing data in the projected samples, because often only a subset of sites are required for an accurate projection. Third, it also deals with sampling noise in the projected sample, because the sampling noise is orthogonal to the variation in the reference data set, and thus gets removed by the projection.
+
+The drawback of reference-based projection is apparent from Fig. \ref{fig:aadr_ancient}, in that it greatly distorts the variation present in the data: without a correction, projected samples shrink towards the origin \citep{patterson_population_2006, wang_improved_2015}. In Western Eurasia, the genetic differences between ancient human groups are almost an order of magnitude larger than differences between present-day Europeans \citep{haak_massive_2015, lazaridis_ancient_2014}. Thus projecting ancient samples onto a modern reference data sets only captures a small fraction of the variation in the data. In contrast, including the ancient samples directly into the PCA gives the more natural interpretation that the present-day individuals are the result of admixture between the ancient groups.
+
+Like $F$-statistics, hcPCA needs a heterozygosity correction that is undefined for a single pseudo-haploid individual; estimating it from the individual's group, as we did for the ancient panel, resolves this when group labels are available.
+
+
+
+
+\subsubsection{Plotting PCs}
+Our connections between $F$-statistics and PCA in a joint framework directly suggest some recommendations for how PCs should be plotted when displaying population genetic variation.
+
+First, the scale at which PCs are plotted matters, and the units on the different PCs should be comparable (Figure \ref{fig2:sim}B). Thus, we recommend that PCA-biplots should be plotted with ``fixed'' aspect ratios where the x- and y-axes have the same units and scale, contrary to the current common practice where the axes are scaled arbitrarily (e.g.\ \citealp{novembre_genes_2008, peter_genetic_2020}). It also highlights the benefits of plotting PCs on a shared axis such as in Figure \ref{fig2:sim}B, where the decreased variance explained by each subsequent PC is directly visualized, and tens of PCs can be plotted jointly.
+
+Second, it has been a ``best-practices'' suggestion that PCs are plotted along with the proportion of variance explained by each PC (e.g.\ \citealp{novembre_recent_2016, elhaik_principal_2022}). While we think this holds, the proportion of variance means different things for classical PCA (total variance, including sampling noise), PPCA (where $q$ implicitly sets it), hcPCA and projected PCA \citep{patterson_population_2006}, so these percentages are not directly comparable. The contribution to $F_{ST}$ (eq.~\ref{eq:fst_eig}) puts hcPCA and PPCA on a common scale.
+
+\subsubsection{Grouping individuals}
+A benefit of the interpretation that we developed is that it demonstrates when and how we can use PCA to group individuals into populations for $F$-statistics-based analysis.
+Thus, the groupings of individuals into populations becomes a result of the analysis, as opposed to an \textit{a priori} assumption set by the researcher.
+
+This \textit{a priori} grouping may lead to difficulties in analyses, for example when dealing with recent migrants, or when grouping sparsely sampled populations \citep{shringarpure_effects_2014}. As ancient genetic sampling becomes more dense, recent migrants have become increasingly prevalent in data sets. These migrants are important, because they allow tracking of movements -- often over large distances -- within the last handful of generations. Thus, these recent migrants have become an important focus of study and it is desirable to distinguish recent migration from the more distant-in-time migration that is ordinarily the focus of $F$-statistic analyses.
+
+A PCA will reveal such recent migrants as outliers of that group with their population-of-origin, whereas they would be missed by $F$-statistics.
+
+In sparsely sampled populations, it is often necessary to group individuals that span relatively large areas or times to get to a usable sample size, particularly for regions where DNA preservation is poor. However, grouping genetically distinct individuals can be risky, as population substructure can invalidate the interpretation of $F$-statistic-tests \citep{peter_admixture_2016}. However, PCA provides a meaningful and simple way to assure that populations are devoid of relevant substructure: If individuals  cluster tightly on \emph{all} PCs that are meaningful for between-cluster variation, they can safely be grouped. However, if there is within-population variation that is correlated with other populations, then $F$-statistic-tests cannot be used to test for admixture.
+
+As discussed above, these considerations hold particularly when using a PCA method that separates sampling noise from population structure, such as PPCA or hcPCA. For classical PCA, clustering will also be impacted by sample quality and depth - which can be separated out effectively by the probabilistic methods.
+
+
+\section{Methods}\label{ch2_methods}
+
+\subsection{PPCA implementation}\label{method-ppca}
+
+We implement PPCA by maximum likelihood following \cite{tipping_probabilistic_1999-1}; for complete data this is the eigendecomposition described in the Theory section.
+
+\subsection{Missing data with observed-site correction}\label{method-obs-site}
+For missing data, we use pairwise-complete data to calculate $F_2$-statistics. This is equivalent to setting the value of the SNP to the mean of the observed genotypes for individuals in which it is observed, and adjusting the denominator to the number of observed SNPs. For hcPCA, we also adjust the heterozygosity term to the number of observed SNPs.
+
+As an alternative, we impute the missing entries by EM, an approach inspired by EMU \citep{meisner_large-scale_2021} that is based on the PPCA model instead of classical PCA. With individuals as rows, the algorithm used for Supplementary Fig.~S2 is
+\begin{enumerate}
+    \item Center each SNP on the mean of its observed genotypes to obtain $\MX_c$.
+    \item Set missing entries of $\MX_c$ to 0 (mean imputation).
+    \item Compute $\mathbf{C} = \frac{1}{S} \MX_c\MX_c^T$, where $S$ is the total number of SNPs, and its eigendecomposition $\mathbf{C} = \mathbf{V}\Lambda\mathbf{V}^T$.
+    \item Estimate the noise variance as the mean of the trailing eigenvalues, $\Psi = \frac{1}{M-q} \sum_{j=q+1}^{M} \lambda_j$.
+    \item Reconstruct the data from the $q$ retained components with PPCA shrinkage, $\hat{\MX} = \mathbf{V}_q\,\mathrm{diag}\bigl(\max(\lambda_j-\Psi,0)/\lambda_j\bigr)\,\mathbf{V}_q^T\MX_c$.
+    \item Replace the missing entries of $\MX_c$ with the corresponding entries of $\hat{\MX}$; observed entries are not changed.
+    \item Repeat steps 3--6 for a fixed number of iterations (30 in Supplementary Fig.~S2), or until convergence.
+\end{enumerate}
+After the last iteration, PPCA is fitted to the imputed matrix as for complete data, with $\hat{\Psi}=\sum_{j>q}\lambda_j/(M-q-1)$, and $F$-statistics are computed from the fitted components. To avoid bias, we also use the observed-site correction to account for the lower amount of data.
+
+\subsection{Calculation of standard errors}
+
+We use a block-jackknife approach to calculate standard errors \citep{kunsch_jackknife_1989, maier_limits_2022}. In the simulations, we divide the genome into 2 Mb blocks, and estimate PCs and $F$-statistics with one block removed. We calculate the variance similar to ADMIXTOOLS 2 using
+
+\begin{align}\label{eq:bjk_var}
+V &= \frac{1}{K} \sum_{i=1}^K \frac{S-s_i}{s_i} (\hat{\theta} - \theta_i)^2
+\end{align}
+
+Here, $V$ is the variance of a statistic $\theta$, $\hat{\theta}$ is the average estimate of the statistic, and $\theta_i$ is the estimate with block $i$ removed. $K$ denotes the number of blocks, $s_i$ the number of sites in block $i$, and $S$ is the total number of sites.
+
+\subsection{Number of PCs for hcPCA}\label{method-lse-rank}
+For hcPCA, the eigenvalues of components that reflect only sampling noise have expectation zero, and are therefore spread around zero. For most analyses, we retain the PCs whose eigenvalue exceeds $|\lambda_{\min}|$, the absolute value of the most negative eigenvalue. The number of PCs is chosen once from the full data and kept fixed for all jackknife replicates. Alternatively, we used a fixed number of PCs, ordered either by signed or absolute value, or use all PCs (eq.~\ref{eq:f_lse}).
+
+\subsection{Simulation pipeline} We used slendr \citep{petr_slendr_2022} to simulate 4 populations with 11 individuals each and 6 populations with 10 individuals each. We used a mutation rate of $10^{-8}$ per base per generation, a recombination rate of $10^{-8}$ per base per generation, and a generation time of 30 years. We set the effective population size for each population to 1000. Five of these populations were created by admixing other populations to create a complex scenario. Additionally, we created a gene-flow event from $X_3$ to $X_2$ 500 generations ago, at a rate $\mu=0$, 0.01 or 0.05 (Fig. \ref{fig2:sim}A). We calculated true $F$-statistics from the simulated samples using the branch lengths of the trees, using the functions implemented in \texttt{tskit} \citep{baumdicker_efficient_2022}. We used eigenstrat files as input for all PCA methods and ADMIXTOOLS 2.
+We generated 20 simulations at $\mu=0.05$ for each time scaling, and 100 per migration rate for the admixture tests with missing data (Supplementary Fig.~S2). Missing genotypes were introduced by masking genotypes at random, either $50\%$ in every individual (scenario A) or with a missing rate drawn for each individual from $U(0, 0.9)$ (scenario B).
+For the analysis of divergence times, all split and gene flow times of the original ten-population history were multiplied by a factor of 0.05, 0.2, 0.5 or 1, with the migration proportion fixed at $\mu=0.05$ and 20 simulations per time scale for the comparison in Results.
+
+\paragraph{Random admixture graphs}\label{method-graphs}
+We generated 30 random admixture graphs with five sampled populations: for each of 0, 1 and 2 pulses of admixture, 10 graphs. The topology was drawn by random pairwise merging of the five lineages, and the ages of internal nodes were drawn at random, with the root age fixed to 100, 300 or 1,000 generations. Effective population sizes varied between branches as a random walk on the logarithmic scale, truncated to 250--4,000. Admixture pulses had weights between 0.15 and 0.5. We simulated 10 diploid individuals per population, and generated $100$ Mb of sequence with a mutation and recombination rate of $10^{-8}$ per base per generation using msprime \citep{baumdicker_efficient_2022}, with 10 independent simulations for each graph and root age. True $F_2$-statistics were calculated from the expected pairwise coalescence times \citep{peter_admixture_2016} obtained from the demographic model.
+
+
+\subsection{Classical PCA and ADMIXTOOLS 2 settings}\label{method-settings}
+Classical PCA of complete data was computed in R \citep{r_core_team_r_2025} with \texttt{prcomp}, i.e. by singular value decomposition of the SNP-wise mean-centered genotype matrix without scaling, for missing data, we used pairwise-complete observations corrected for the number of shared observations, as detailed above. For the data applications, we used smartpca \citep{patterson_population_2006,price_principal_2006} (EIGENSOFT 9.0.0, smartpca version 18725) with the default settings, except for \texttt{numoutlieriter=0} and \texttt{lsqproject=YES} to project ancient individuals onto the PCA fitted on present-day individuals.
+
+We ran ADMIXTOOLS 2 \citep{maier_limits_2022} (version 2.0.10) in three ways. First, with \texttt{extract\_f2} using \texttt{maxmiss=1}, and the defaults for all other options (\texttt{poly\_only} for $f_2$, \texttt{adjust\_pseudohaploid=TRUE}, and blocks of $2$ Mb for simulated data without genetic positions), followed by $f_2$, $f_3$ and $f_4$ computed from the $f_2$ blocks. For the random admixture graphs, we used \texttt{extract\_f2} with \texttt{maxmiss=1}, \texttt{poly\_only=FALSE}, \texttt{adjust\_pseudohaploid=FALSE} and 2 Mb blocks. For the Human Origins data, we computed $F_2$ on pairwise-complete site sets, which is equivalent to running \texttt{extract\_f2} with \texttt{minac2=TRUE} separately for each pair of populations (see below). For the exact comparisons with hcPCA, we ran ADMIXTOOLS 2 with \texttt{poly\_only=FALSE} and \texttt{adjust\_pseudohaploid=FALSE}. For the admixture tests with missing data (Supplementary Fig.~S2), ADMIXTOOLS 2 with \texttt{allsnps=TRUE} was run directly on the genotypes without ploidy inference and with \texttt{poly\_only=FALSE}.
+
+
+
+\subsection{Human Origins data}\label{method-aadr}
+We used the Human Origins release of the Allen Ancient DNA Resource version 66.p1 (584,131 SNPs; \citealt{mallick_allen_2024}).
+Present-day individuals genotyped on the Human Origins array with ``PASS'' assessment were selected by the population labels of an earlier analysis \citep{peter_geometric_2022}.
+The ancient panel contains 795 dated individuals from 53 West Eurasian groups with ``PASS'' assessment and at least 30,000 covered Human Origins SNPs, located between 30--72$^\circ$N and 12$^\circ$W--70$^\circ$E, from groups with at least 20 such individuals and a median date older than 3,000 years BP; at most 15 individuals were sampled per group (Supplementary Table~S1).
+
+Labels flagged as outliers, duplicates, relatives or contaminated were excluded, and for individuals with several data sets we used the pseudo-haploid data set with most SNPs. Genotypes were restricted to autosomal SNPs that are polymorphic in each panel (519,726, 560,677 and 541,304 SNPs for the West Eurasian, worldwide and ancient panels). Individual-level PPCA and hcPCA use the pairwise observed-site-corrected covariance matrices. We obtained population-level $F_2$s from the individual-level reconstructions using eq. 13 of \cite{peter_admixture_2016}.
+
+Population-aggregated hcPCA and PPCA use the same per-pair site sets. For individual-level hcPCA on pseudo-haploid data we replace the genotype-based heterozygosity term $x_{is}(1-x_{is})/(n_{is}-1)$, which is undefined for a single observed allele, by the group-heterozygosity.
+
+\paragraph{Variance explained and $F_{ST}$.} On each axis we report the contribution of the PC to $F_{ST}$ (eq.~\ref{eq:fst_eig}) and its share of the structure variance captured by the first ten PCs. PPCA uses $q=10$. For hcPCA on the ancient panel, $d_{ii}$ is the group-frequency estimate, so that pseudo-haploid individuals contribute $n_i=1$ allele. The panel subtitles give $F_{ST}$, summed over all PCs for hcPCA and over the first ten PCs for PPCA. smartpca normalizes its eigenvalues to sum to the number of individuals minus one and has no noise term, so for smartpca we report the percentage of the total variance, $\lambda_k/\sum_j\lambda_j$.
+
+\section{Availability of data and materials}
+
+An open-source implementation of our snakemake pipeline to estimate PCA and $F$-statistics, along with a toy example dataset, and the scripts to generate our simulations are available on GitHub \url{https://github.com/benjaminpeter/pca_fstats_paper}. Human Origins data are part of the Allen Ancient DNA Resource version 66.p1 (Harvard Dataverse, doi:10.7910/DVN/FFIDCW, version 14).
+
+\section{Acknowledgments}
+During the revision of this manuscript, the authors used Claude (Anthropic), via the Claude Science application (versions 0.1.49-0.1.76), to assist with running analysis code (including the Snakemake pipeline that produces all simulations, figures and quoted numbers), generating figures, checking the code and math for accuracy, checking references and cross-references (including in the response to the reviewers). AI was not used for the original study design, the initial analyses or the first version of the manuscript. The authors reviewed and verified all AI-assisted code, results and text, and take full responsibility for the content of the manuscript.
+
+\section{Appendix}\label{appendix}
+
+Here, we show that hcPCA \citep{cabreros_likelihood-free_2019} leads to unbiased $F$-statistics. We use the matrix $\mathbf{G}$ of eq.~\ref{eq:hcpca_G}, computed from the (uncentered) allele frequency matrix $\mathbf{X}$ of $M$ individuals and $S$ SNPs. The diagonal matrix $\mathbf{D}$ has $d_{ij} = 0$ for $i \neq j$ and
+\begin{equation}
+    d_{ii} = \frac{1}{S}\sum_{s=1}^S x_{is}(1-x_{is}),
+\end{equation}
+for diploid data. This is same as the correction term given by \cite{reich_reconstructing_2009} and \cite{patterson_ancient_2012}, except here we are calculating individual-based covariance matrix, and so the denominator term $n_{is} -1 = 1$, where $n_{is}$ is the number of haploids.
+
+Thus,
+\begin{subequations}\begin{align}
+    g_{ii} &= \frac{1}{S}\sum_{s=1}^S x_{is}^2 - d_{ii} \\
+    g_{ij} &= \frac{1}{S}\sum_{s=1}^S x_{is}x_{js}
+\end{align}\end{subequations}
+Consider now
+\begin{align}
+    g_{ii} + g_{jj} - 2 g_{ij}
+     &= \frac{1}{S}\sum_{s=1}^S x_{is}^2 - d_{ii} + \frac{1}{S}\sum_{s=1}^S x_{js}^2 - d_{jj} - \frac{2}{S}\sum_{s=1}^S x_{is}x_{js}\nonumber \\
+    &= \frac{1}{S} \sum_{s=1}^S (x_{is} - x_{js})^2 - d_{ii} - d_{jj} \\
+    &= f_2(X_i,X_j)\nonumber
+\end{align}
+
+Hence the matrix $\mathbf{G}$ can be used to estimate unbiased $F_2$-statistics.
+
+
+% Bibliography style is supplied by gsajnl (genetics.bst).
+
+\bibliography{references}
+
+\end{document}

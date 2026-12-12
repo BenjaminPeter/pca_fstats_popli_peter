@@ -1,0 +1,52 @@
+# Full configuration: reproduces every figure, table and number of the revised manuscript.
+# Set the three /ABSOLUTE/PATH/TO/ entries below before running (absolute paths are required: some rules change directory).
+profile: full
+global_seed: 20261125
+workdir: /ABSOLUTE/PATH/TO/work     # simulations and per-replicate intermediates (large; not archived)
+outdir: /ABSOLUTE/PATH/TO/results               # figures/, tables/, numbers.csv, seeds.csv (the clean copy of all results)
+
+sim:                          # ten-population model (slendr)
+  Ne: 1000
+  nind: 100                   # 104 individuals in total (X1-X4: 11 each, X5-X10: 10 each)
+  length: 1.0e8
+  mutation_rate: 1.0e-8
+  recombination_rate: 1.0e-8
+  main_sp: 1000               # time scaling x 1000 of the main simulations (scaling factor 1)
+mu_list: [0, 0.01, 0.05]      # migration proportion X3 -> X2 (not a mutation rate)
+runs_f4: 100                  # Supplementary Fig. S2: runs per mu (scenario B)
+runs_complete: 20             # exact-identity check (hcPCA all PCs = ADMIXTOOLS 2): runs at mu = 0.05
+ploidy_check_runs: 20         # ADMIXTOOLS 2 ploidy-inference check: runs per mu (3 x 20 = 60 simulations)
+divergence:                   # Figs 2D and 3
+  sp_list: [50, 200, 500, 1000]   # scaling factors 0.05, 0.2, 0.5, 1
+  runs: 20
+q: 9                          # PCs for the ten-population model
+q_list: [2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 19, 20, 23, 25, 27, 30, 31, 35]   # complete data (all PCs added automatically)
+q_list_missing: [2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 19, 20, 23, 25, 27, 30, 31, 35]
+miss_rate: 0.5                # scenario A
+em:                           # PPCA with EM imputation (Supplementary Fig. S2): fixed number of iterations
+  max_iters: 30
+  tol: 0.0
+
+graphs:                       # random admixture graphs (Figs 1 and 4)
+  depths: [100, 300, 1000]
+  ks: [0, 1, 2]
+  n_graphs: 10
+  n_reps: 10
+  nind: 10
+  length: 1.0e8
+  q: 4
+  seed_offset: 0
+fig1:                         # replicate shown in Fig 1: 2 pulses, graph 1, root age 1,000 generations
+  depth: 1000
+  k: 2
+  gid: 1
+  rid: 1
+  q: 4
+
+aadr:                         # AADR v66.p1 Human Origins release (not redistributable)
+  enabled: true
+  input_dir: /ABSOLUTE/PATH/TO/data/aadr_v66p1   # HO.ind, HO.anno, HO.snp, v66.p1_HO.geno
+
+figures:
+  bootstrap_resamples_fig2: 5000
+  bootstrap_resamples_fig4: 2000

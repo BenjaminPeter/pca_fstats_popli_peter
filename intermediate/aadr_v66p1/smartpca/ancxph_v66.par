@@ -1,0 +1,10 @@
+genotypename: /home/bp/proj/pca/clean/res/pipeline_work/aadr/panels/ancxph_v66.geno
+snpname: /home/bp/proj/pca/clean/res/pipeline_work/aadr/panels/ancxph_v66.snp
+indivname: /home/bp/proj/pca/clean/res/pipeline_work/aadr/panels/ancxph_v66.ind
+evecoutname: /home/bp/proj/pca/clean/res/pipeline_work/aadr/smartpca/ancxph_v66.evec
+evaloutname: /home/bp/proj/pca/clean/res/pipeline_work/aadr/smartpca/ancxph_v66.eval
+numoutevec: 10
+numoutlieriter: 0
+numthreads: 4
+poplistname: /home/bp/proj/pca/clean/pipeline/workflow/../resources/aadr/we_v66.poplist
+lsqproject: YES

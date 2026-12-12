@@ -1,0 +1,155 @@
+design,method,q,f2_X1X4
+Population-based,classical PCA,2,0.025205794293153
+Population-based,classical PCA,3,0.02555012619452172
+Population-based,classical PCA,4,0.026935201548619066
+Population-based,classical PCA,5,0.028198899724230123
+Population-based,classical PCA,6,0.030563610503002443
+Population-based,classical PCA,7,0.03081038752708132
+Population-based,classical PCA,8,0.03095195294948328
+Population-based,classical PCA,9,0.03110849166960583
+Population-based,classical PCA,10,0.03119496613235987
+Population-based,classical PCA,15,0.03123193894512689
+Population-based,classical PCA,19,0.03127052489884496
+Population-based,classical PCA,20,0.03127323462678014
+Population-based,classical PCA,23,0.03128082337136595
+Population-based,classical PCA,25,0.03128639005757484
+Population-based,classical PCA,27,0.031293983825487204
+Population-based,classical PCA,30,0.031296015561304076
+Population-based,classical PCA,31,0.03130977963563548
+Population-based,classical PCA,35,0.03134794458707869
+Population-based,classical PCA,103,0.031464557349419546
+Population-based,hcPCA,2,0.02433142428797532
+Population-based,hcPCA,3,0.024645382940438852
+Population-based,hcPCA,4,0.025889653640297144
+Population-based,hcPCA,5,0.026820780697822556
+Population-based,hcPCA,6,0.028500717708568147
+Population-based,hcPCA,7,0.028625882167338842
+Population-based,hcPCA,8,0.02875429143036396
+Population-based,hcPCA,9,0.02878425058941856
+Population-based,hcPCA,10,0.028784729984654728
+Population-based,hcPCA,15,0.028799468509955885
+Population-based,hcPCA,19,0.028802959104193403
+Population-based,hcPCA,20,0.028803649270963943
+Population-based,hcPCA,23,0.028806768886251242
+Population-based,hcPCA,25,0.02880751239046749
+Population-based,hcPCA,27,0.02880785060464565
+Population-based,hcPCA,30,0.02881415187453309
+Population-based,hcPCA,31,0.02881424042412637
+Population-based,hcPCA,35,0.02881711077854171
+Population-based,hcPCA,103,0.028810775490163778
+Population-based,hcPCA (|eigenvalue| order),2,0.024331424287975315
+Population-based,hcPCA (|eigenvalue| order),3,0.024645382940438845
+Population-based,hcPCA (|eigenvalue| order),4,0.025889653640297137
+Population-based,hcPCA (|eigenvalue| order),5,0.02682078069782255
+Population-based,hcPCA (|eigenvalue| order),6,0.02850071770856814
+Population-based,hcPCA (|eigenvalue| order),7,0.028625882167338836
+Population-based,hcPCA (|eigenvalue| order),8,0.028754291430363954
+Population-based,hcPCA (|eigenvalue| order),9,0.028784250589418553
+Population-based,hcPCA (|eigenvalue| order),10,0.02878472998465472
+Population-based,hcPCA (|eigenvalue| order),15,0.028796922976946256
+Population-based,hcPCA (|eigenvalue| order),19,0.028797710409943826
+Population-based,hcPCA (|eigenvalue| order),20,0.02879770846317303
+Population-based,hcPCA (|eigenvalue| order),23,0.028800592003225198
+Population-based,hcPCA (|eigenvalue| order),25,0.028800497740327637
+Population-based,hcPCA (|eigenvalue| order),27,0.028799979380575776
+Population-based,hcPCA (|eigenvalue| order),30,0.028800248187912686
+Population-based,hcPCA (|eigenvalue| order),31,0.028800153093242763
+Population-based,hcPCA (|eigenvalue| order),35,0.02880131475045383
+Population-based,hcPCA (|eigenvalue| order),103,0.028809445690750172
+Population-based,PPCA,2,0.024084266650993766
+Population-based,PPCA,3,0.024425981621564834
+Population-based,PPCA,4,0.025606152820989526
+Population-based,PPCA,5,0.02660811135095133
+Population-based,PPCA,6,0.028345771202690953
+Population-based,PPCA,7,0.02849222876441253
+Population-based,PPCA,8,0.02856960871420874
+Population-based,PPCA,9,0.02864765384651402
+Population-based,PPCA,10,0.028696879213418472
+Population-based,PPCA,15,0.028777107024010023
+Population-based,PPCA,19,0.02883666195227451
+Population-based,PPCA,20,0.02884889113035373
+Population-based,PPCA,23,0.028885238215057802
+Population-based,PPCA,25,0.02890858799460351
+Population-based,PPCA,27,0.028932375544598057
+Population-based,PPCA,30,0.028964402382717476
+Population-based,PPCA,31,0.028978425309621844
+Population-based,PPCA,35,0.02902807313073088
+Population-based,PPCA,103,0.031464181060587085
+Population-based,uncorrected (all PCs),103,0.031464557349419525
+Individual-based,classical PCA,2,0.026604057984299767
+Individual-based,classical PCA,3,0.026980600266671272
+Individual-based,classical PCA,4,0.028291662944606347
+Individual-based,classical PCA,5,0.02930637555116728
+Individual-based,classical PCA,6,0.031427571505207065
+Individual-based,classical PCA,7,0.0315221776009554
+Individual-based,classical PCA,8,0.03181272411575507
+Individual-based,classical PCA,9,0.03210889303098528
+Individual-based,classical PCA,10,0.032113861454647306
+Individual-based,classical PCA,15,0.03285273918540037
+Individual-based,classical PCA,19,0.033626065909716896
+Individual-based,classical PCA,20,0.033626209342838
+Individual-based,classical PCA,23,0.03386148476108659
+Individual-based,classical PCA,25,0.03473476568806823
+Individual-based,classical PCA,27,0.0351176519644632
+Individual-based,classical PCA,30,0.03608133907747085
+Individual-based,classical PCA,31,0.03610785379023997
+Individual-based,classical PCA,35,0.03732242062280702
+Individual-based,classical PCA,103,0.05766816345683809
+Individual-based,hcPCA,2,0.025662686793818543
+Individual-based,hcPCA,3,0.026003608461863052
+Individual-based,hcPCA,4,0.027158290963405708
+Individual-based,hcPCA,5,0.027880193699597006
+Individual-based,hcPCA,6,0.029377053906418437
+Individual-based,hcPCA,7,0.029411342099961626
+Individual-based,hcPCA,8,0.029610180177020953
+Individual-based,hcPCA,9,0.02961062882070564
+Individual-based,hcPCA,10,0.02967192773460726
+Individual-based,hcPCA,15,0.030116393590068402
+Individual-based,hcPCA,19,0.03036818908217096
+Individual-based,hcPCA,20,0.030368500612073898
+Individual-based,hcPCA,23,0.0304971973424507
+Individual-based,hcPCA,25,0.030623891036307003
+Individual-based,hcPCA,27,0.030660976923426064
+Individual-based,hcPCA,30,0.030807958589358773
+Individual-based,hcPCA,31,0.030820987733840653
+Individual-based,hcPCA,35,0.031150375362610765
+Individual-based,hcPCA,103,0.02820710841656608
+Individual-based,hcPCA (|eigenvalue| order),2,0.025662686793818543
+Individual-based,hcPCA (|eigenvalue| order),3,0.026003608461863052
+Individual-based,hcPCA (|eigenvalue| order),4,0.027158290963405708
+Individual-based,hcPCA (|eigenvalue| order),5,0.027880193699597006
+Individual-based,hcPCA (|eigenvalue| order),6,0.029377053906418437
+Individual-based,hcPCA (|eigenvalue| order),7,0.029411342099961626
+Individual-based,hcPCA (|eigenvalue| order),8,0.029610180177020953
+Individual-based,hcPCA (|eigenvalue| order),9,0.02961062882070564
+Individual-based,hcPCA (|eigenvalue| order),10,0.02967192773460726
+Individual-based,hcPCA (|eigenvalue| order),15,0.030030876434836887
+Individual-based,hcPCA (|eigenvalue| order),19,0.030063081528749265
+Individual-based,hcPCA (|eigenvalue| order),20,0.030062003705482045
+Individual-based,hcPCA (|eigenvalue| order),23,0.03021396685651359
+Individual-based,hcPCA (|eigenvalue| order),25,0.03011978983074297
+Individual-based,hcPCA (|eigenvalue| order),27,0.030032114086951372
+Individual-based,hcPCA (|eigenvalue| order),30,0.029449840481626896
+Individual-based,hcPCA (|eigenvalue| order),31,0.029440896256287603
+Individual-based,hcPCA (|eigenvalue| order),35,0.02936459262971651
+Individual-based,hcPCA (|eigenvalue| order),103,0.028172289979793826
+Individual-based,PPCA,2,0.025420595264725898
+Individual-based,PPCA,3,0.02579221336443819
+Individual-based,PPCA,4,0.026914655048668717
+Individual-based,PPCA,5,0.027728801784238186
+Individual-based,PPCA,6,0.029291320201295552
+Individual-based,PPCA,7,0.029360654084709562
+Individual-based,PPCA,8,0.029499827595078635
+Individual-based,PPCA,9,0.029632521847973683
+Individual-based,PPCA,10,0.029650649816209646
+Individual-based,PPCA,15,0.0299768194539722
+Individual-based,PPCA,19,0.03026824993867306
+Individual-based,PPCA,20,0.030284094023857695
+Individual-based,PPCA,23,0.030398684261972883
+Individual-based,PPCA,25,0.03066907250161591
+Individual-based,PPCA,27,0.03080895172816076
+Individual-based,PPCA,30,0.031114671037319762
+Individual-based,PPCA,31,0.031143738257084042
+Individual-based,PPCA,35,0.03151894356448021
+Individual-based,PPCA,103,0.05766742742509917
+Individual-based,uncorrected (all PCs),103,0.05766816345683809

@@ -1,0 +1,2 @@
+mu,run,S,n_quartet,F4_hcpca,F4_identity,F4_at2jk,SE_at2jk,Z_at2jk,K_at2,max_abs_loo_G_vs_identity,F4_msjk,SE_msjk,Z_msjk,K_ms,frac_pairwise_cross_mean,frac_any_pair_observed
+0.01,11,118488,1735,-1.734723475976807e-18,0.0,0.0,0.0,,50,8.673617379884035e-18,0.0,0.0,,50,0.2071559989197218,0.620113429208021
