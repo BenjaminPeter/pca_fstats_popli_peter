@@ -1,4 +1,4 @@
-\begin{thebibliography}{73}
+\begin{thebibliography}{74}
 
 \bibitem[{Agrawal {\em et~al.\/}}(2020){Agrawal, Chiu, Le, Halperin, {\rm and}
   Sankararaman}]{agrawal_scalable_2020}
@@ -437,10 +437,15 @@
   individual admixture: analytical and study design considerations. Genetic
   Epidemiology {\bf 28}: 289--301.
 
-\bibitem[{Tipping {\rm and} Bishop}(1999)]{tipping_probabilistic_1999-1}
-{Tipping, M.~E. {\rm and} C.~M. Bishop}, 1999 Probabilistic {Principal}
+\bibitem[{Tipping {\rm and} Bishop}(1999{a})]{tipping_probabilistic_1999-1}
+{Tipping, M.~E. {\rm and} C.~M. Bishop}, 1999{a} Probabilistic {Principal}
   {Component} {Analysis}. Journal of the Royal Statistical Society Series B:
   Statistical Methodology {\bf 61}: 611--622.
+
+\bibitem[{Tipping {\rm and} Bishop}(1999{b})]{tipping_probabilistic_1999}
+{Tipping, M.~E. {\rm and} C.~M. Bishop}, 1999{b} Probabilistic {Principal}
+  {Component} {Analysis}. Journal of the Royal Statistical Society Series B:
+  Statistical Methodology .
 
 \bibitem[{van Waaij {\em et~al.\/}}(2023){van Waaij, Li, Garcia-Erill,
   Albrechtsen, {\rm and} Wiuf}]{van_waaij_evaluation_2023}

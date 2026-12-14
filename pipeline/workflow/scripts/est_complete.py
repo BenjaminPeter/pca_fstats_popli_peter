@@ -1,5 +1,5 @@
 """Stage estimate: complete-data estimators for one 10-population replicate.
-Methods: classical PCA, PPCA (divisor M-q-1), hcPCA (top-q or all PCs, signed order); designs: population-based / individual-based.
+Methods: classical PCA, PPCA (divisor M-q-1), hcPCA (top-q or all PCs, signed or |eigenvalue| order; centering eigenmode removed); designs: population-based / individual-based.
 Outputs (per-site scale):
   <out>/complete_stats.csv       Table S1 statistics at q = Q (hcPCA also with all PCs)
   <out>/complete_f2curve.csv     F2(X1,X4) against number of PCs (Fig 3 A-B) + uncorrected reference (classical, all PCs)
@@ -28,8 +28,9 @@ curve = []
 for d, grp in designs.items():
     A = np.zeros((4, M))
     for i, gi in enumerate(grp): A[i, gi] = 1.0 / len(gi)
-    oa = np.argsort(-np.abs(lh), kind="stable")   # hcPCA components ordered by absolute eigenvalue
-    for meth, lam, U in (("classical PCA", lc, Uc), ("hcPCA", lh, Uh), ("hcPCA (|eigenvalue| order)", lh[oa], Uh[:, oa]), ("PPCA", lp, Up)):
+    lh0, Uh0 = P.drop_centering_mode(lh, Uh)        # hcPCA: M-1 non-null components, so q = M-1 is the full matrix in either order
+    oa = np.argsort(-np.abs(lh0), kind="stable")   # hcPCA components ordered by absolute eigenvalue
+    for meth, lam, U in (("classical PCA", lc, Uc), ("hcPCA", lh0, Uh0), ("hcPCA (|eigenvalue| order)", lh0[oa], Uh0[:, oa]), ("PPCA", lp, Up)):
         Z = (U.T @ A.T).T
         vals = P.f2_ppca_curve(lam, Z, 0, 3, qs) if meth == "PPCA" else P.f2_signed_curve(lam, Z, 0, 3, qs)
         for q, v in zip(qs, vals): curve.append(dict(design=d, method=meth, q=q, f2_X1X4=v))

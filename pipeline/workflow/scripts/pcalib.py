@@ -124,6 +124,12 @@ def em_impute(Xc, miss, q, kind, iters, tol=1e-6, check_every=10):
             if relF < tol: break
     return X, it, relF
 
+def drop_centering_mode(lam, U):
+    """remove the centering eigenmode (eigenvector proportional to the ones vector, eigenvalue 0) of a double-centred matrix.
+    For an indefinite matrix (hcPCA) this zero sorts between the positive and negative eigenvalues, so it must be removed
+    explicitly; the M-1 remaining components then sum to the full matrix (the "all PCs" endpoint)."""
+    k = int(np.argmax(np.abs(U.sum(0)))); return np.delete(lam, k), np.delete(U, k, axis=1)
+
 def f2_signed_curve(lam, V, i, j, qs):
     cs = np.cumsum(lam * (V[i] - V[j]) ** 2); return [cs[q - 1] for q in qs]
 

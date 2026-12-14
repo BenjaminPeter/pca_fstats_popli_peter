@@ -185,8 +185,8 @@ more commonly, add a \textit{post hoc} correction for the distortion \citep{patt
 \subsection{Linking  PCA and $F$-statistics}
 A common analysis paradigm in ancient DNA is to use classical PCA for exploratory and descriptive analyses, and then follow them up with methods based on $F$-statistic for a more formal treatment (typically in a third step, methods that synthesize many $F$-statistics are also applied, although we will not cover those here) \citep{orlando_ancient_2021}. Because they were developed independently and occur at different stages of the analyses, classical PCA and $F$-statistics use different data groupings and different normalizations, and are usually not quantitatively compared.
 
-$F$-statistics. We show how in particular the choice of the PCA-algorithm
-(classical PCA, PPCA, hcPCA) greatly impacts the results. We show that hcPCA is mathematically equivalent to $F$-statistics if all components are used, and an excellent approximation otherwise. We illustrate our results on an example graph and random graphs with varying split times and show the effect of missing data. We then apply our method to Human Origins data with present-day and ancient individuals.
+Here, we introduce a joint statistical framework for PCA and $F$-statistics. We show how in particular the choice of the PCA-algorithm
+(classical PCA, PPCA, hcPCA) impacts the results. We show that hcPCA is mathematically equivalent to $F$-statistics if all components are used, and an excellent approximation otherwise. We illustrate our results on an example graph and random graphs with varying split times and show the effect of missing data. We then apply our method to Human Origins data with present-day and ancient individuals.
 
 \section{Theory}\label{theory}
 In this section, we give a more detailed and formal overview of $F$-statistics
@@ -234,13 +234,10 @@ f_2(X_1,X_4)
            -\frac{x_{4s}(1-x_{4s})}{n_{4s}-1}\biggr].
 \end{align}
 
-Here, we denote the sample allele frequency for population $X_i$ at SNP $s$ as $x_{is}$, and the number of (haploid) samples in population $X_i$ at SNP $s$ as $n_{is}$. When only a single pseudo-haploid individual is sampled from population $X_i$, $n_{is}=1$ and the unbiased estimators do not exist for single pseudohaploid samples.
-
-Note that $f_2$ in eq. \ref{eq:f2_correction} is an estimator of the squared
-distance between two \emph{population}, it is not itself a distance between the observed sample points. Like any unbiased estimator of a non-negative quantity, it can therefore be negative
-when $F_2$ is close to zero. If the sample size is low (i.e. for a single
-diploid individual), the bias-correction term is often larger than $F_2$. This
-increases the variance of the estimate, but it remains unbiased.
+Here, we denote the sample allele frequency for population $X_i$ at SNP $s$ as
+$x_{is}$, and the number of (haploid) samples in population $X_i$ at SNP $s$ as
+$n_{is}$. When only a single pseudo-haploid individual is sampled from
+population $X_i$, $n_{is}=1$ and the unbiased estimators do not exist.
 
 Using eq. \ref{eq:f3_f4}, we can see that this bias also affects the calculation of $f_3$,  but the correction terms cancel out for $f_4$, and the equations for $f_4$ and $F_4$ coincide:
 
@@ -255,7 +252,10 @@ f_4(X_1,X_2;X_3,X_4) &= \frac{1}{S}\sum_{s=1}^S(x_{1s} - x_{2s})(x_{3s} - x_{4s}
 
 Because eq. \ref{eq:f4_correction} contains no correction term, within-population structure does not bias $f_4$; it only contributes to its variance.
 
-\cite{oteo-garcia_geometrical_2021} showed that $F$-statistics can be defined more generally in a geometrical framework representing each population as a point in a high-dimensional allele frequency space. We define the vector of allele frequencies of population $i$ as $\Vec{\CX_i} = X_{i1}, \dots, X_{iS})$. Then, $F_2(X_1, X_4)$ is the  squared Euclidean distance between points $X_1$ and $X_4$ (Fig. \ref{fig1:overview}D) and $F_3$ and $F_4$ have interpretations as dot products:
+\cite{oteo-garcia_geometrical_2021} showed that $F$-statistics can be defined
+more generally in a geometrical framework representing each population as a
+point in a high-dimensional allele frequency space. We define the vector of
+allele frequencies of population $i$ as $\Vec{\CX_i} = (X_{i1}, \dots, X_{iS})$. Then, $F_2(X_1, X_4)$ is the  squared Euclidean distance between points $X_1$ and $X_4$ (Fig. \ref{fig1:overview}D) and $F_3$ and $F_4$ have interpretations as dot products:
 
 \begin{align}\label{eq:f_geometric}
 F_2(X_1,X_4) &= \frac{1}{S}||\Vec{\CX_{1}} - \vec{\CX_{4}}||^2\nonumber\\
@@ -263,7 +263,7 @@ F_3(X_1;X_3,X_4) &= \frac{1}{S} \langle\vec{\CX_{1}} - \vec{\CX_{3}},\vec{\CX_{1
 F_4(X_1,X_2;X_3,X_4) &= \frac{1}{S}\langle\vec{\CX_{1}} - \vec{\CX_{2}},\vec{\CX_{3}} - \vec{\CX_{4}}\rangle\nonumber\\
 \end{align}
 
-Furthermore, the space is very high-dimensional. While this has advantages \citep{oteo_geometry_2024}, it is not possible to visualize population vectors in such a high dimensional space. \cite{peter_geometric_2022} showed that one can do dimensionality reduction on such datasets with PCA, and use the top PCs to estimate $F$-statistics efficiently.
+This space is very high-dimensional. While this has advantages \citep{oteo_geometry_2024}, it is not possible to visualize population vectors in such a high dimensional space. \cite{peter_geometric_2022} showed that one can do dimensionality reduction on such datasets with PCA, and use the top PCs to estimate $F$-statistics efficiently.
 
 We illustrate this in Fig. \ref{fig1:overview}E showing that the interpretations of $F$-statistics in Euclidean space can be approximated in PCA space. The projections are therefore proportional to the statistics, and the test statistic is zero exactly when the two vectors are orthogonal. See \cite{peter_geometric_2022} for full details.
 
@@ -274,12 +274,16 @@ the $F$-statistics (parameters) are a distance in the mathematical sense, but
 the $f$-statistics estimated from data are not, instead they are an unbiased
 estimator of a distance.
 
+
 One illustrative example is to think of the distance of two independent
 subsamples $X_1$ and $X'_1$ from the same population: A distance requires that $F_2(X_1,X'_1)=
 \sum(X_{i1}-X_{i1})^2=0$. This is true if the population allele frequencies
 $X_{i1}$ are known. However, for $f_2$ between distinct samples, we may have
 differences just by chance. Thus $f_2(X_1, X'_1)$ is zero \emph{in expectation},
 which means in practice it may be slightly positive or even negative.
+Particularly if the sample size is low (i.e. for a single diploid individual),
+the bias-correction term is often larger than $F_2$. This increases the variance
+of the estimate, but it remains unbiased.
 
 
 
@@ -332,40 +336,62 @@ One advantage of this formulation is that decomposing the statistic into one ter
 A difficulty in the practical application is that the geometric considerations of \cite{oteo-garcia_geometrical_2021} and \cite{peter_geometric_2022} only hold for the $F$-statistics, but not for the $f$-statistics we can actually estimate from data. Thus, applying the PCA-based estimator (eq. \ref{eq:f_pca}) on individual-level genotype data results in biased estimates of $F_2$ and $F_3$.
 
 \subsection{PPCA and $F$-statistics}\label{theory-ppca}
-At each SNP, the observed allele-frequency difference between two
-samples contains the difference due to population-allele frequency, plus deviation due to sampling. Squaring this deviation adds the sampling variances that the bias term in eq.~\ref{eq:f2_correction} removes. Thus, we need an analogous procedure for PCA.
+For a PCA equivalent to $F$-statistics, we thus need a version of PCA that corrects this bias.
+The simplest approach is probabilistic PCA (PPCA), \citep{tipping_probabilistic_1999-1, agrawal_scalable_2020}.
+In contrast to classical PCA, PPCA models sampling noise explicitly: Population structure is modelled using a low-rank covariance matrix, but the data is a noisy version.
 
-Probabilistic PCA (PPCA) models population structure using $q$ components and assumes a common residual variance $\Psi$ across samples \citep{tipping_probabilistic_1999-1,agrawal_scalable_2020}. For complete data, PPCA uses the same leading eigenvectors as classical PCA. It estimates $\Psi$ as the mean of the trailing eigenvalues, $\hat{\Psi}=\sum_{j>q}\lambda_j/(M-q-1)$, and subtracts $\hat{\Psi}$ from each of the $q$ retained eigenvalues.
+The model fit by PPCA can be written as
+\begin{equation*}
+    \MX_c \sim N(0, \mathbf{WW}^T + \Psi \mathbf{I}),
+\end{equation*}
 
-Let $\lambda_j$ and $\mathbf{u}_j$ denote the eigenvalues and
-eigenvectors of the centered cross-product matrix
-$\mathbf{C}=\MX_c\MX_c^T/S$, ordered by decreasing eigenvalue.
-The $j$-th column of the fitted PPCA coordinate matrix
-$\hat{\mathbf{P}}$ is
-$\hat{\mathbf{p}}_j=\mathbf{u}_j\sqrt{\lambda_j-\hat{\Psi}}$
-for $j=1,\dots,q$. We estimate $F_2$ from the squared difference
+where $N$ denotes a multivariate normal distribution, $\MX_c$ is again the centered genotype
+matrix, $\mathbf{W}$ is a $M \times q$ matrix, $\mathbf{I}$ is the identity matrix and $\Psi$ is a scalar noise term. Intuitively, $\mathbf{WW}^T$ captures the covariance in the observed data, analogoues to the $F$-statistics,
+and $\Psi\mathbf{I}$ is analogous to the bias-correction term. Since $\Psi$ is a scalar, all entries on the diagonal of $\Psi \mathbf{I}$ will be the same.
+
+To fit the PPCA model to a dataset, we need to estimate the parameters of the model,
+namely $\mathbf{W}$ and $\Psi$. For complete data, they can be calculated from the SVD using
+the maximum-likelihood estimators \citep{tipping_probabilistic_1999}
+\begin{eqnarray*}
+    \hat{\Psi} &= \frac{1}{M-q-1} \sum_{j=q+1}^M \lambda_j\\
+    \hat{\mathbf{W}} &= \mathbf{U}(\Lambda - \hat{\Psi}\mathbf{I})^{\frac{1}{2}},
+\end{eqnarray*}
+where $\lambda_j$, the $j$-th eigenvalue, is the $j$-th entry on the diagonal of $\Lambda$.
+
+Intuitively, the error term is just an average of all the eigenvalues that correspond to
+the eigenvectors that contribute to the sampling noise, and we subtract it from each eigenvalue.
+Thus, the MLE solution of PPCA differs from classical PCA only in that the first $q$ PCs are ``shrunk''
+using a common term that incorporates the noise discarded in the PCA, and the last $M-q$ PCs are set to zero.
+
+Thus, the plot of a classical PCA and PPCA look almost the same, except the axis values are shrunk. A drawback is that $q$ needs to be set $\textit{a priori}$, and setting $q=M-1$ or $\Psi=0$ recoups classical PCA.
+
+After fitting PPCA, we calculate $F$-statistics analogous to eq. \ref{eq:f_pca}:
 between the fitted coordinates:
 \begin{equation}\label{eq:f_ppca}
     f_2^{\text{(PPCA)}}(X_1,X_4)
-    = \sum_{j=1}^{q}(\hat{p}_{1j}-\hat{p}_{4j})^2.
+    = \sum_{j=1}^{q}(\hat{p}_{1j}-\hat{p}_{4j})^2,
 \end{equation}
+where $\hat{p}_{ij} = u_{ij}\sqrt{\lambda_j-\hat{\Psi}}$, the location of individual $i$
+on the $j$-th fitted PC.
 We calculate $F_3$ and $F_4$ analogously using dot products of
 coordinate differences. The resulting estimates depend on $q$:
 retaining too few PCs can omit structure, while changing $q$
 also changes the estimate of $\Psi$.
 
 \subsection{hcPCA and $F$-statistics}\label{theory-lse}
-For diploid individuals, hcPCA and the bias-corrected $f_2$ estimator
-use the same heterozygosity correction:
-The matrix used by hcPCA is
+PPCA is conceptually similar to $f$-statistics in that it incorporates a bias correction due to sampling noise,
+however the mathematical form is different, because it models binomial sampling in genetic data explicitly.
+
+
+In matrix form, hcPCA decomposes
 \begin{equation}\label{eq:hcpca_G}
     \MG = \frac{1}{S}\MX\MX^T - \mathbf{D},
 \end{equation}
-where $\mathbf{D}$ is diagonal. Its entry $d_{ii}$ is the exact same correction term as in  eq.~\ref{eq:f2_correction}.
-
+where $\mathbf{D}$ is diagonal. Its entry $d_{ii}$ is the correction term of eq.~\ref{eq:f2_correction}.
 In the appendix, we show that the entries of $\MG$ correspond exactly to the bias-corrected $f_2$ estimates.
+Simi
 
-Performing an eigendecomposition of $\MG$ yields both positive and negative eigenvalues.  In PC coordinates, the contributions of negative eigenvalues have to be subtracted.
+We can think of $\MG$ as an estimate of the covariance matrix of the data after correcting for sampling. However, $\MG$ is not a covariance matrix itself, and performing an eigendecomposition of $\MG$ (as we might do for classical PCA) yields both positive and negative eigenvalues.  In PC coordinates, the contributions of negative eigenvalues have to be subtracted.
 Writing $\lambda_j$ for the eigenvalue of PC $j$ and
 $\tilde{p}_{ij}=v_{ij}\sqrt{|\lambda_j|}$ for the coordinate of
 individual $i$ on that PC, where $v_{ij}$ is entry $i$ of eigenvector
@@ -378,11 +404,9 @@ $j$, we obtain
 
 Summing over all $M$ PCs recovers the bias-corrected $f_2$ exactly
 (see Results). The same follows for $f_3$ and $f_4$, since both are
-linear combinations of pairwise $f_2$ estimates. If only the leading
-PCs are retained, the difference between the full and truncated
-estimates is the sum of the omitted PCs' signed contributions.
+linear combinations of pairwise $f_2$ estimates.
 
-\paragraph{Percent variance explained and $F_{ST}$}\label{theory-fst}
+\subsection{Percent variance explained and $F_{ST}$}\label{theory-fst}
 For classical PCA, the variance explained by the $k$-th PC $k$ is usually reported as $\lambda_k/\operatorname{tr}(\mathbf{C})$, i.e the proportion of the $k$-th eigenvalue \citep{novembre_recent_2016}. Since classical PCA does not implicitly differentiates population-structure from individual-level differences, for human data each PC only explains a small fraction of the variation.
 
 hcPCA and PPCA both split $\mathbf{C}$ into a structure part and a noise part, $\mathbf{C}=(\mathbf{C}-\mathbf{D}_c)+\mathbf{D}_c$, where $\mathbf{D}_c$ is the double-centred noise matrix with trace $c\operatorname{tr}(\mathbf{D})$, $c=1-1/M$. For hcPCA, $\mathbf{D}$ is the diagonal heterozygosity correction of eq.~\ref{eq:hcpca_G}, and $\mathbf{C}-\mathbf{D}_c=\MG$. For PPCA, $\mathbf{D}=\hat\Psi\mathbf{I}$, and the structure part has eigenvalues $\tilde\lambda_k=\lambda_k-\hat\Psi$ for $k\le q$ and zero otherwise.
@@ -435,7 +459,7 @@ Lower divergence times result in smaller $F$-statistics, making them harder to e
 
 For all analyses, we confirm the theoretical expectations that hcPCA converges to the true value, and PPCA and classical PCA both converge to the biased value as the number of PCs increases. However, while classical PCA consistently increases, PPCA has a plateau and for the scaling of 0.2 and 1, even 30 PCs remain very close to the true value. In contrast, for the lowest split time the bias is larger, likely because within-population variation is much larger.
 
-We also find that particularly for individual-based statistics and low divergence times, the bias term is substantially larger than the true value, for a scaling of 0.05; $f_2(X_1, X_4)~= 0.06$ and $F_2(X_1, X_4)~= 0.01$. We find that for 9 PCs, both hcPCA and PPCA are approximately unbiased, with standard deviations smaller than using all PCs (with 9 PCs, hcPCA gives 0.0121 and PPCA 0.0122, both with SD 0.0019, against a true value of 0.0114; hcPCA with all PCs gives 0.0100 with SD 0.0031).
+We also find that particularly for individual-based statistics and low divergence times, the bias term is substantially larger than the true value, for a scaling of 0.05; $f_2(X_1, X_4)~= 0.06$ and $F_2(X_1, X_4)~= 0.01$. We find that for 9 PCs, both hcPCA and PPCA are approximately unbiased, with standard deviations smaller than using all PCs (with 9 PCs, hcPCA gives 0.0121 and PPCA 0.0122, both with SD 0.0019, against a true value of 0.0114; hcPCA with all PCs gives 0.0099 with SD 0.0031).
 
 For hcPCA, we find that adding PCs in order of the absolute eigenvalue yields estimates very close to the true value between 9 and 30 PCs, whereas adding them in signed order induces a slight overestimate.
 
@@ -447,7 +471,7 @@ For hcPCA, we find that adding PCs in order of the absolute eigenvalue yields es
 \caption{\textbf{Example graph $F_2(X_1,X_4)$ with complete and missing data.} Columns: all times of the ten-population graph scaled by 0.05, 0.2 and 1 (left to right), with $\mu=0.05$. \textbf{A--C}. Complete data, population-based estimates (11 individuals per population). \textbf{D--F}. Complete data, individual-based estimates (one diploid individual per population). \textbf{G--I}. Missing data, scenario A (50\% of genotypes missing in every individual), individual-based. \textbf{J--L}. Missing data, scenario B (variable missingness), individual-based.  With missing data, PCA estimates use pairwise-complete covariances.
 hcPCA components are ordered either by signed eigenvalue (green) or by absolute eigenvalue (dark blue);
 Points and bars show means and $\pm2$ SD across simulations.
-The rightmost position uses all 103 PCs, and we plot ADMIXTOOLS 2 as a comparison.
+The rightmost position uses all 103 non-null PCs; for hcPCA this is the full matrix, so both orderings give the same value. We plot ADMIXTOOLS 2 as a comparison.
 Dashed lines show the true value and dotted lines the uncorrected estimate. The vertical line marks $q=9$.}
 \label{fig:comparison}
 \end{figure*}
@@ -599,7 +623,7 @@ V &= \frac{1}{K} \sum_{i=1}^K \frac{S-s_i}{s_i} (\hat{\theta} - \theta_i)^2
 Here, $V$ is the variance of a statistic $\theta$, $\hat{\theta}$ is the average estimate of the statistic, and $\theta_i$ is the estimate with block $i$ removed. $K$ denotes the number of blocks, $s_i$ the number of sites in block $i$, and $S$ is the total number of sites.
 
 \subsection{Number of PCs for hcPCA}\label{method-lse-rank}
-For hcPCA, the eigenvalues of components that reflect only sampling noise have expectation zero, and are therefore spread around zero. For most analyses, we retain the PCs whose eigenvalue exceeds $|\lambda_{\min}|$, the absolute value of the most negative eigenvalue. The number of PCs is chosen once from the full data and kept fixed for all jackknife replicates. Alternatively, we used a fixed number of PCs, ordered either by signed or absolute value, or use all PCs (eq.~\ref{eq:f_lse}).
+For hcPCA, the eigenvalues of components that reflect only sampling noise have expectation zero, and are therefore spread around zero. For most analyses, we retain the PCs whose eigenvalue exceeds $|\lambda_{\min}|$, the absolute value of the most negative eigenvalue. The number of PCs is chosen once from the full data and kept fixed for all jackknife replicates. Alternatively, we used a fixed number of PCs, ordered either by signed or absolute value, or use all PCs (eq.~\ref{eq:f_lse}). Because $\MG$ is double-centred, it always has one zero eigenvalue with an eigenvector proportional to $\mathbf{1}$; this component contributes nothing to any $F$-statistic, and we exclude it, so that ``all PCs'' are the remaining $M-1$ components and recover $\MG$ exactly.
 
 \subsection{Simulation pipeline} We used slendr \citep{petr_slendr_2022} to simulate 4 populations with 11 individuals each and 6 populations with 10 individuals each. We used a mutation rate of $10^{-8}$ per base per generation, a recombination rate of $10^{-8}$ per base per generation, and a generation time of 30 years. We set the effective population size for each population to 1000. Five of these populations were created by admixing other populations to create a complex scenario. Additionally, we created a gene-flow event from $X_3$ to $X_2$ 500 generations ago, at a rate $\mu=0$, 0.01 or 0.05 (Fig. \ref{fig2:sim}A). We calculated true $F$-statistics from the simulated samples using the branch lengths of the trees, using the functions implemented in \texttt{tskit} \citep{baumdicker_efficient_2022}. We used eigenstrat files as input for all PCA methods and ADMIXTOOLS 2.
 We generated 20 simulations at $\mu=0.05$ for each time scaling, and 100 per migration rate for the admixture tests with missing data (Supplementary Fig.~S2). Missing genotypes were introduced by masking genotypes at random, either $50\%$ in every individual (scenario A) or with a missing rate drawn for each individual from $U(0, 0.9)$ (scenario B).

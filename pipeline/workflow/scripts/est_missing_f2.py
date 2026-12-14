@@ -17,7 +17,7 @@ def add(strategy, method, qq, vals):
 # pairwise-complete family
 Cobs = P.observed_site_cov(Xt, Of); lam, V = P.eig_desc(Cobs)
 add("pairwise", "classical PCA", qs, P.f2_signed_curve(lam, V, i1, i4, qs)); add("pairwise", "PPCA", qs, P.f2_ppca_curve(lam, V, i1, i4, qs))
-G = P.pairwise_G(Xt, X0, Of, centred=True); lam, V = P.eig_desc(G)
+G = P.pairwise_G(Xt, X0, Of, centred=True); lam, V = P.drop_centering_mode(*P.eig_desc(G))   # M-1 non-null components: q = M-1 is the full matrix
 add("pairwise", "hcPCA", qs, P.f2_signed_curve(lam, V, i1, i4, qs))
 oa = np.argsort(-np.abs(lam), kind="stable"); add("pairwise", "hcPCA (|eigenvalue| order)", qs, P.f2_signed_curve(lam[oa], V[:, oa], i1, i4, qs))   # components ordered by absolute eigenvalue
 # Mean imputation, corrected for the number of sites: missing entries of the SNP-centred matrix are set to 0 (= the observed mean), and every covariance entry is divided
