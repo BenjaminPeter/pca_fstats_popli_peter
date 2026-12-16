@@ -10517,20 +10517,9 @@ f65e5e6fcee0b77315669895d730beef3dcccb865b4595dca6147aebaf191e8b  ./paper/figure
 d206d9c08e90dcec98405e5675de1597eb06fad6ddeadfd21b632dd8d83ff612  ./paper/GENETICSturquoise.eps
 cc0d3ff0d4be9233de49d5b09f81760d62cb2c4e0b95c61c25735178b84ef099  ./paper/GENETICSturquoise.pdf
 2b2d49612c522f2b79fe6ff88fb07d01966a5b8c08b1ef3bb2b6933483c62c4f  ./paper/gsajnl.cls
-<<<<<<< HEAD
 7cfda70827f617b7fdec8e00cc9d5afcabeae5ea409d70af5aa5fd8c0c4189b7  ./paper/main.bbl
-b404595aa2dc0989e085ebb37e7b27b2733974444bec6aeffc550307b020e49a  ./paper/main.pdf
-19598f3cd231971c6a7c9a6eaad992dd51fce55a83c6d27b1e105dbeffa9a71a  ./paper/main.tex
-=======
-dfe31230bd45ecf617583228fa250c00734b486454b29be97ac84f5a0db52e22  ./paper/main.bbl
-<<<<<<< HEAD
-f941e33ad562bf548d8c7d739ca1b5aab8f6bbd52d435b408121303cdec512c8  ./paper/main.pdf
-5d54baff62fbba809942cc5da2deba594e1ddc9828a1aeef38c7f2fe841aef3e  ./paper/main.tex
->>>>>>> a972139 (Exclude the centering mode from hcPCA and refresh Figure 3 and the manuscript)
-=======
-f29fb1da611c881de4fbe46e1b73efb63a0977cc8761ddce5a67a4280ccd4832  ./paper/main.pdf
-473b176c0d255667476b50795bcdca8747a31316c020bc685e19fc730c54504f  ./paper/main.tex
->>>>>>> 3b59449 (Report PC shares of observed and full structural variance separately from FST)
+ef619e4cfe43e297eee72428b6b936e1065ae908c41cf79a16b6728b43c67211  ./paper/main.pdf
+bcc988830a393d2f020392fdafb6dd3a3d44611fab31e8991ca24338c243564a  ./paper/main.tex
 a56df77c5ff79362c0f9f018fd09a76a4e30848927790469cf179fee1beb05ee  ./paper/references.bib
 68d7f791eb6dfd93f88105ab2b5ed15f265c67b48176392516fa820127bf1bb5  ./paper/styles/inv.sty
 32a9861070ffdfc117e962e5cf8684354f96f6c0a46a35d71ab0db7b9770459a  ./paper/supplement.bbl
