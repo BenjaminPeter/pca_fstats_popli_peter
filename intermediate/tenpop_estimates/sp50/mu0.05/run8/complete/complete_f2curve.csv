@@ -36,7 +36,7 @@ Population-based,hcPCA,27,0.011722780022627634
 Population-based,hcPCA,30,0.01173603254590387
 Population-based,hcPCA,31,0.011737468418691246
 Population-based,hcPCA,35,0.011751256603929512
-Population-based,hcPCA,103,0.011598349581966299
+Population-based,hcPCA,103,0.011598091423878428
 Population-based,hcPCA (|eigenvalue| order),2,0.009926163311079877
 Population-based,hcPCA (|eigenvalue| order),3,0.010158555165160857
 Population-based,hcPCA (|eigenvalue| order),4,0.01092874903493898
@@ -113,7 +113,7 @@ Individual-based,hcPCA,27,0.012934124110181428
 Individual-based,hcPCA,30,0.013761156908983586
 Individual-based,hcPCA,31,0.014298721304808411
 Individual-based,hcPCA,35,0.014416391101550458
-Individual-based,hcPCA,103,0.011679971455110618
+Individual-based,hcPCA,103,0.011485968053198044
 Individual-based,hcPCA (|eigenvalue| order),2,0.008103853278910037
 Individual-based,hcPCA (|eigenvalue| order),3,0.008350821442530174
 Individual-based,hcPCA (|eigenvalue| order),4,0.008794484717239036
