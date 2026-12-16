@@ -1,6 +1,6 @@
 # Supplementary figure: positions of the 104 individuals on the first nine PCs for classical PCA, PPCA (q = 9) and hcPCA
 # (mu = 0.05, run 1; same simulation as Fig 2B-C). Percentages as in Fig 2C: classical PCA, share of the total variance; PPCA and hcPCA,
-# contribution of the PC to F_ST | share of the structure variance captured by the nine PCs.
+# share of observed variance | share of total structural variance.
 # usage: Rscript figS_pcs_methods.R PANEL_DIR(.../panels/fig2) OUT_PREFIX
 suppressPackageStartupMessages({library(ggplot2)})
 a <- commandArgs(TRUE); FP <- a[1]; OUTB <- a[2]
@@ -9,7 +9,7 @@ long <- read.csv(file.path(FP, "fig2_pcs_all_methods.csv")); pc <- read.csv(file
 long$pop <- factor(long$pop, levels = paste0("X", 1:10))
 ml <- c("Classical PCA", "PPCA", "hcPCA"); long$method <- factor(long$method, levels = ml); pc$method <- factor(pc$method, levels = ml)
 long$PCl <- factor(paste0("PC", long$PC), levels = paste0("PC", 1:9)); pc$PCl <- factor(paste0("PC", pc$PC), levels = paste0("PC", 1:9))
-pc$txt <- ifelse(pc$method == "Classical PCA", sprintf("%.1f%%", pc$fst_contrib_pct), sprintf("%.2f%% | %.1f%%", pc$fst_contrib_pct, pc$pct))
+pc$txt <- ifelse(pc$method == "Classical PCA", sprintf("%.1f%%", pc$observed_pct), sprintf("%.2f%% | %.1f%%", pc$observed_pct, pc$pct))
 set.seed(1)
 p <- ggplot(long, aes(value, 0, colour = pop)) +
   geom_vline(xintercept = 0, colour = "grey70", linewidth = 0.3) + geom_jitter(width = 0, height = 0.3, size = 0.5) +

@@ -3,7 +3,7 @@
   pc_r:        per PC (1-8), correlation over individuals of the PC score in the two panels (all / present-day / ancient individuals)
   pc_scale:    ratio of the PC's standard deviation (pseudo-haploid / published)
   procrustes:  similarity of PCs 1-8 after orthogonal Procrustes with scaling (1 = identical configuration up to rotation and scale)
-  fst, pct:    F_ST of the panel subtitle and per-PC contribution (PC1, PC2)
+  fst, pct:    F_ST of the panel subtitle and per-PC share of observed variance (PC1, PC2)
   f2_r_*:      correlation of population F2 from the PCs (2, 10, all PCs) with ADMIXTOOLS 2 on the same panel, and with ADMIXTOOLS 2 on the published panel
   f2_ratio:    median ratio F2(pseudo-haploid) / F2(published) of the same estimator
 usage: pseudohaploid_compare.py FIGDATA FIGDATA_PH OUT.csv"""

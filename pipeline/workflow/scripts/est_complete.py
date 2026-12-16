@@ -75,18 +75,17 @@ if "--fig2" in sys.argv:   # Fig 2 B/C: coordinates on the first Q PCs for class
     for k in range(Q):
         for Wx, Ux in ((Wc, Up), (Wh, Uh)):
             if np.dot(Wx[:, k], Wp[:, k]) < 0: Wx[:, k] *= -1
-    pct = {"Classical PCA": 100 * lp[:Q] / lp.sum(), "PPCA": 100 * (lp[:Q] - psi) / (lp[:Q] - psi).sum(), "hcPCA": 100 * lh[:Q] / lh[:Q].sum()}
+    pct = {"Classical PCA": 100 * lp[:Q] / lp.sum(), "PPCA": 100 * (lp[:Q] - psi) / (lp[:Q] - psi).sum(), "hcPCA": 100 * lh[:Q] / lh.sum()}
     rows = [dict(method=m, ind=lab[i], pop="X" + lab[i].split("_")[0][3:], PC=k + 1, pct=pct[m][k], value=Wx[i, k])
             for m, Wx in (("Classical PCA", Wc), ("PPCA", Wp), ("hcPCA", Wh)) for k in range(Q) for i in range(M)]
     pd.DataFrame(rows).to_csv(f"{out}/fig2_pcs_all_methods.csv", index=False)
-    # variance explained as in the Human Origins figures (Theory, eq. fst_eig): contribution of PC k to F_ST = structure variance / (V_B + V_W)
+    # variance explained as in the Human Origins figures (Theory, eq. fst_eig): observed_pct uses tr(C), pct uses all structural variation for corrected methods
     # hcPCA: V_B = tr(G) (all PCs), V_W = c sum_i n_i d_ii = 2 (tr(C) - tr(G)) for diploid individuals (tr C - tr G = c sum_i d_ii);
     # PPCA (q PCs): V_B = sum_{k<=q} (lambda_k - psi), V_W = c psi sum_i n_i = 2 (M - 1) psi; classical PCA: % of the total variance
     trC = float(lp.sum()); trG = float(lh.sum()); Th = trG + 2 * (trC - trG); VBp = float((lp[:Q] - psi).sum()); Tp = VBp + 2 * (M - 1) * psi
     Hbar = float("nan")
-    fstc = {"Classical PCA": 100 * lp[:Q] / lp.sum(), "PPCA": 100 * (lp[:Q] - psi) / Tp, "hcPCA": 100 * lh[:Q] / Th}
     fstq = {"Classical PCA": np.nan, "PPCA": VBp / Tp, "hcPCA": trG / Th}          # F_ST in the subtitles: PPCA over q PCs, hcPCA over all PCs
     fsta = {"Classical PCA": 1.0, "PPCA": np.nan, "hcPCA": trG / Th}
-    pd.DataFrame([dict(method=m, PC=k + 1, pct=pct[m][k], eigenvalue=ev, fst_contrib_pct=fstc[m][k], fst_q=fstq[m], fst_all=fsta[m], Hbar=Hbar, q=Q)
+    pd.DataFrame([dict(method=m, PC=k + 1, pct=pct[m][k], eigenvalue=ev, observed_pct=100 * ev / trC, fst_q=fstq[m], fst_all=fsta[m], Hbar=Hbar, q=Q)
                   for m, evs in (("Classical PCA", lp), ("PPCA", lp - psi), ("hcPCA", lh)) for k, ev in enumerate(evs[:Q])]).to_csv(f"{out}/fig2_pct_all_methods.csv", index=False)
 print("ok", out, S, M)

@@ -22,7 +22,7 @@ Outputs in OUT: modern_biplot.csv world_biplot_v66.csv anc_biplot_v66.csv modern
 Definitions (Theory, eq. fst_eig; Methods, "Variance explained and F_ST"): structure variance of PC k is lambda_k (hcPCA) or lambda_k - sigma2
 (PPCA, sigma2 = sum_{j>10} lambda_j/(M-11)). Between-individual variance V_B = sum of the structure variances (hcPCA: all PCs; PPCA: first 10);
 within-individual variance V_W = (1 - 1/M) sum_i n_i d_ii (hcPCA: heterozygosity correction d_ii, group estimate for the ancient panel; PPCA: d_ii = sigma2).
-Contribution of PC k to F_ST = lambda~_k / (V_B + V_W); F_ST = V_B / (V_B + V_W); share of structure = lambda~_k / sum_{j<=10} lambda~_j.
+F_ST = V_B / (V_B + V_W). Labels give 100 times the structural eigenvalue divided by tr(C) and by V_B, respectively.
 smartpca: share of the total of its eigenvalues.
 Signs of PCs are arbitrary; they are oriented to correlate positively with smartpca (present-day individuals), as in the published figures."""
 import argparse, os, numpy as np, pandas as pd
@@ -94,21 +94,21 @@ for n in PANELS:
     key = "lh2" if n == ANCP else "lh"; lam = z[key]; Wh, c, pl, cd = within(n, key); Bh = lam.sum()
     sig = lp[Q10:].sum() / (M - Q10 - 1); lt = lp[:Q10] - sig; Bp = lt.sum(); Wp = c * pl.sum() * sig
     assert abs((trC - Bh) - cd) < 1e-6 * trC, (n, trC - Bh, cd)   # tr C - tr G = (1 - 1/M) sum_i d_ii
-    SUM.append(dict(panel=n, M=M, trC=trC, hcpca_matrix=key, hc_between=Bh, hc_within=Wh, Fst_hcPCA_all=Bh / (Bh + Wh), Fst_hcPCA_q10=lam[:Q10].sum() / (Bh + Wh),
+    SUM.append(dict(panel=n, M=M, trC=trC, hcpca_matrix=key, hc_between=Bh, hc_within=Wh, Fst_hcPCA_all=Bh / (Bh + Wh),
                     sigma2_q10=sig, pp_between=Bp, pp_within=Wp, Fst_PPCA_q10=Bp / (Bp + Wp), Fst_uncorrected_all=1.0, smartpca_evsum=ev.sum()))
 SUM = pd.DataFrame(SUM); SUM.to_csv(O("v66_fst_variance_summary.csv"), index=False); SX = SUM.set_index("panel")
 def units(n, key, ppca):
-    """per-PC contribution to F_ST (%), share of the first ten PCs' structure (%), F_ST of the subtitle, its label"""
+    """per-PC shares of observed variance and full structural variance (%), F_ST of the subtitle, its label"""
     r = SX.loc[n]; e = eig(n)[key]
     if ppca:
-        lt = e[:Q10] - r.sigma2_q10; T = r.pp_between + r.pp_within
+        lt = e[:Q10] - r.sigma2_q10; T = r.trC
         return np.concatenate([lt, np.zeros(len(e) - Q10)]) / T * 100, np.concatenate([lt, np.zeros(len(e) - Q10)]) / lt.sum() * 100, r.Fst_PPCA_q10, "10 PCs"
-    Wh = within(n, key)[0]; T = e.sum() + Wh
-    return e / T * 100, e / e[:Q10].sum() * 100, e.sum() / T, "all PCs"
+    T = e.sum() + within(n, key)[0]
+    return e / r.trC * 100, e / e.sum() * 100, e.sum() / T, "all PCs"
 KEY = {"hcPCA (pairwise)": ("lh", False), "hcPCA (group heterozygosity)": ("lh2", False), "PPCA": ("lp", True), "PPCA (all individuals)": ("lp", True),
        "hcPCA": ("lh", False), "PPCA_strip": ("lp", True)}
 def label(d, n, nk=2):
-    """axis labels, F_ST (10 PCs) and per-PC percentages for each method of a biplot table"""
+    """axis labels, panel F_ST and per-PC percentages for each method of a biplot table"""
     for m in d.method.unique():
         i = d.method == m
         if m.startswith("smartpca"):
@@ -124,7 +124,7 @@ UNITS = []
 for n, ms in [(p, ["hcPCA (pairwise)", "PPCA"]) for p in PANELS[:-1]] + [(ANCP, ["PPCA (all individuals)", "hcPCA (group heterozygosity)"])]:
     for m in ms:
         key, pp = KEY[m]; u, v, fst, fq = units(n, key, pp)
-        UNITS.append(dict(panel=n, method=m, Fst=fst, Fst_over=fq, Fst_first10PC=u[:Q10].sum() / 100, PC1=u[0], PC2=u[1], PC1_struct=v[0], PC2_struct=v[1]))
+        UNITS.append(dict(panel=n, method=m, Fst=fst, Fst_over=fq, PC1=u[0], PC2=u[1], PC1_struct=v[0], PC2_struct=v[1]))
 pd.DataFrame(UNITS).to_csv(O("v66_fst_pc_units.csv"), index=False)
 
 REF = {"we_v66": "we_v66", "world_v66": "world_v66", a.ref: a.ref, ANCP: a.ref}     # smartpca reference panel (ancient panel: present-day fit)

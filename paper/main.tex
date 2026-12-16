@@ -406,27 +406,71 @@ Summing over all $M$ PCs recovers the bias-corrected $f_2$ exactly
 (see Results). The same follows for $f_3$ and $f_4$, since both are
 linear combinations of pairwise $f_2$ estimates.
 
-\subsection{Percent variance explained and $F_{ST}$}\label{theory-fst}
-For classical PCA, the variance explained by the $k$-th PC $k$ is usually reported as $\lambda_k/\operatorname{tr}(\mathbf{C})$, i.e the proportion of the $k$-th eigenvalue \citep{novembre_recent_2016}. Since classical PCA does not implicitly differentiates population-structure from individual-level differences, for human data each PC only explains a small fraction of the variation.
+\subsection{Quantifying population structure}\label{theory-fst}
 
-hcPCA and PPCA both split $\mathbf{C}$ into a structure part and a noise part, $\mathbf{C}=(\mathbf{C}-\mathbf{D}_c)+\mathbf{D}_c$, where $\mathbf{D}_c$ is the double-centred noise matrix with trace $c\operatorname{tr}(\mathbf{D})$, $c=1-1/M$. For hcPCA, $\mathbf{D}$ is the diagonal heterozygosity correction of eq.~\ref{eq:hcpca_G}, and $\mathbf{C}-\mathbf{D}_c=\MG$. For PPCA, $\mathbf{D}=\hat\Psi\mathbf{I}$, and the structure part has eigenvalues $\tilde\lambda_k=\lambda_k-\hat\Psi$ for $k\le q$ and zero otherwise.
+Classical PCA reports the fraction of observed variation explained by
+PC $k$ as $\lambda_k/\operatorname{tr}(\mathbf{C})$
+\citep{novembre_recent_2016}. With hcPCA and PPCA we can also ask what
+fraction of the variation attributed to population structure lies along
+that PC.
 
-This split defines a natural analogue of the percentage of variance explained. We treat each individual as a deme. The structure part then measures the variance between demes, $V_B=\operatorname{tr}(\mathbf{C})-c\operatorname{tr}(\mathbf{D})=\sum_k\tilde\lambda_k$. The noise part measures the variance within demes. Since $d_{ii}$ is the sampling variance of the allele frequency $x_{is}$ estimated from the $n_i$ alleles of individual $i$, i.e.\ $p(1-p)/n_i$, the corresponding within-deme heterozygosity is $n_id_{ii}$ (twice the correction for diploid, once for pseudo-haploid individuals). Summing over individuals gives $V_W=c\sum_i n_id_{ii}$. In analogy to Hudson's $F_{ST}$, which divides the between-population term $F_2$ by $F_2$ plus the within-population heterozygosities \citep{hudson_estimation_1992,bhatia_estimating_2013}, we define
+\paragraph{Population differentiation.}
+$F_2$ measures the excess divergence between populations over their
+average within-population diversity \citep{peter_admixture_2016}.
+Dividing this excess by the between-population divergence gives
+$F_{ST}$ \citep{hudson_estimation_1992,bhatia_estimating_2013}.
+We treat each individual as a deme and sum the numerator and
+denominator over all pairs. Since $2n_i d_{ii}$ estimates the
+heterozygosity within deme $i$ and each deme occurs in $M-1$ pairs,
+\begin{equation}\label{eq:fst_pairwise}
+\hat F_{ST}=\frac{\sum_{i<j} f_2(X_i,X_j)}
+{\sum_{i<j} f_2(X_i,X_j)+(M-1)\sum_i n_i d_{ii}}.
+\end{equation}
+For hcPCA, $f_2(X_i,X_j)=g_{ii}+g_{jj}-2g_{ij}$. Thus
+$\sum_{i<j} f_2(X_i,X_j)=M\operatorname{tr}(\MG)$, since each
+diagonal element occurs $M-1$ times and the off-diagonal elements
+of the centered matrix $\MG$ sum to $-\operatorname{tr}(\MG)$.
+Writing $c=1-1/M$ and $V_B=\operatorname{tr}(\MG)$ gives
 \begin{equation}\label{eq:fst_eig}
-F_{ST}=\frac{V_B}{V_B+V_W}=\frac{\sum_k\tilde\lambda_k}{\sum_k\tilde\lambda_k+c\sum_i n_id_{ii}}.
+\hat F_{ST}=\frac{V_B}{V_B+c\sum_i n_i d_{ii}}.
 \end{equation}
-For diploid individuals ($n_i=2$), this is simply
+For diploid individuals, $n_i=2$ and
+$V_B=\operatorname{tr}(\mathbf{C})-c\operatorname{tr}(\mathbf{D})$, so
 \begin{equation}\label{eq:fst_trace}
-F_{ST}=\frac{\operatorname{tr}(\mathbf{C})-c\operatorname{tr}(\mathbf{D})}{\operatorname{tr}(\mathbf{C})+c\operatorname{tr}(\mathbf{D})}.
+\hat F_{ST}=\frac{\operatorname{tr}(\mathbf{C})-c\operatorname{tr}(\mathbf{D})}
+{\operatorname{tr}(\mathbf{C})+c\operatorname{tr}(\mathbf{D})}.
 \end{equation}
-For hcPCA, eq.~\ref{eq:fst_eig} becomes $F_{ST}=\sum_{k=1}^M\lambda_k/(\sum_{k=1}^M\lambda_k+c\sum_in_id_{ii})$. For PPCA, the split depends on the number of retained PCs $q$; the discarded PCs are within-deme variation. Using $\sum_{k\le q}(\lambda_k-\hat\Psi_q)=\operatorname{tr}(\mathbf{C})-(M-1)\hat\Psi_q$, diploid data give
+
+For PPCA we use the common residual variance $\hat\Psi_q$ in place
+of each $d_{ii}$. The fitted structural variance is
+$V_B=\sum_{k=1}^q(\lambda_k-\hat\Psi_q)
+=\operatorname{tr}(\mathbf{C})-(M-1)\hat\Psi_q$,
+where $\lambda_k$ are the eigenvalues of $\mathbf{C}$. Thus
 \begin{equation}\label{eq:fst_ppca}
-F_{ST}^{(q)}=\frac{\operatorname{tr}(\mathbf{C})-(M-1)\hat\Psi_q}{\operatorname{tr}(\mathbf{C})+(M-1)\hat\Psi_q},
+\hat F_{ST}^{(q)}=\frac{V_B}{V_B+c\hat\Psi_q\sum_i n_i}.
 \end{equation}
-which increases with $q$ because $\hat\Psi_q$ decreases.
+We use $n_i=1$ for pseudo-haploid individuals and $n_i=2$ for
+diploid individuals.
 
-The denominator of eq.~\ref{eq:fst_eig} is fixed once the method and $q$ are chosen. The contribution of PC $k$, $\tilde\lambda_k/(V_B+V_W)$, is therefore additive, and the contributions sum to $F_{ST}$; this is the quantity we report on the PC axes. For classical PCA, $\mathbf{D}=\mathbf{0}$, so all variance is attributed to structure and eq.~\ref{eq:fst_eig} gives $F_{ST}=1$. This is the reason why the percentage of total variance cannot be compared with the hcPCA and PPCA contributions.
-
+\paragraph{Percentage of variance explained.}
+Let $\tilde\lambda_k$ denote the signed eigenvalue of $\MG$ for
+hcPCA or the fitted structural eigenvalue $\lambda_k-\hat\Psi_q$
+for PPCA ($k\leq q$, zero otherwise). We report the structural
+variation along PC $k$ as a percentage of all observed variation
+and as a percentage of all variation attributed to structure,
+respectively:
+\begin{equation}\label{eq:pc_shares}
+100\frac{\tilde\lambda_k}{\operatorname{tr}(\mathbf{C})}
+\qquad\text{and}\qquad
+100\frac{\tilde\lambda_k}{V_B}.
+\end{equation}
+For hcPCA, $V_B$ includes all eigenvalues, including negative ones,
+regardless of how many PCs are plotted. Individual contributions
+can therefore be negative. For PPCA, $V_B$ includes all components
+of the fitted model. Across all components the first percentages
+sum to $100 V_B/\operatorname{tr}(\mathbf{C})$ and the second to
+$100\%$ when $V_B\ne 0$. The panel subtitle reports $\hat F_{ST}$
+separately, since its denominator accounts for ploidy.
 
 \paragraph{Estimating Standard Errors}
 For statistical tests, we need to calculate the standard errors of
@@ -441,7 +485,7 @@ We simulated ten populations with 104 diploid individuals in total, five of whic
 \begin{figure*}[p]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_example_graph.pdf}
-\caption{\textbf{Example graph.} \textbf{A}. Ten-population graph, with times in generations before present. Dashed lines show admixture events and the red arrow shows migration from $X_3$ to $X_2$. \textbf{B}. hcPCA biplots for one simulation at $\mu=0.05$.  \textbf{C}. Positions of all individuals on each of the first nine hcPCA components. Axis labels (B) and percentages (C) give, for each PC, its contribution to $F_{ST}$ (first number) and its share of the population-structure variance captured by the nine PCs (second number) \textbf{D}. Estimated $F_3(X_{10};X_1,X_2)$ (top) and $F_3(X_8;X_2,X_3)$ (bottom) for ADMIXTOOLS 2, classical PCA, PPCA and hcPCA. All split and gene-flow times were scaled so the $X_{10}$ admixture occurred 10, 40, 100 or 200 generations ago and the $X_8$ admixture 5, 20, 50 or 100 generations ago ($\mu=0.05$); Points show means over 20 simulations and bars show 95\% bootstrap intervals of the mean; the dashed line is the mean over simulations. PCA methods use nine PCs.}
+\caption{\textbf{Example graph.} \textbf{A}. Ten-population graph, with times in generations before present. Dashed lines show admixture events and the red arrow shows migration from $X_3$ to $X_2$. \textbf{B}. hcPCA biplots for one simulation at $\mu=0.05$.  \textbf{C}. Positions of all individuals on each of the first nine hcPCA components. Axis labels (B) and percentages (C) give the structural variation along each PC as a percentage of all observed variation (first number) and of all variation attributed to structure (second number). \textbf{D}. Estimated $F_3(X_{10};X_1,X_2)$ (top) and $F_3(X_8;X_2,X_3)$ (bottom) for ADMIXTOOLS 2, classical PCA, PPCA and hcPCA. All split and gene-flow times were scaled so the $X_{10}$ admixture occurred 10, 40, 100 or 200 generations ago and the $X_8$ admixture 5, 20, 50 or 100 generations ago ($\mu=0.05$); Points show means over 20 simulations and bars show 95\% bootstrap intervals of the mean; the dashed line is the mean over simulations. PCA methods use nine PCs.}
 \label{fig2:sim}
 \end{figure*}
 
@@ -500,7 +544,7 @@ The results are overall consistent with those on the example graph, with PPCA an
 
 \subsection{Applications to the Allen Ancient DNA Resource}\label{sec:aadr} We analyzed present-day and ancient individuals genotyped on the Human Origins array \citep{lazaridis_ancient_2014,patterson_ancient_2012}. We used 1,133 present-day individuals from 61 West Eurasian populations, 616 individuals from 33 populations sampled worldwide, and the West Eurasian panel together with 795 ancient individuals from 53 West Eurasian groups dated between about 3,000 and 9,000 years ago (1,928 individuals; Supplementary Table~S1 and Methods). Missing genotypes were rare in the present-day individuals ($1.0\%$ and $0.4\%$), but affected $45.4\%$ of the genotypes of the ancient individuals, all of which are pseudo-haploid.
 
-We first compare PCA biplots from the Western Eurasian data with smartpca, hcPCA and PPCA (Fig. \ref{fig:aadr_modern}A-C). While the biplots are very similar, differences become apparent if we compare the PCA with the predicted $F_2$-statistics. Using just two PCs, smartpca predicts $F_2$ between populations about as well as hcPCA (r=0.87 and r=0.84). Using ten PCs, however, hcPCA improves (r=0.94) whereas smartpca does not (r=0.85). PPCA behaves like hcPCA (r=0.84 with two PCs, r=0.94 with ten PCs and r=0.996 with all PCs; Fig. \ref{fig:aadr_modern}D--F). Using all the PCs gives an almost perfect correlation (r=0.996; for both methods the population $F_2$ excludes the self-covariance of each individual, which removes the sampling noise, Methods), which increases to a perfect match when we use a population-level PCA instead. Positions on the first eight PCs are compared across methods in Supplementary Fig.~S4. We express the variance explained by each hcPCA and PPCA PC as its contribution to $F_{ST}$ (Methods), so that the contributions sum to $F_{ST}$. PC1 contributes $0.0041$ (hcPCA) and $0.0040$ (PPCA), i.e.\ 44\% and 45\% of the structure captured by the first ten PCs, whereas in smartpca it explains 0.8\% of the total variance. Summing the contributions (eq.~\ref{eq:fst_eig}) gives $F_{ST}=0.017$ for hcPCA (all PCs) and $0.009$ for PPCA ($q=10$) in West Eurasia, $0.130$ and $0.112$ in the worldwide panel, and $0.022$ (hcPCA with group heterozygosity) and $0.015$ (PPCA) in the ancient panel. We repeated the analysis for the worldwide panel, with similar results (Supplementary Fig.~S5).
+We first compare PCA biplots from the Western Eurasian data with smartpca, hcPCA and PPCA (Fig. \ref{fig:aadr_modern}A-C). While the biplots are very similar, differences become apparent if we compare the PCA with the predicted $F_2$-statistics. Using just two PCs, smartpca predicts $F_2$ between populations about as well as hcPCA (r=0.87 and r=0.84). Using ten PCs, however, hcPCA improves (r=0.94) whereas smartpca does not (r=0.85). PPCA behaves like hcPCA (r=0.84 with two PCs, r=0.94 with ten PCs and r=0.996 with all PCs; Fig. \ref{fig:aadr_modern}D--F). Using all the PCs gives an almost perfect correlation (r=0.996; for both methods the population $F_2$ excludes the self-covariance of each individual, which removes the sampling noise, Methods), which increases to a perfect match when we use a population-level PCA instead. Positions on the first eight PCs are compared across methods in Supplementary Fig.~S4. In West Eurasia, PC1 accounts for approximately 0.8\% of observed variation in all three analyses. It accounts for 24.0\% of the variation attributed to structure by hcPCA and 44.6\% by PPCA ($q=10$). We estimate $F_{ST}=0.017$ for hcPCA (all PCs) and $0.009$ for PPCA ($q=10$) in West Eurasia, $0.130$ and $0.112$ in the worldwide panel, and $0.022$ (hcPCA with group heterozygosity) and $0.015$ (PPCA) in the ancient panel. We repeated the analysis for the worldwide panel, with similar results (Supplementary Fig.~S5).
 
 \subsubsection{Ancient Panel}
 We next turn our attention to the ancient panel including the ancient pseudo-haploid individuals (Fig. \ref{fig:aadr_ancient}). For smartpca, the PCs were fitted on the present-day individuals only and the ancient individuals were projected onto them (\texttt{lsqproject}), reflecting the current practice \citep{lazaridis_ancient_2014,haak_massive_2015}. For PPCA, all 1,928 individuals were included directly in the fit, using the observed-site-corrected covariance matrix. hcPCA is undefined for pseudo-haploid data since the heterozygosity term $x_{is}(1-x_{is})/(n_{is}-1)$ would divide by zero. Instead, we approximate each individual using the heterozygosity term from its group (Methods).
@@ -519,7 +563,7 @@ well $F_2$ correlation over all pairs 0.52 instead of 0.62 with two PCs).
 \begin{figure*}[p]
 \centering
 \includegraphics[width=\textwidth]{figures/fig5_aadr_modern.pdf}
-\caption{\textbf{PCA and $F_2$ on present-day data.} \textbf{A--C}. First two PCs from smartpca, hcPCA and PPCA ($q=10$), all shown as PC scores in allele-frequency units (smartpca eigenvectors are scaled by the square root of their eigenvalues, converted as for the smartpca $F_2$; Methods). Axis labels give the variance explained by each PC: for smartpca as a percentage of the total variance; for hcPCA and PPCA as the contribution of the PC to $F_{ST}$ (first number) and as a percentage of the population-structure variance captured by the first ten PCs (second number). Individuals are coloured by region: Northern Europe (dark blue), Western and Southern Europe (light blue), Eastern Europe and the Volga (teal), Caucasus (green), Anatolia, Iran and the Levant (yellow), Arabian Peninsula (red), Jewish populations (purple). \textbf{D--F}. $F_2$ for the 1,830 population pairs against ADMIXTOOLS 2. smartpca: population-$F_2$ from the eigenvalue-weighted PCs (2 and 10 PCs). hcPCA and PPCA: individual-level estimates truncated at 2, 10, 30 and all PCs (orange, green, pink and blue). Labels inside each panel give the Pearson correlation with ADMIXTOOLS 2.}
+\caption{\textbf{PCA and $F_2$ on present-day data.} \textbf{A--C}. First two PCs from smartpca, hcPCA and PPCA ($q=10$), all shown as PC scores in allele-frequency units (smartpca eigenvectors are scaled by the square root of their eigenvalues, converted as for the smartpca $F_2$; Methods). Axis labels give the variance explained by each PC: for smartpca as a percentage of the total variance; for hcPCA and PPCA the structural variation along each PC as a percentage of all observed variation (first number) and of all variation attributed to structure (second number). Individuals are coloured by region: Northern Europe (dark blue), Western and Southern Europe (light blue), Eastern Europe and the Volga (teal), Caucasus (green), Anatolia, Iran and the Levant (yellow), Arabian Peninsula (red), Jewish populations (purple). \textbf{D--F}. $F_2$ for the 1,830 population pairs against ADMIXTOOLS 2. smartpca: population-$F_2$ from the eigenvalue-weighted PCs (2 and 10 PCs). hcPCA and PPCA: individual-level estimates truncated at 2, 10, 30 and all PCs (orange, green, pink and blue). Labels inside each panel give the Pearson correlation with ADMIXTOOLS 2.}
 \label{fig:aadr_modern}
 \end{figure*}
 
@@ -577,7 +621,7 @@ Our connections between $F$-statistics and PCA in a joint framework directly sug
 
 First, the scale at which PCs are plotted matters, and the units on the different PCs should be comparable (Figure \ref{fig2:sim}B). Thus, we recommend that PCA-biplots should be plotted with ``fixed'' aspect ratios where the x- and y-axes have the same units and scale, contrary to the current common practice where the axes are scaled arbitrarily (e.g.\ \citealp{novembre_genes_2008, peter_genetic_2020}). It also highlights the benefits of plotting PCs on a shared axis such as in Figure \ref{fig2:sim}B, where the decreased variance explained by each subsequent PC is directly visualized, and tens of PCs can be plotted jointly.
 
-Second, it has been a ``best-practices'' suggestion that PCs are plotted along with the proportion of variance explained by each PC (e.g.\ \citealp{novembre_recent_2016, elhaik_principal_2022}). While we think this holds, the proportion of variance means different things for classical PCA (total variance, including sampling noise), PPCA (where $q$ implicitly sets it), hcPCA and projected PCA \citep{patterson_population_2006}, so these percentages are not directly comparable. The contribution to $F_{ST}$ (eq.~\ref{eq:fst_eig}) puts hcPCA and PPCA on a common scale.
+Second, it has been a ``best-practices'' suggestion that PCs are plotted along with the proportion of variance explained by each PC (e.g.\ \citealp{novembre_recent_2016, elhaik_principal_2022}). While we think this holds, the proportion of variance means different things for classical PCA (total variance, including sampling noise), PPCA (where $q$ implicitly sets it), hcPCA and projected PCA \citep{patterson_population_2006}, so these percentages are not directly comparable. Reporting both percentages (eq.~\ref{eq:pc_shares}) distinguishes the amount of variation along each axis from its relative importance within the estimated structure.
 
 \subsubsection{Grouping individuals}
 A benefit of the interpretation that we developed is that it demonstrates when and how we can use PCA to group individuals into populations for $F$-statistics-based analysis.
@@ -650,7 +694,7 @@ Labels flagged as outliers, duplicates, relatives or contaminated were excluded,
 
 Population-aggregated hcPCA and PPCA use the same per-pair site sets. For individual-level hcPCA on pseudo-haploid data we replace the genotype-based heterozygosity term $x_{is}(1-x_{is})/(n_{is}-1)$, which is undefined for a single observed allele, by the group-heterozygosity.
 
-\paragraph{Variance explained and $F_{ST}$.} On each axis we report the contribution of the PC to $F_{ST}$ (eq.~\ref{eq:fst_eig}) and its share of the structure variance captured by the first ten PCs. PPCA uses $q=10$. For hcPCA on the ancient panel, $d_{ii}$ is the group-frequency estimate, so that pseudo-haploid individuals contribute $n_i=1$ allele. The panel subtitles give $F_{ST}$, summed over all PCs for hcPCA and over the first ten PCs for PPCA. smartpca normalizes its eigenvalues to sum to the number of individuals minus one and has no noise term, so for smartpca we report the percentage of the total variance, $\lambda_k/\sum_j\lambda_j$.
+\paragraph{Variance explained and $F_{ST}$.} For hcPCA and PPCA we report the two percentages in eq.~\ref{eq:pc_shares}, using all signed hcPCA eigenvalues and all fitted PPCA components. PPCA uses $q=10$. For hcPCA on the ancient panel, $d_{ii}$ is the group-frequency estimate, so that pseudo-haploid individuals contribute $n_i=1$ allele. The panel subtitles give $\hat F_{ST}$ from eqs.~\ref{eq:fst_eig} and~\ref{eq:fst_ppca}. smartpca normalizes its eigenvalues to sum to the number of individuals minus one and has no noise term, so for smartpca we report the percentage of the total variance, $\lambda_k/\sum_j\lambda_j$.
 
 \section{Availability of data and materials}
 

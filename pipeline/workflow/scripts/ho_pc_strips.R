@@ -13,7 +13,7 @@ if (which == "ancient") {
   colE <- setNames(c("#0072B2", "#000000", "#56B4E9", "#7F7F7F", "#E69F00", "#D55E00"), eras)
   d$grp <- factor(ifelse(d$ancient, d$era, d$region), levels = c(regs, eras)); cols <- c(colR, colE)
 } else { d$grp <- factor(d$region, levels = regs); cols <- colR }
-pct <- unique(d[, c("method", "PCl", "pct", "share")])   # as in Fig 2C: smartpca % of total variance; hcPCA/PPCA contribution to F_ST | share of the first ten PCs
+pct <- unique(d[, c("method", "PCl", "pct", "share")])   # as in Fig 2C: smartpca % of total variance; hcPCA/PPCA share of observed variance | share of full structure
 pct$txt <- ifelse(is.na(pct$share), sprintf("%.1f%%", pct$pct), sprintf("%.2f%% | %.1f%%", pct$pct, pct$share))
 set.seed(1)
 p <- ggplot(d, aes(value, 0, colour = grp)) +

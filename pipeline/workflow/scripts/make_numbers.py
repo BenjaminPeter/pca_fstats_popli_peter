@@ -15,7 +15,9 @@ Q = sn.params.q
 d2 = sn.params.fig2dir; f = pd.read_csv(f"{d2}/fig2_fstats.csv"); pct = pd.read_csv(f"{d2}/fig2_pct_all_methods.csv")
 for _, r in f.iterrows(): add("fig2_" + slug(r.statistic), lambda r=r: r.value, f"{d2}/fig2_fstats.csv", f"Fig 2 example replicate (PPCA, q={Q}, M-q-1, population design): {r.statistic}")
 add("fig2_n_snps", lambda: int(f.n_snps[0]), f"{d2}/fig2_fstats.csv", "SNPs in the example replicate")
-for _, r in pct.iterrows(): add(f"fig2_{slug(r.method)}_pc{int(r.PC)}_pct", lambda r=r: r.pct, f"{d2}/fig2_pct_all_methods.csv", f"{r.method}: variance share of PC{int(r.PC)} (Fig 2C, Fig S1)")
+for _, r in pct.iterrows():
+    add(f"fig2_{slug(r.method)}_pc{int(r.PC)}_pct", lambda r=r: r.pct, f"{d2}/fig2_pct_all_methods.csv", f"{r.method}: variance share of PC{int(r.PC)} (total structure for corrected methods, observed for classical PCA)")
+    add(f"fig2_{slug(r.method)}_pc{int(r.PC)}_observed_pct", lambda r=r: r.observed_pct, f"{d2}/fig2_pct_all_methods.csv", f"{r.method}: PC{int(r.PC)} share of observed variance (%)")
 # ------------------------------------------------------------------ Fig 2D: shallow divergence
 dv = pd.read_csv(I.div)
 for _, r in dv.iterrows():
@@ -65,10 +67,10 @@ if sn.params.aadr:
         add(f"aadr_{panel}_n_pairs", lambda F=F: len(F), fn, f"{panel} panel: population pairs"); add(f"aadr_{panel}_qedge_ind", lambda F=F: int(F.qedge_ind.iloc[0]), fn, f"{panel} panel: individual hcPCA noise edge")
     S = pd.read_csv(I.fst)
     for _, r in S.iterrows():
-        for c in ("M", "Fst_hcPCA_all", "Fst_hcPCA_q10", "Fst_PPCA_q10", "sigma2_q10", "hc_between", "hc_within", "pp_between", "pp_within"): add(f"aadr_{r.panel}_{c}", lambda r=r, c=c: r[c], I.fst, f"{r.panel}: {c}")
+        for c in ("M", "Fst_hcPCA_all", "Fst_PPCA_q10", "sigma2_q10", "hc_between", "hc_within", "pp_between", "pp_within"): add(f"aadr_{r.panel}_{c}", lambda r=r, c=c: r[c], I.fst, f"{r.panel}: {c}")
     U = pd.read_csv(I.units)
     for _, r in U.iterrows():
-        for c in ("Fst", "Fst_first10PC", "PC1", "PC2", "PC1_struct", "PC2_struct"): add(f"aadr_{r.panel}_{slug(r.method)}_{c}", lambda r=r, c=c: r[c], I.units, f"{r.panel}, {r.method}: {c} (PC values in % F_ST units / % of structure)")
+        for c in ("Fst", "PC1", "PC2", "PC1_struct", "PC2_struct"): add(f"aadr_{r.panel}_{slug(r.method)}_{c}", lambda r=r, c=c: r[c], I.units, f"{r.panel}, {r.method}: {c} (PC values in % of observed variance / % of full structure)")
     md = pd.read_csv(I.f3mds)
     add("aadr_ancx_f3mds_r_dim1_hcpca_pc1", lambda: md.r_dim1_hcpca_pc1.iloc[0], I.f3mds, "ancient panel: r of MDS dimension 1 (1 - outgroup f3, individuals) with hcPCA PC1 (Supplementary Fig. S8)")
     add("aadr_ancx_f3mds_r_dim2_hcpca_pc2", lambda: md.r_dim2_hcpca_pc2.iloc[0], I.f3mds, "ancient panel: r of MDS dimension 2 with hcPCA PC2")
