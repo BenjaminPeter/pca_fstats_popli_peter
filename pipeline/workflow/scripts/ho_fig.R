@@ -35,7 +35,7 @@ bip <- function(m, tag) {
   } else g <- g + geom_point(data = d, aes(pc1, pc2, colour = region), size = 0.35, alpha = 0.7)
   g + scale_colour_manual(values = colR, drop = FALSE) + coord_equal() +
     scale_x_continuous(breaks = scales::breaks_pretty(n = 3)) + scale_y_continuous(breaks = scales::breaks_pretty(n = 4)) +
-    labs(title = m, subtitle = if (is.na(d$fst[1])) "% of total variance" else bquote(F[ST] ~ .(paste0("(", d$fstq[1], ")")) == .(sprintf("%.3f", d$fst[1]))), x = d$lab1[1], y = d$lab2[1], tag = tag) + th
+    labs(title = m, x = d$lab1[1], y = d$lab2[1], tag = tag) + th
 }
 Fd <- read.csv(if (which == "modern") "modern_f2_v66.csv" else if (which == "world") "world_f2_v66.csv" else "anc_f2_v66.csv")
 Fd$anc <- if ("any_ancient" %in% names(Fd)) as.logical(toupper(Fd$any_ancient)) else FALSE

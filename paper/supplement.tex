@@ -45,7 +45,7 @@ singlelinecheck=false
 \begin{figure}[p]
 \centering
 \includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{figures/supp/figS1_pcs_methods.pdf}
-\caption{Positions of the 104 individuals on the first nine PCs for classical PCA, PPCA ($q=9$) and hcPCA, for the simulation shown in Fig.~2B--C. Percentages are given as in Fig.~2C: for classical PCA, the share of the total variance; for PPCA and hcPCA, the structural variation along each PC as a percentage of all observed variation (first number) and of all variation attributed to structure (second number). All three methods give nearly identical PCs; classical PCA differs mainly in the variance attributed to each PC, because its total variance includes the sampling noise.}
+\caption{Positions of the 104 individuals on the first nine PCs for classical PCA, PPCA ($q=9$) and hcPCA, for the simulation shown in Fig.~2B--C. Percentages are given as in Fig.~2C: for classical PCA, the share of the total variance; for PPCA and hcPCA, the PC's share of observed variance (first number) and of the mean variance due to population structure (second number). All three methods give nearly identical PCs; classical PCA differs mainly in the variance attributed to each PC, because its total variance includes the sampling noise.}
 \label{fig:pcs_methods}
 \end{figure}
 
@@ -70,35 +70,35 @@ singlelinecheck=false
 \begin{figure}[p]
 \centering
 \includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/supp/figS4_aadr_modern_pcs.pdf}
-\caption{Position of each of the 1,133 present-day West Eurasian individuals on the first eight PCs of smartpca, individual-level pairwise hcPCA and PPCA. Percentages are as in Fig.~2C: for smartpca, the share of the total variance; for hcPCA and PPCA, the structural variation along each PC as a percentage of all observed variation (first number) and of all variation attributed to structure (second number).}
+\caption{Position of each of the 1,133 present-day West Eurasian individuals on the first eight PCs of smartpca, individual-level pairwise hcPCA and PPCA. Percentages are as in Fig.~2C: for smartpca, the share of the total variance; for hcPCA and PPCA, the PC's share of observed variance (first number) and of the mean variance due to population structure (second number).}
 \label{fig:aadr_modern_pcs}
 \end{figure}
 
 \begin{figure}[p]
 \centering
 \includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{figures/supp/figS5_aadr_world.pdf}
-\caption{\textbf{Worldwide Human Origins panel}.  \textbf{A--C}. PC1 against PC2 for smartpca, hcPCA and PPCA, coloured by region. Axis labels give the variance explained by each PC: for smartpca as a percentage of the total variance; for hcPCA and PPCA the structural variation along each PC as a percentage of all observed variation (first number) and of all variation attributed to structure (second number). \textbf{D--F}. Population $F_2$ against ADMIXTOOLS 2: smartpca $F_2$ (D), hcPCA (E) and PPCA (F) with 2, 10 and all PCs (orange, green and blue). $r$ is the Pearson correlation over the 528 population pairs. }
+\caption{\textbf{Worldwide Human Origins panel}.  \textbf{A--C}. PC1 against PC2 for smartpca, hcPCA and PPCA, coloured by region. Axis labels give the variance explained by each PC: for smartpca as a percentage of the total variance; for hcPCA and PPCA the PC's share of observed variance (first number) and of the mean variance due to population structure (second number). \textbf{D--F}. Population $F_2$ against ADMIXTOOLS 2: smartpca $F_2$ (D), hcPCA (E) and PPCA (F) with 2, 10 and all PCs (orange, green and blue). $r$ is the Pearson correlation over the 528 population pairs. }
 \label{fig:aadr_world}
 \end{figure}
 
 \begin{figure}[p]
 \centering
 \includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/supp/figS6_aadr_ancient_pcs.pdf}
-\caption{Position of each of the 1,928 individuals of the ancient panel on the first eight PCs of smartpca (fitted on the present-day individuals, ancient individuals projected with \texttt{lsqproject}), of individual-level hcPCA with the heterozygosity term estimated from the group allele frequency, and of PPCA fitted on all individuals. Present-day individuals are coloured by region and ancient individuals by the period of their group. smartpca eigenvectors are multiplied by the square root of their eigenvalue, converted to allele-frequency units with the same factor as for the smartpca $F_2$ (Methods of the main text), so that all three methods are shown as PC scores on the same scale. Percentages are given as in Fig.~2C: for smartpca, the share of the total variance; for hcPCA and PPCA, the structural variation along each PC as a percentage of all observed variation (first number) and of all variation attributed to structure (second number).}
+\caption{Position of each of the 1,928 individuals of the ancient panel on the first eight PCs of smartpca (fitted on the present-day individuals, ancient individuals projected with \texttt{lsqproject}), of individual-level hcPCA with the heterozygosity term estimated from the group allele frequency, and of PPCA fitted on all individuals. Present-day individuals are coloured by region and ancient individuals by the period of their group. smartpca eigenvectors are multiplied by the square root of their eigenvalue, converted to allele-frequency units with the same factor as for the smartpca $F_2$ (Methods of the main text), so that all three methods are shown as PC scores on the same scale. Percentages are given as in Fig.~2C: for smartpca, the share of the total variance; for hcPCA and PPCA, the PC's share of observed variance (first number) and of the mean variance due to population structure (second number).}
 \label{fig:aadr_ancient_pcs}
 \end{figure}
 
 \begin{figure}[p]
 \centering
 \includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{figures/supp/figS7_aadr_ancient_pseudohaploid.pdf}
-\caption{Ancient panel with pseudo-haploid present-day individuals. Same analysis and layout as Fig.~6 of the main text, after replacing every heterozygous genotype of the 1,133 present-day individuals by one randomly chosen allele, so that all 1,928 individuals are pseudo-haploid; ancient individuals and SNPs are unchanged. smartpca was fitted on the pseudo-haploid present-day individuals and the ancient individuals were projected (\texttt{lsqproject}); ADMIXTOOLS 2 $F_2$ was recomputed on the modified panel (r = 0.9995 with the $F_2$ of Fig.~6). PC signs are matched to Fig.~6. hcPCA is essentially unaffected: the scores on the first eight PCs correlate with those of Fig.~6 at $r\geq0.995$, and the $F_2$ correlations with ADMIXTOOLS 2 are unchanged (r = 0.89, 0.96 and 0.99 for 2, 10 and all PCs). $F_{ST}$ summed over all hcPCA PCs decreases from 0.022 to 0.020. PPCA PCs 1--5 correlate with Fig.~6 at $r\geq0.95$ (higher PCs, with similar eigenvalues, are reordered), $F_{ST}$ (10 PCs) stays at 0.015, and the $F_2$ correlations are unchanged. smartpca is most affected: the share of the total variance of PC1 halves (0.8\% to 0.4\%), PCs 4 and higher change, and the correlation of $F_2$ with ADMIXTOOLS 2 over all pairs falls from 0.62 to 0.52 (2 PCs) and from 0.56 to 0.47 (10 PCs), while it is unchanged among present-day pairs (0.87 and 0.85).}
+\caption{Ancient panel with pseudo-haploid present-day individuals. Same analysis and layout as Fig.~6 of the main text, after replacing every heterozygous genotype of the 1,133 present-day individuals by one randomly chosen allele. smartpca was fitted on the pseudo-haploid present-day individuals and the ancient individuals were projected (\texttt{lsqproject}); ADMIXTOOLS 2 $F_2$ was recomputed on the modified panel (r = 0.9995 with the $F_2$ of Fig.~6). hcPCA is essentially unaffected: the scores on the first eight PCs correlate with those of Fig.~6 at $r\geq0.995$, and the $F_2$ correlations with ADMIXTOOLS 2 are unchanged (r = 0.89, 0.96 and 0.99 for 2, 10 and all PCs). \PPCA PCs 1--5 correlate with Fig.~6 at $r\geq0.95$ (higher PCs, with similar eigenvalues, are reordered), and the $F_2$ correlations are unchanged. smartpca is most affected: the share of the total variance of PC1 decreases from 0.8\% to 0.4\%, PCs 4 and higher change, and the correlation of $F_2$ with ADMIXTOOLS 2 over all pairs falls from 0.62 to 0.52 (2 PCs) and from 0.56 to 0.47 (10 PCs), while it is unchanged among present-day pairs (0.87 and 0.85).}
 \label{fig:aadr_pseudohaploid}
 \end{figure}
 
 \begin{figure}[p]
 \centering
 \includegraphics[width=\linewidth,height=0.9\textheight,keepaspectratio]{figures/supp/figS8_aadr_ancient_biplots.pdf}
-\caption{Expanded PCA plots for the ancient panel, with every group shown by its own combination of colour and symbol. \textbf{A}. smartpca fitted on the present-day individuals, ancient individuals projected (\texttt{lsqproject}). \textbf{B}. Individual-level hcPCA with the heterozygosity term estimated from the group allele frequency. \textbf{C}. PPCA ($q=10$) fitted on all individuals.}
+\caption{Expanded PCA plots for the ancient panel, with every group shown by its own combination of colour and symbol. \textbf{A}. smartpca fitted on the present-day individuals, ancient individuals projected (\texttt{lsqproject}). \textbf{B}. Individual-level hcPCA with the heterozygosity term estimated from the group allele frequency. \textbf{C}. PPCA ($q=10$) fitted on all individuals. The two percentages give each PC's share of observed variance and of the mean variance due to population structure, respectively.}
 \label{fig:aadr_ancient_biplots}
 \end{figure}
 

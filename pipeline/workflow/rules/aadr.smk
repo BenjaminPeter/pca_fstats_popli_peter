@@ -1,5 +1,5 @@
 # Stage aadr: AADR v66.p1 Human Origins release -> three panels (present-day West Eurasia, worldwide, West Eurasia + 795 ancient individuals),
-# individual- and population-level hcPCA / PPCA, smartpca, ADMIXTOOLS 2 on pairwise-complete site sets, F_ST units, figure tables.
+# individual- and population-level hcPCA / PPCA, smartpca, ADMIXTOOLS 2 on pairwise-complete site sets, variance shares, figure tables.
 AIN = config["aadr"]["input_dir"]
 AW = W + "/aadr"
 RESA = os.path.join(workflow.basedir, "..", "resources", "aadr")
@@ -27,16 +27,16 @@ rule aadr_pseudohaploid_panel:
     shell: "python {SC}/pseudohaploidize_panel.py {AW}/panels {params.src} {wildcards.panel} {input.snp} {params.seed} > {log} 2>&1"
 
 rule aadr_analysis:
-    """individual-level hcPCA (pairwise; group heterozygosity), PPCA, population-level hcPCA/PPCA, population F2 at several q"""
-    input: multiext(AW + "/panels/{panel}", ".geno", ".snp", ".ind")
+    """individual-level hcPCA (pairwise; group heterozygosity), PPCA, population-level hcPCA, population F2 at several q"""
+    input: multiext(AW + "/panels/{panel}", ".geno", ".snp", ".ind"), SC + "/ho_v66_analysis.py", SC + "/em_panel.py"
     output: multiext(AW + "/res/{panel}", "_pcs.csv", "_eig.npz", "_het.csv", "_popF2.csv")
     log: AW + "/logs/analysis_{panel}.log"
     threads: 4
-    resources: mem_mb = 24000, runtime = 240
+    resources: mem_mb = 24000, runtime = 1440
     shell: "python {SC}/ho_v66_analysis.py {AW}/panels {wildcards.panel} {AW}/res/{wildcards.panel} > {log} 2>&1"
 
 rule aadr_group_diag:
-    """group-based heterozygosity correction of the ancient panel (F_ST within-individual term)"""
+    """group-based heterozygosity correction of the ancient panel"""
     input: AW + "/panels/{panel}.geno", AW + "/res/{panel}_het.csv", AW + "/res/{panel}_eig.npz"
     output: AW + "/res/{panel}_diag.csv"
     wildcard_constraints: panel = "ancx_v66|ancxph_v66"
@@ -73,7 +73,7 @@ AFD = [AW + "/figdata/" + f for f in ["modern_biplot.csv", "world_biplot_v66.csv
        "anc_f2_v66.csv", "modern_pcstrip.csv", "ancient_pcstrip.csv", "ancS_pcs.csv", "ancS_keys.csv", "v66_fst_variance_summary.csv", "v66_fst_pc_units.csv"]]
 
 rule aadr_figdata:
-    """tables plotted in Figs 5-6 and Supplementary Figs S3-S6; F_ST summary and per-PC contributions"""
+    """tables plotted in Figs 5-6 and Supplementary Figs S4-S8; variance summary and per-PC contributions"""
     input:
         expand(AW + "/res/{p}_{f}", p=PANELS_HO, f=["pcs.csv", "eig.npz", "het.csv", "popF2.csv"]),
         expand(AW + "/smartpca/{p}.{e}", p=PANELS_HO, e=["evec", "eval"]),
@@ -95,12 +95,20 @@ rule aadr_f3_mds:
 # ------------------------------------------------------------------ robustness check: present-day individuals pseudo-haploid
 AFD_PH = [AW + "/figdata_ph/" + f for f in ["anc_biplot_v66.csv", "anc_f2_v66.csv", "ancient_pcstrip.csv", "v66_fst_variance_summary.csv", "v66_fst_pc_units.csv"]]
 
+rule reference_trace:
+    """Only the smartpca scale is needed for the pseudo-haploid reference."""
+    input: multiext(AW + "/panels/weph_v66", ".geno", ".snp", ".ind")
+    output: AW + "/res/weph_v66_trace.npy"
+    resources: mem_mb = 4000, runtime = 60
+    shell: "python {SC}/reference_trace.py {AW}/panels weph_v66 {output}"
+
 rule aadr_figdata_pseudohaploid:
     """Fig 6 tables for the ancient panel with pseudo-haploid present-day individuals (smartpca fitted on the pseudo-haploid present-day panel);
     PC signs aligned to the published panel"""
     input:
-        expand(AW + "/res/{p}_{f}", p=["weph_v66", "ancxph_v66"], f=["pcs.csv", "eig.npz", "het.csv", "popF2.csv"]),
-        expand(AW + "/smartpca/{p}.{e}", p=["weph_v66", "ancxph_v66"], e=["evec", "eval"]),
+        expand(AW + "/res/{p}_{f}", p=["ancxph_v66"], f=["pcs.csv", "eig.npz", "het.csv", "popF2.csv"]),
+        AW + "/res/weph_v66_trace.npy",
+        expand(AW + "/smartpca/{p}.{e}", p=["ancxph_v66"], e=["evec", "eval"]),
         AW + "/at2/ancxph_v66_at2pw_f2.csv", AW + "/panels/summary_ancx.csv", AW + "/panels/ancxph_v66.panel_table.csv",
         diag = AW + "/res/ancxph_v66_diag.csv", signs = RESA + "/plot_signs.csv", align = AW + "/figdata/anc_biplot_v66.csv"
     output: AFD_PH

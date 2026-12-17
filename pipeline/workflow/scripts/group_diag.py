@@ -23,6 +23,6 @@ for s in range(0, S, 3000):
 d_group = hpi / np.maximum(opi, 1); d_pair = h / o
 pd.DataFrame({"id": ind.id, "ploidy": ploidy, "d_pair": d_pair, "d_group": d_group}).to_csv(out, index=False)
 e = np.load(f"{res}/{panel}_eig.npz"); c = 1 - 1 / M
-lhs, rhs = e["lp"].sum() - e["lh2"].sum(), c * d_group.sum()
+lhs, rhs = float(e["trC"]) - e["lh2"].sum(), c * d_group.sum()
 print(panel, S, "SNPs", M, "individuals; trC - trG2 =", lhs, "; (1-1/M) sum d_group =", rhs)
-assert abs(lhs - rhs) < 1e-6 * e["lp"].sum(), "group correction does not match the hcPCA matrix"
+assert abs(lhs - rhs) < 1e-6 * float(e["trC"]), "group correction does not match the hcPCA matrix"

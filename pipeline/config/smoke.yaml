@@ -19,7 +19,7 @@ divergence:
   runs: 2
 q: 9
 q_list: [2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 30]
-q_list_missing: [2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 30]
+q_list_missing: [2, 5, 9, 10, 20, 30]
 miss_rate: 0.5
 em:
   max_iters: 30

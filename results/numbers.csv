@@ -4,6 +4,8 @@ fig2_f3_X10_X1_X2,-0.0011299985958054,../res/pipeline_work/panels/fig2/fig2_fsta
 fig2_f3_X9_X1_X4,0.017874715925819,../res/pipeline_work/panels/fig2/fig2_fstats.csv,"Fig 2 example replicate (PPCA, q=9, M-q-1, population design): f3(X9;X1,X4)"
 fig2_f2_X1_X4,0.0824907153415741,../res/pipeline_work/panels/fig2/fig2_fstats.csv,"Fig 2 example replicate (PPCA, q=9, M-q-1, population design): f2(X1,X4)"
 fig2_n_snps,118078,../res/pipeline_work/panels/fig2/fig2_fstats.csv,SNPs in the example replicate
+fig2_PPCA_mean_f2,0.0529182804542272,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,PPCA: mean pairwise f2 across individuals
+fig2_hcPCA_mean_f2,0.0530416164193993,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,hcPCA: mean pairwise f2 across individuals
 fig2_Classical_PCA_pc1_pct,32.21370537859811,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"Classical PCA: variance share of PC1 (total structure for corrected methods, observed for classical PCA)"
 fig2_Classical_PCA_pc1_observed_pct,32.21370537859811,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,Classical PCA: PC1 share of observed variance (%)
 fig2_Classical_PCA_pc2_pct,16.4820629097727,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"Classical PCA: variance share of PC2 (total structure for corrected methods, observed for classical PCA)"
@@ -686,31 +688,37 @@ aadr_ancx_v66_hc_between,5.338601199997878,../res/pipeline_work/aadr/figdata/v66
 aadr_ancx_v66_hc_within,238.04165419248525,../res/pipeline_work/aadr/figdata/v66_fst_variance_summary.csv,ancx_v66: hc_within
 aadr_ancx_v66_pp_between,3.9560244763887273,../res/pipeline_work/aadr/figdata/v66_fst_variance_summary.csv,ancx_v66: pp_between
 aadr_ancx_v66_pp_within,267.5156920511878,../res/pipeline_work/aadr/figdata/v66_fst_variance_summary.csv,ancx_v66: pp_within
+aadr_we_v66_hcPCA_pairwise_mean_f2,0.0044491322089105,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"we_v66, hcPCA (pairwise): mean_f2 (PC values in % of observed variance / % of full structure)"
 aadr_we_v66_hcPCA_pairwise_Fst,0.0168958041761092,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"we_v66, hcPCA (pairwise): Fst (PC values in % of observed variance / % of full structure)"
 aadr_we_v66_hcPCA_pairwise_PC1,0.7984307631126392,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"we_v66, hcPCA (pairwise): PC1 (PC values in % of observed variance / % of full structure)"
 aadr_we_v66_hcPCA_pairwise_PC2,0.3269471804509692,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"we_v66, hcPCA (pairwise): PC2 (PC values in % of observed variance / % of full structure)"
 aadr_we_v66_hcPCA_pairwise_PC1_struct,24.02729353606116,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"we_v66, hcPCA (pairwise): PC1_struct (PC values in % of observed variance / % of full structure)"
 aadr_we_v66_hcPCA_pairwise_PC2_struct,9.838869240030466,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"we_v66, hcPCA (pairwise): PC2_struct (PC values in % of observed variance / % of full structure)"
+aadr_we_v66_PPCA_mean_f2,0.0023897485279685,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"we_v66, PPCA: mean_f2 (PC values in % of observed variance / % of full structure)"
 aadr_we_v66_PPCA_Fst,0.0090047678713794,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"we_v66, PPCA: Fst (PC values in % of observed variance / % of full structure)"
 aadr_we_v66_PPCA_PC1,0.7965898387249077,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"we_v66, PPCA: PC1 (PC values in % of observed variance / % of full structure)"
 aadr_we_v66_PPCA_PC2,0.3253384067556645,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"we_v66, PPCA: PC2 (PC values in % of observed variance / % of full structure)"
 aadr_we_v66_PPCA_PC1_struct,44.62985369484013,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"we_v66, PPCA: PC1_struct (PC values in % of observed variance / % of full structure)"
 aadr_we_v66_PPCA_PC2_struct,18.227455070302405,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"we_v66, PPCA: PC2_struct (PC values in % of observed variance / % of full structure)"
+aadr_world_v66_hcPCA_pairwise_mean_f2,0.0341900191348222,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"world_v66, hcPCA (pairwise): mean_f2 (PC values in % of observed variance / % of full structure)"
 aadr_world_v66_hcPCA_pairwise_Fst,0.1296595573531569,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"world_v66, hcPCA (pairwise): Fst (PC values in % of observed variance / % of full structure)"
 aadr_world_v66_hcPCA_pairwise_PC1,9.683481238853352,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"world_v66, hcPCA (pairwise): PC1 (PC values in % of observed variance / % of full structure)"
 aadr_world_v66_hcPCA_pairwise_PC2,4.219207864988572,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"world_v66, hcPCA (pairwise): PC2 (PC values in % of observed variance / % of full structure)"
 aadr_world_v66_hcPCA_pairwise_PC1_struct,42.18368993858954,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"world_v66, hcPCA (pairwise): PC1_struct (PC values in % of observed variance / % of full structure)"
 aadr_world_v66_hcPCA_pairwise_PC2_struct,18.379935063953468,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"world_v66, hcPCA (pairwise): PC2_struct (PC values in % of observed variance / % of full structure)"
+aadr_world_v66_PPCA_mean_f2,0.0300954823653555,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"world_v66, PPCA: mean_f2 (PC values in % of observed variance / % of full structure)"
 aadr_world_v66_PPCA_Fst,0.112386638610373,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"world_v66, PPCA: Fst (PC values in % of observed variance / % of full structure)"
 aadr_world_v66_PPCA_PC1,9.685703488229183,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"world_v66, PPCA: PC1 (PC values in % of observed variance / % of full structure)"
 aadr_world_v66_PPCA_PC2,4.218192428061823,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"world_v66, PPCA: PC2 (PC values in % of observed variance / % of full structure)"
 aadr_world_v66_PPCA_PC1_struct,47.93384373386531,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"world_v66, PPCA: PC1_struct (PC values in % of observed variance / % of full structure)"
 aadr_world_v66_PPCA_PC2_struct,20.875528239307688,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"world_v66, PPCA: PC2_struct (PC values in % of observed variance / % of full structure)"
+aadr_ancx_v66_PPCA_all_individuals_mean_f2,0.0041058894409846,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"ancx_v66, PPCA (all individuals): mean_f2 (PC values in % of observed variance / % of full structure)"
 aadr_ancx_v66_PPCA_all_individuals_Fst,0.0145725106356958,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"ancx_v66, PPCA (all individuals): Fst (PC values in % of observed variance / % of full structure)"
 aadr_ancx_v66_PPCA_all_individuals_PC1,0.8456154718935309,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"ancx_v66, PPCA (all individuals): PC1 (PC values in % of observed variance / % of full structure)"
 aadr_ancx_v66_PPCA_all_individuals_PC2,0.5789544309982632,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"ancx_v66, PPCA (all individuals): PC2 (PC values in % of observed variance / % of full structure)"
 aadr_ancx_v66_PPCA_all_individuals_PC1_struct,36.8625637856712,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"ancx_v66, PPCA (all individuals): PC1_struct (PC values in % of observed variance / % of full structure)"
 aadr_ancx_v66_PPCA_all_individuals_PC2_struct,25.238119867747088,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"ancx_v66, PPCA (all individuals): PC2_struct (PC values in % of observed variance / % of full structure)"
+aadr_ancx_v66_hcPCA_group_heterozygosity_mean_f2,0.0055408419304596,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"ancx_v66, hcPCA (group heterozygosity): mean_f2 (PC values in % of observed variance / % of full structure)"
 aadr_ancx_v66_hcPCA_group_heterozygosity_Fst,0.0219352272080932,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"ancx_v66, hcPCA (group heterozygosity): Fst (PC values in % of observed variance / % of full structure)"
 aadr_ancx_v66_hcPCA_group_heterozygosity_PC1,0.8325250252020429,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"ancx_v66, hcPCA (group heterozygosity): PC1 (PC values in % of observed variance / % of full structure)"
 aadr_ancx_v66_hcPCA_group_heterozygosity_PC2,0.5778989858648702,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"ancx_v66, hcPCA (group heterozygosity): PC2 (PC values in % of observed variance / % of full structure)"

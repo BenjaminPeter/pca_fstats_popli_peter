@@ -104,21 +104,27 @@ PPCA,pc_scale,8,all,0.9325419007704563
 PPCA,procrustes,1-8,all,0.9598387011154084
 PPCA,procrustes,1-8,present-day,0.9750955378982807
 PPCA,procrustes,1-8,ancient,0.9681288318064246
+smartpca (ancient projected),mean_f2,,published,
 smartpca (ancient projected),fst,,published,
 smartpca (ancient projected),pct,1,published,0.7754690812720847
 smartpca (ancient projected),pct,2,published,0.3570555653710248
+smartpca (ancient projected),mean_f2,,pseudohaploid,
 smartpca (ancient projected),fst,,pseudohaploid,
 smartpca (ancient projected),pct,1,pseudohaploid,0.4494545112560227
 smartpca (ancient projected),pct,2,pseudohaploid,0.2287714694625194
+PPCA (all individuals),mean_f2,,published,0.0041058894409846
 PPCA (all individuals),fst,,published,0.0145725106356958
 PPCA (all individuals),pct,1,published,0.8456154718935309
 PPCA (all individuals),pct,2,published,0.5789544309982632
+PPCA (all individuals),mean_f2,,pseudohaploid,0.0038821117271635
 PPCA (all individuals),fst,,pseudohaploid,0.015398109629946
 PPCA (all individuals),pct,1,pseudohaploid,0.5897904544503626
 PPCA (all individuals),pct,2,pseudohaploid,0.4097746200679997
+hcPCA (group heterozygosity),mean_f2,,published,0.0055408419304596
 hcPCA (group heterozygosity),fst,,published,0.0219352272080932
 hcPCA (group heterozygosity),pct,1,published,0.8325250252020429
 hcPCA (group heterozygosity),pct,2,published,0.5778989858648702
+hcPCA (group heterozygosity),mean_f2,,pseudohaploid,0.0050202540787876
 hcPCA (group heterozygosity),fst,,pseudohaploid,0.0199124672622022
 hcPCA (group heterozygosity),pct,1,pseudohaploid,0.5911357557712213
 hcPCA (group heterozygosity),pct,2,pseudohaploid,0.4105511252325783

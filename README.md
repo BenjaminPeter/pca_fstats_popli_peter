@@ -8,7 +8,7 @@ It contains the Snakemake pipeline that regenerates every figure, table and quot
 ```
 pipeline/        Snakemake workflow (workflow/Snakefile, rules/, scripts/), configs (config/config.yaml full run, config/smoke.yaml test run),
                  environment (workflow/envs/environment.yml, environment.lock.txt, install_rlib.R), run profile (profiles/local), resources/aadr (panel lists, plot keys)
-results/         final outputs: figures/ (main Figs 1-6, Supplementary Figs S1-S9, PDF and PNG), tables/ (figure data, Supplementary Table S1),
+results/         final outputs: figures/ (main Figs 1-6, Supplementary Figs S1-S10, PDF and PNG), tables/ (figure data, Supplementary Table S1),
                  numbers.csv (every number quoted in the text, with its source file), seeds.csv (every random seed used)
 intermediate/    per-replicate statistics: ten-population simulations (estimates, true F-statistics, missingness rates, Fig 2 panels),
                  random admixture graphs (per-replicate metrics, z-scores, PC sweeps, truth), AADR v66.p1 analyses
@@ -26,7 +26,7 @@ Not included, because they are regenerated exactly by the pipeline from fixed se
 4. From `pipeline/`: `snakemake -s workflow/Snakefile -n` (dry run), then `snakemake -s workflow/Snakefile --profile profiles/local`.
    A test at small scale: add `--configfile config/smoke.yaml` (a few minutes; values are pipeline tests, not results).
 
-Runtime of the full run on one machine with 12 cores and 30 GB of RAM: about 3 hours for the simulations (5,455 jobs) and about 1 hour for the AADR analyses. ADMIXTOOLS 2 jobs are run one at a time (`--resources at2=1`) because a replicate can use up to about 10 GB.
+Corrected EM is refitted for each rank in the missing-data plots. Allow extra time for the Human Origins panels. The simulation and panel intermediates can be reused when rebuilding plots.
 
 All random numbers derive from `global_seed: 20261125` in the config (`results/seeds.csv` lists every seed). With the same software versions, a rerun reproduces `results/` and `numbers.csv`.
 

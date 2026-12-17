@@ -1,4 +1,4 @@
-"""Stage figures: Fig 3 (complete data) and Fig 4 (missing data) inputs at every time scaling sp: mean and SD over runs of F2(X1,X4)
+"""Stage figures: Fig 3 (complete and missing data) inputs at every time scaling sp: mean and SD over runs of F2(X1,X4)
 against the number of PCs; ADMIXTOOLS 2 reference (extract_f2, maxmiss = 1, complete and missing data);
 truth = mean over runs of the true F2(X1,X4) per site; uncorrected F2 (classical PCA all PCs / naive pairwise). Per-site scale."""
 import pandas as pd, numpy as np
@@ -18,7 +18,7 @@ cur = pd.concat(cur); md = pd.concat(md); meta = pd.concat(meta); a2 = pd.DataFr
 rows = []
 for (sp, d, m, q), g in cur[cur.method != "uncorrected (all PCs)"].groupby(["sp", "design", "method", "q"]):
     rows.append(dict(sp=sp, panel=des[d], method=m, npcs=q, n_runs=len(g), F2=g.f2_X1X4.mean(), SD=g.f2_X1X4.std(ddof=1)))
-mp = md[md.strategy == "pairwise"]
+mp = md[md.strategy.isin(["pairwise", "corrected_em"])]
 for (sp, sc, m, q), g in mp.groupby(["sp", "scenario", "method", "npcs"]):
     rows.append(dict(sp=sp, panel="missing_" + sc, method=m, npcs=q, n_runs=len(g), F2=g.f2_per_site.mean(), SD=g.f2_per_site.std(ddof=1)))
 out = pd.DataFrame(rows)

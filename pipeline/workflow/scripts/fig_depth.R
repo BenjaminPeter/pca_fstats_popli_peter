@@ -1,6 +1,5 @@
-# Stage figures: Fig 3 (complete data) and Fig 4 (missing data): F2(X1,X4) against the number of PCs at each time scaling of the
-# ten-population graph (sp = 50, 200, 500, 1000: scaling factors 0.05, 0.2, 0.5, 1), mean +- 2 SD over 20 simulations (mu = 0.05).
-# Columns: time scaling (0.05, 0.2, 1); rows: design (Fig 3: population- / individual-based) or missingness scenario (Fig 4: A, B; pairwise-complete).
+# Fig. 3: mean and two standard deviations across simulations at three time scales.
+# With missing data, EM PPCA is refit at each rank. The remaining PCA methods use shared SNPs.
 # PCs shown: 2, 5, 9, 10, 20, 30 and all.
 # y range: from 0.75 x true F2 (0.5 x at the shallowest scaling) to the larger of 1.25 x (1.5 x) true F2 and 1.08 x the uncorrected estimate; values outside are drawn as open triangles at the panel edge.
 # usage: Rscript fig_depth.R complete|missing|combined fig34_depth_input.csv fig34_depth_reference.csv OUT_PREFIX Q

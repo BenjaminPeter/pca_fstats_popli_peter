@@ -19,10 +19,8 @@ extract_f2(base, f2d, pops = if (light) pp else NULL, maxmiss = 1, adjust_pseudo
 b <- read_f2(f2d, verbose = FALSE)
 p <- if (mode == "pop") paste0("pop", 1:4) else paste0("pop", 1:4, "_1")
 v <- stats_from_blocks(b, p)
-f4se <- f4(b, p[1], p[3], p[2], p[4], verbose = FALSE)$se[1]
 p10 <- if (mode == "pop") "pop10" else "pop10_1"   # ADDED (Fig 2 revision): F3(X10; X1, X2)
-dv <- c(f2(b, p[1], p[2], verbose = FALSE)$est[1], f3(b, p[2], p[1], p[3], verbose = FALSE)$est[1], f3(b, p10, p[1], p[2], verbose = FALSE)$est[1])
-res <- rbind(data.frame(statistic = STATS, value = v, se = NA_real_), data.frame(statistic = c("f2(pop1,pop2)", "f3(pop2;pop1,pop3)", "f3(pop10;pop1,pop2)"), value = dv, se = NA_real_))
-res$se[res$statistic == "f4(X1,X3;X2,X4)"] <- f4se
+dv <- f3(b, p10, p[1], p[2], verbose = FALSE)$est[1]
+res <- rbind(data.frame(statistic = STATS, value = v, se = NA_real_), data.frame(statistic = "f3(pop10;pop1,pop2)", value = dv, se = NA_real_))
 res$design <- mode; res$secs <- as.numeric(difftime(Sys.time(), t0, units = "secs")); res$n_blocks <- dim(b)[3]
 write.csv(res, out, row.names = FALSE); unlink(td, recursive = TRUE); cat("ok", out, "\n")

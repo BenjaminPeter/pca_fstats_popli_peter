@@ -14,7 +14,7 @@ if (which == "ancient") {
   d$grp <- factor(ifelse(d$ancient, d$era, d$region), levels = c(regs, eras)); cols <- c(colR, colE)
 } else { d$grp <- factor(d$region, levels = regs); cols <- colR }
 pct <- unique(d[, c("method", "PCl", "pct", "share")])   # as in Fig 2C: smartpca % of total variance; hcPCA/PPCA share of observed variance | share of full structure
-pct$txt <- ifelse(is.na(pct$share), sprintf("%.1f%%", pct$pct), sprintf("%.2f%% | %.1f%%", pct$pct, pct$share))
+pct$txt <- ifelse(is.na(pct$share), sprintf("%.1f%%", pct$pct), sprintf("%.1f%% | %.1f%%", pct$pct, pct$share))
 set.seed(1)
 p <- ggplot(d, aes(value, 0, colour = grp)) +
   geom_vline(xintercept = 0, colour = "grey70", linewidth = 0.3) +

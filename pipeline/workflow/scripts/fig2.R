@@ -94,7 +94,7 @@ long <- read.csv(file.path(FP, "fig2_pcs_all_methods.csv")); pc <- read.csv(file
 long$pop <- factor(long$pop, levels = paste0("X", 1:10))
 long$method <- factor(long$method, levels = c("Classical PCA", "PPCA", "hcPCA")); pc$method <- factor(pc$method, levels = levels(long$method))
 long$PCl <- factor(paste0("PC", long$PC), levels = paste0("PC", 1:9)); pc$PCl <- factor(paste0("PC", pc$PC), levels = paste0("PC", 1:9))
-pc$txt <- ifelse(pc$method == "Classical PCA", sprintf("%.1f%%", pc$observed_pct), sprintf("%.2f%% | %.1f%%", pc$observed_pct, pc$pct))
+pc$txt <- ifelse(pc$method == "Classical PCA", sprintf("%.1f%%", pc$observed_pct), sprintf("%.1f%% | %.1f%%", pc$observed_pct, pc$pct))
 set.seed(as.integer(Sys.getenv("FIG_JITTER_SEED", "1")))   # jitter only (display)
 longC <- droplevels(long[long$method == "hcPCA", ]); pcC <- droplevels(pc[pc$method == "hcPCA", ])
 pC <- ggplot(longC, aes(value, 0, colour = pop)) +
@@ -111,15 +111,13 @@ pC <- ggplot(longC, aes(value, 0, colour = pop)) +
 h <- long[long$method == "hcPCA", ]; hp <- pc[pc$method == "hcPCA", ]
 wide <- reshape(h[, c("ind", "pop", "PC", "value")], idvar = c("ind", "pop"), timevar = "PC", direction = "wide")
 lim <- range(c(wide$value.1, wide$value.2, wide$value.3, wide$value.4)) * 1.05
-lab <- sprintf("PC%d (%.2f%% | %.1f%%)", hp$PC, hp$observed_pct, hp$pct)
-fstq <- hp$fst_q[1]
+lab <- sprintf("PC%d (%.1f%% | %.1f%%)", hp$PC, hp$observed_pct, hp$pct)
 bip <- function(a, b, tag = NULL) ggplot(wide, aes(.data[[paste0("value.", a)]], .data[[paste0("value.", b)]], colour = pop)) +
   geom_hline(yintercept = 0, colour = "grey85", linewidth = 0.3) + geom_vline(xintercept = 0, colour = "grey85", linewidth = 0.3) +
   geom_point(size = 0.9) + coord_fixed(xlim = lim, ylim = lim) + scale_x_continuous(breaks = c(-0.2, 0, 0.2)) + scale_y_continuous(breaks = c(-0.2, 0, 0.2)) +
   scale_colour_manual(values = popcol, drop = FALSE, name = NULL) + labs(x = lab[a], y = lab[b], tag = tag) + th +
   theme(legend.key.size = unit(6, "pt"), legend.text = element_text(size = 6)) + guides(colour = guide_legend(ncol = 2, override.aes = list(size = 1.5)))
-pB <- (bip(1, 2, "B") + labs(subtitle = bquote("hcPCA;" ~ F[ST] ~ "(all PCs)" == .(sprintf("%.3f", fstq)))) +
-         theme(plot.subtitle = element_text(size = 7, hjust = 0.5, margin = margin(0, 0, 1, 0)))) / bip(3, 4) & theme(legend.position = "none")
+pB <- bip(1, 2, "B") / bip(3, 4) & theme(legend.position = "none")
 
 pA <- pA + labs(tag = "A")
 tagth <- theme(plot.tag = element_text(face = "bold", size = 10))

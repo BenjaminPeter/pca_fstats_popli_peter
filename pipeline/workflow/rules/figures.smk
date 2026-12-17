@@ -1,4 +1,4 @@
-# Stage figures: main Figs 1-6, Supplementary Figs S1-S6, the ancient-groups table. Figures go to OUT/figures, tables to OUT/tables.
+# Stage figures: main Figs 1-6, Supplementary Figs S1-S10, the ancient-groups table. Figures go to OUT/figures, tables to OUT/tables.
 FD = W + "/aadr/figdata"
 
 rule fig1:
@@ -33,10 +33,9 @@ rule figS1:
     shell: "Rscript {SC}/figS_pcs_methods.R {W}/panels/fig2 {FIGD}/figS1_pcs_methods"
 
 rule figS2:
-    input: OUT + "/tables/figS2_f4_tests_input.csv"
-    output: multiext(FIGD + "/figS2_f4_missing_tests", ".pdf", ".png"), [OUT + "/tables/figS2_f4_tests_" + f + ".csv" for f in ["panelA_per_run", "panelBC_rates", "summary_by_method"]]
-    params: em = EM["max_iters"]
-    shell: "Rscript {SC}/figS_f4_tests.R {input} {FIGD}/figS2_f4_missing_tests {OUT}/tables figS2_f4_tests {params.em}"
+    input: data = OUT + "/tables/figS2_f4_tests_input.csv", deciles = OUT + "/tables/figS2_coverage_deciles.csv"
+    output: multiext(FIGD + "/figS2_f4_missing_tests", ".pdf", ".png"), multiext(FIGD + "/figS10_missingness", ".pdf", ".png"), [OUT + "/tables/figS2_f4_tests_" + f + ".csv" for f in ["panelA_per_run", "panelBC_rates", "summary_by_method", "panelG_individuals", "panelG_bins"]]
+    shell: "Rscript {SC}/figS_f4_tests.R {input.data} {FIGD}/figS2_f4_missing_tests {OUT}/tables figS2_f4_tests {input.deciles} {FIGD}/figS10_missingness"
 
 HOFIG = {"fig5_aadr_modern": "ho_fig.R modern", "fig6_aadr_ancient": "ho_fig.R ancient", "figS5_aadr_world": "ho_fig.R world", "figS4_aadr_modern_pcs": "ho_pc_strips.R modern", "figS6_aadr_ancient_pcs": "ho_pc_strips.R ancient", "figS8_aadr_ancient_biplots": "ancS_fig.R"}
 rule aadr_figure:
@@ -63,7 +62,7 @@ rule table_ancient_groups:
     shell: "python {SC}/table_ancient_groups.py {input} {output.csv} {output.tex}"
 
 rule aadr_tables:
-    """copy the AADR figure tables and F_ST summaries into the results folder"""
+    """copy the AADR figure tables and variance summaries into the results folder"""
     input: rules.aadr_figdata.output
     output: directory(OUT + "/tables/aadr")
     shell: "mkdir -p {output} && cp {input} {output}/"

@@ -7,7 +7,7 @@ MQLIST = ",".join(str(x) for x in config["q_list_missing"])
 rule est_complete:
     """complete data: F2(X1,X4) against the number of PCs, divergence-panel statistics, truth per site"""
     input: INP("{sp}", "{mu}", "{run}"), truth = W + "/sim/sp{sp}/mu{mu}/run{run}/true_fstats.csv", f2 = W + "/sim/sp{sp}/mu{mu}/run{run}/true_f2mat"
-    output: expand(W + "/est/sp{{sp}}/mu{{mu}}/run{{run}}/complete/{f}.csv", f=["complete_stats", "complete_f2curve", "complete_divergence", "meta"])
+    output: expand(W + "/est/sp{{sp}}/mu{{mu}}/run{{run}}/complete/{f}.csv", f=["complete_f2curve", "complete_divergence", "meta"])
     params: pre = W + "/sim/sp{sp}/mu{mu}/run{run}/eigen", td = W + "/sim/sp{sp}/mu{mu}/run{run}", out = W + "/est/sp{sp}/mu{mu}/run{run}/complete", q = Q, ql = QLIST, mul = MUL
     resources: mem_mb = 4000, runtime = 20
     conda: "../envs/environment.yml"
@@ -40,20 +40,20 @@ rule est_f3y:
     shell: "python {SC}/est_f3y.py {params.pre} {output} {params.q}"
 
 rule est_missing_f2:
-    """Fig 3 G-L: F2(X1,X4) against the number of PCs with missing data (scenario A or B), pairwise complete"""
-    input: lambda w: MASK(w.sp, MU5, w.run, w.scen)
+    """Fig 3: F2(X1,X4) against the number of PCs with missing data (scenario A or B), refitting corrected EM PPCA at each rank"""
+    input: lambda w: MASK(w.sp, MU5, w.run, w.scen), SC + "/est_missing_f2.py", SC + "/pcalib.py"
     output: W + "/est/sp{sp}/mu" + MU5 + "/run{run}/missing_f2_{scen}.csv"
-    params: pre = lambda w: MPRE(w.sp, MU5, w.run, w.scen), ql = MQLIST
+    params: pre = lambda w: MPRE(w.sp, MU5, w.run, w.scen), ql = MQLIST, it = EM["max_iters"], tol = EM["tol"]
     resources: mem_mb = 4000, runtime = 30
     conda: "../envs/environment.yml"
-    shell: "python {SC}/est_missing_f2.py {params.pre} {output} {wildcards.run} {wildcards.scen} {params.ql}"
+    shell: "python {SC}/est_missing_f2.py {params.pre} {output} {wildcards.run} {wildcards.scen} {params.ql} {params.it} {params.tol}"
 
 rule est_missing_f4:
-    """Supplementary Fig. S2: individual F4 with missing data (scenario B); pairwise hcPCA, observed-site-corrected PPCA,
-    PPCA with EM imputation (to convergence, at most em.max_iters iterations); block jackknife from per-block sums"""
-    input: INP(SP0, "{mu}", "{run}"), MASK(SP0, "{mu}", "{run}", "B")
-    output: W + "/est/sp" + str(SP0) + "/mu{mu}/run{run}/missing_f4_B.csv"
-    params: c = lambda w: sim(SP0, w.mu, w.run) + "/eigen", m = lambda w: sim(SP0, w.mu, w.run) + "/missingB/eigen_pop", it = EM["max_iters"], tol = EM["tol"]
+    """Supplementary Fig. S2: individual F4 with missing data (scenarios A and B); pairwise hcPCA, observed-site-corrected PPCA,
+    observed-site-corrected EM PPCA; block jackknife from per-block sums"""
+    input: INP(SP0, "{mu}", "{run}"), lambda w: MASK(SP0, w.mu, w.run, w.scen), SC + "/est_missing_f4.py", SC + "/pcalib.py"
+    output: W + "/est/sp" + str(SP0) + "/mu{mu}/run{run}/missing_f4_{scen}.csv"
+    params: c = lambda w: sim(SP0, w.mu, w.run) + "/eigen", m = lambda w: MPRE(SP0, w.mu, w.run, w.scen), it = EM["max_iters"], tol = EM["tol"]
     threads: 2
     resources: mem_mb = 6000, runtime = 60
     conda: "../envs/environment.yml"
@@ -68,10 +68,10 @@ rule hcpca_quartet:
     shell: "python {SC}/hcpca_quartet.py {params.m} {output} {wildcards.mu} {wildcards.run}"
 
 rule at2_missing:
-    """ADMIXTOOLS 2, scenario B: maxmiss=1 (library defaults) and allsnps=TRUE (adjust_pseudohaploid=FALSE, poly_only=FALSE)"""
-    input: MASK(SP0, "{mu}", "{run}", "B")
-    output: W + "/est/sp" + str(SP0) + "/mu{mu}/run{run}/at2_missing_B.csv"
-    params: m = lambda w: sim(SP0, w.mu, w.run) + "/missingB/eigen_pop"
+    """ADMIXTOOLS 2, scenarios A and B: maxmiss=1 (library defaults) and allsnps=TRUE (adjust_pseudohaploid=FALSE, poly_only=FALSE)"""
+    input: lambda w: MASK(SP0, w.mu, w.run, w.scen)
+    output: W + "/est/sp" + str(SP0) + "/mu{mu}/run{run}/at2_missing_{scen}.csv"
+    params: m = lambda w: MPRE(SP0, w.mu, w.run, w.scen)
     resources: at2 = 1, mem_mb = 10000, runtime = 30
     conda: "../envs/environment.yml"
     shell: "Rscript {SC}/at2_missing.R {params.m} {wildcards.mu} {wildcards.run} {output}"

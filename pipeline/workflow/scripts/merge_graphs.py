@@ -1,7 +1,7 @@
-"""Stage figures: Fig 5 inputs from per-replicate graph results.
+"""Stage figures: Fig 4 inputs from per-replicate graph results.
  A: example topologies (graphs.json; layout port of fig5_graphs/work/panelA_prep.py), one graph per number of pulses
  B: F2 / F3 / F4 NRMSE per depth pooled over pulses (median and quartiles), q = Q (F4: all 15 four-population statistics)
- C: F2 error relative to ADMIXTOOLS 2 vs the number of PCs q (depth x method medians and quartiles); also written against q - q_edge
+ C: F2 error relative to ADMIXTOOLS 2 vs the number of PCs q (depth x method medians and quartiles)
  Supplementary figure: B and C split by the number of admixture pulses k (graphs_by_pulse_{B,C}.csv)"""
 import json, itertools, pandas as pd, numpy as np
 sn = snakemake; O = sn.params.out
@@ -33,10 +33,7 @@ M.to_csv(O + "graphs_metrics_per_replicate.csv", index=False)
 L = M.melt(id_vars=["depth", "k", "gid", "rid", "method"], value_vars=["f2_nrmse", "f3_nrmse", "f4_nrmse"], var_name="stat", value_name="err")
 B = L.groupby(["stat", "depth", "method"]).err.agg(n="size", median="median", q25=lambda v: v.quantile(.25), q75=lambda v: v.quantile(.75)).reset_index()
 B.to_csv(O + "fig5_data_B_pooled.csv", index=False)
-S["dq"] = S.q - S.q_edge; S["rel_at2"] = S.f2_nrmse / S.at2_nrmse
-C = S[(S.dq >= -4) & (S.dq <= 20)].groupby(["depth", "method", "dq"]).agg(n=("rel_at2", "size"), med_rel=("rel_at2", "median"), q25=("rel_at2", lambda v: v.quantile(.25)),
-      q75=("rel_at2", lambda v: v.quantile(.75)), med_nrmse=("f2_nrmse", "median"), med_ratio=("f2_ratio", "median")).reset_index()
-C.to_csv(O + "fig5_data_C_error_vs_q_minus_edge.csv", index=False)
+S["rel_at2"] = S.f2_nrmse / S.at2_nrmse
 Cq = S[(S.q >= 1) & (S.q <= 20)].groupby(["depth", "method", "q"]).agg(n=("rel_at2", "size"), med_rel=("rel_at2", "median"), q25=("rel_at2", lambda v: v.quantile(.25)),
       q75=("rel_at2", lambda v: v.quantile(.75)), med_nrmse=("f2_nrmse", "median"), med_ratio=("f2_ratio", "median")).reset_index()
 Cq.to_csv(O + "fig5_data_C_error_vs_q.csv", index=False)

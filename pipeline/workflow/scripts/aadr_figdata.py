@@ -19,10 +19,8 @@ Inputs (per panel P in we_v66, world_v66, ancx_v66):
 Outputs in OUT: modern_biplot.csv world_biplot_v66.csv anc_biplot_v66.csv modern_f2_v66.csv world_f2_v66.csv anc_f2_v66.csv
                 modern_pcstrip.csv ancient_pcstrip.csv ancS_pcs.csv ancS_keys.csv v66_fst_variance_summary.csv v66_fst_pc_units.csv
 
-Definitions (Theory, eq. fst_eig; Methods, "Variance explained and F_ST"): structure variance of PC k is lambda_k (hcPCA) or lambda_k - sigma2
-(PPCA, sigma2 = sum_{j>10} lambda_j/(M-11)). Between-individual variance V_B = sum of the structure variances (hcPCA: all PCs; PPCA: first 10);
-within-individual variance V_W = (1 - 1/M) sum_i n_i d_ii (hcPCA: heterozygosity correction d_ii, group estimate for the ancient panel; PPCA: d_ii = sigma2).
-F_ST = V_B / (V_B + V_W). Labels give 100 times the structural eigenvalue divided by tr(C) and by V_B, respectively.
+Eq. pc_shares: divide each corrected eigenvalue by tr(C) and by the sum of
+corrected eigenvalues (all for hcPCA, first 10 for PPCA).
 smartpca: share of the total of its eigenvalues.
 Signs of PCs are arbitrary; they are oriented to correlate positively with smartpca (present-day individuals), as in the published figures."""
 import argparse, os, numpy as np, pandas as pd
@@ -79,52 +77,52 @@ def display_signs(d, panel, cols):
         elif int(r.pc) in cols: d.loc[m, cols[int(r.pc)]] *= int(r.sign)
     return d
 
-# ---------------------------------------------------------------- F_ST / variance summary (eq. fst_eig)
-ANCP = a.anc; PANELS = [a.ref, ANCP] if a.ancient_only else ["we_v66", "world_v66", ANCP]; SUM = []
-def within(n, key):
-    """V_W for hcPCA: (1 - 1/M) sum_i n_i d_ii; d_ii from the genotype (pairwise) or from the group (ancient panel, key lh2)"""
-    het = pd.read_csv(os.path.join(a.res, f"{n}_het.csv")); pl = het.ploidy.to_numpy(); M = len(het); c = 1 - 1 / M
+# ---------------------------------------------------------------- Variance summary (legacy CSV filenames retained)
+ANCP = a.anc; PANELS = [ANCP] if a.ancient_only else ["we_v66", "world_v66", ANCP]; SUM = []
+def trace_correction(n, key):
+    het = pd.read_csv(os.path.join(a.res, f"{n}_het.csv"))
     if key == "lh2":
         assert list(DIAG.id) == list(het.id); d = DIAG.d_group.to_numpy()
     else:
         d = 0.25 * het.n_het.to_numpy() / het.n_obs.to_numpy()
-    return c * (pl * d).sum(), c, pl, c * d.sum()
+    return (1 - 1 / len(het)) * d.sum()
 for n in PANELS:
-    z = eig(n); lp = z["lp"]; M = len(lp); ev = ev_(n); trC = lp.sum()
-    key = "lh2" if n == ANCP else "lh"; lam = z[key]; Wh, c, pl, cd = within(n, key); Bh = lam.sum()
-    sig = lp[Q10:].sum() / (M - Q10 - 1); lt = lp[:Q10] - sig; Bp = lt.sum(); Wp = c * pl.sum() * sig
+    z = eig(n); lp = z["lp"]; M = len(lp); ev = ev_(n); trC = float(z["trC"])
+    key = "lh2" if n == ANCP else "lh"; lam = z[key]; cd = trace_correction(n, key); Bh = lam.sum()
+    sig = lp[Q10:].sum() / (M - Q10 - 1); lt = lp[:Q10] - sig; Bp = lt.sum()
     assert abs((trC - Bh) - cd) < 1e-6 * trC, (n, trC - Bh, cd)   # tr C - tr G = (1 - 1/M) sum_i d_ii
-    SUM.append(dict(panel=n, M=M, trC=trC, hcpca_matrix=key, hc_between=Bh, hc_within=Wh, Fst_hcPCA_all=Bh / (Bh + Wh),
-                    sigma2_q10=sig, pp_between=Bp, pp_within=Wp, Fst_PPCA_q10=Bp / (Bp + Wp), Fst_uncorrected_all=1.0, smartpca_evsum=ev.sum()))
+    SUM.append(dict(panel=n, M=M, trC=trC, hcpca_matrix=key, hc_between=Bh,
+                    sigma2_q10=sig, pp_between=Bp, smartpca_evsum=ev.sum()))
 SUM = pd.DataFrame(SUM); SUM.to_csv(O("v66_fst_variance_summary.csv"), index=False); SX = SUM.set_index("panel")
+if a.ancient_only:
+    SX.loc[a.ref, "trC"] = float(np.load(os.path.join(a.res, f"{a.ref}_trace.npy")))
 def units(n, key, ppca):
-    """per-PC shares of observed variance and full structural variance (%), F_ST of the subtitle, its label"""
+    """PC shares of observed variance and variance due to population structure."""
     r = SX.loc[n]; e = eig(n)[key]
     if ppca:
         lt = e[:Q10] - r.sigma2_q10; T = r.trC
-        return np.concatenate([lt, np.zeros(len(e) - Q10)]) / T * 100, np.concatenate([lt, np.zeros(len(e) - Q10)]) / lt.sum() * 100, r.Fst_PPCA_q10, "10 PCs"
-    T = e.sum() + within(n, key)[0]
-    return e / r.trC * 100, e / e.sum() * 100, e.sum() / T, "all PCs"
+        return np.concatenate([lt, np.zeros(len(e) - Q10)]) / T * 100, np.concatenate([lt, np.zeros(len(e) - Q10)]) / lt.sum() * 100
+    return e / r.trC * 100, e / e.sum() * 100
 KEY = {"hcPCA (pairwise)": ("lh", False), "hcPCA (group heterozygosity)": ("lh2", False), "PPCA": ("lp", True), "PPCA (all individuals)": ("lp", True),
        "hcPCA": ("lh", False), "PPCA_strip": ("lp", True)}
 def label(d, n, nk=2):
-    """axis labels, panel F_ST and per-PC percentages for each method of a biplot table"""
+    """axis labels, mean pairwise f2 and per-PC percentages for each method of a biplot table"""
     for m in d.method.unique():
         i = d.method == m
         if m.startswith("smartpca"):
             ev = ev_(n); pct = 100 * ev / ev.sum()
             for k in range(nk): d.loc[i, f"pct{k+1}"] = pct[k]
-            d.loc[i, "lab1"] = f"PC1 ({pct[0]:.1f}%)"; d.loc[i, "lab2"] = f"PC2 ({pct[1]:.1f}%)"; d.loc[i, "fst"] = np.nan; d.loc[i, "fstq"] = ""
+            d.loc[i, "lab1"] = f"PC1 ({pct[0]:.1f}%)"; d.loc[i, "lab2"] = f"PC2 ({pct[1]:.1f}%)"; d.loc[i, "mean_f2"] = np.nan
         else:
-            key, pp = KEY[m]; u, v, fst, fq = units(n, key, pp)
+            key, pp = KEY[m]; u, v = units(n, key, pp)
             for k in range(nk): d.loc[i, f"pct{k+1}"] = u[k]
-            d.loc[i, "lab1"] = f"PC1 ({u[0]:.2f}% | {v[0]:.1f}%)"; d.loc[i, "lab2"] = f"PC2 ({u[1]:.2f}% | {v[1]:.1f}%)"; d.loc[i, "fst"] = fst; d.loc[i, "fstq"] = fq
+            d.loc[i, "lab1"] = f"PC1 ({u[0]:.1f}% | {v[0]:.1f}%)"; d.loc[i, "lab2"] = f"PC2 ({u[1]:.1f}% | {v[1]:.1f}%)"; d.loc[i, "mean_f2"] = 2 * (SX.loc[n, "pp_between"] if pp else eig(n)[key].sum()) / (SX.loc[n, "M"] - 1)
     return d
 UNITS = []
 for n, ms in [(p, ["hcPCA (pairwise)", "PPCA"]) for p in PANELS[:-1]] + [(ANCP, ["PPCA (all individuals)", "hcPCA (group heterozygosity)"])]:
     for m in ms:
-        key, pp = KEY[m]; u, v, fst, fq = units(n, key, pp)
-        UNITS.append(dict(panel=n, method=m, Fst=fst, Fst_over=fq, PC1=u[0], PC2=u[1], PC1_struct=v[0], PC2_struct=v[1]))
+        key, pp = KEY[m]; u, v = units(n, key, pp)
+        UNITS.append(dict(panel=n, method=m, mean_f2=2 * (SX.loc[n, "pp_between"] if pp else eig(n)[key].sum()) / (SX.loc[n, "M"] - 1), PC1=u[0], PC2=u[1], PC1_struct=v[0], PC2_struct=v[1]))
 pd.DataFrame(UNITS).to_csv(O("v66_fst_pc_units.csv"), index=False)
 
 REF = {"we_v66": "we_v66", "world_v66": "world_v66", a.ref: a.ref, ANCP: a.ref}     # smartpca reference panel (ancient panel: present-day fit)
@@ -193,7 +191,7 @@ H_ = pd.DataFrame(dict(method="hcPCA (group heterozygosity)", id=pc.id, pop=pc["
 for c in ("pc1", "pc2"):                                        # orient on present-day individuals
     H_[c] *= flip(H_.loc[~anc_ind, c], A[0].loc[~anc_ind, c])
 A = pd.concat(A + [P_, H_]); A["ancient"] = A["pop"].isin(ANC); A["region"] = A["pop"].map(REGION); A["era"] = A["pop"].map(ERA).map(lambda x: SHORT.get(x, x))
-A = align(display_signs(label(A, n), "ancx_v66", {1: "pc1", 2: "pc2"}), "anc_biplot_v66.csv", ["pc1", "pc2"]); A[["method", "id", "pop", "pc1", "pc2", "ancient", "region", "era", "pct1", "pct2", "lab1", "lab2", "fst", "fstq"]].to_csv(O("anc_biplot_v66.csv"), index=False)
+A = align(display_signs(label(A, n), "ancx_v66", {1: "pc1", 2: "pc2"}), "anc_biplot_v66.csv", ["pc1", "pc2"]); A[["method", "id", "pop", "pc1", "pc2", "ancient", "region", "era", "pct1", "pct2", "lab1", "lab2", "mean_f2"]].to_csv(O("anc_biplot_v66.csv"), index=False)
 
 # ---------------------------------------------------------------- PC strips (first 8 PCs; PC scores)
 def strips(n, ancient):

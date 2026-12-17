@@ -13,7 +13,7 @@ bp <- function(m, tag) {
   ggplot(d, aes(PC1, PC2, colour = label, fill = label, shape = label)) +
     geom_point(size = 0.8, stroke = 0.3, alpha = 0.85) + scale_colour_manual(values = cols, drop = FALSE) + scale_fill_manual(values = cols, drop = FALSE) +
     scale_shape_manual(values = shps, drop = FALSE) + coord_equal() + scale_x_continuous(breaks = scales::breaks_pretty(n = 4)) +
-    labs(title = m, subtitle = if (is.na(d$fst[1])) "% of total variance" else bquote(F[ST] ~ .(paste0("(", d$fstq[1], ")")) == .(sprintf("%.3f", d$fst[1]))), x = d$lab1[1], y = d$lab2[1], tag = tag) + th
+    labs(title = m, x = d$lab1[1], y = d$lab2[1], tag = tag) + th
 }
 pl <- list(bp(ms[1], "A"), bp(ms[2], "B"), bp(ms[3], "C"))
 # legend panel: blocks (regions / periods) packed into columns whose widths follow the longest label (units: characters)

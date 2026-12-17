@@ -3,7 +3,7 @@
   pc_r:        per PC (1-8), correlation over individuals of the PC score in the two panels (all / present-day / ancient individuals)
   pc_scale:    ratio of the PC's standard deviation (pseudo-haploid / published)
   procrustes:  similarity of PCs 1-8 after orthogonal Procrustes with scaling (1 = identical configuration up to rotation and scale)
-  fst, pct:    F_ST of the panel subtitle and per-PC share of observed variance (PC1, PC2)
+  pct:         per-PC share of observed variance (PC1, PC2)
   f2_r_*:      correlation of population F2 from the PCs (2, 10, all PCs) with ADMIXTOOLS 2 on the same panel, and with ADMIXTOOLS 2 on the published panel
   f2_ratio:    median ratio F2(pseudo-haploid) / F2(published) of the same estimator
 usage: pseudohaploid_compare.py FIGDATA FIGDATA_PH OUT.csv"""
@@ -27,7 +27,7 @@ B0, B1 = rd(d0, "anc_biplot_v66.csv"), rd(d1, "anc_biplot_v66.csv")
 for m in B0.method.unique():
     for tag, B in (("published", B0), ("pseudohaploid", B1)):
         r = B[B.method == m].iloc[0]
-        R += [dict(method=m, stat="fst", PC="", subset=tag, value=r.fst), dict(method=m, stat="pct", PC=1, subset=tag, value=r.pct1), dict(method=m, stat="pct", PC=2, subset=tag, value=r.pct2)]
+        R += [dict(method=m, stat="mean_f2", PC="", subset=tag, value=r.mean_f2), dict(method=m, stat="pct", PC=1, subset=tag, value=r.pct1), dict(method=m, stat="pct", PC=2, subset=tag, value=r.pct2)]
 F0, F1 = rd(d0, "anc_f2_v66.csv"), rd(d1, "anc_f2_v66.csv"); assert (F0.pop1 == F1.pop1).all() and (F0.pop2 == F1.pop2).all()
 R.append(dict(method="ADMIXTOOLS 2", stat="f2_r_published_at2", PC="", subset="all", value=np.corrcoef(F1.at2_f2, F0.at2_f2)[0, 1]))
 R.append(dict(method="ADMIXTOOLS 2", stat="f2_ratio", PC="", subset="all", value=np.median(F1.at2_f2 / F0.at2_f2)))

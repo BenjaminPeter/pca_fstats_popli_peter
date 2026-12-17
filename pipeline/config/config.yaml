@@ -13,7 +13,7 @@ sim:                          # ten-population model (slendr)
   recombination_rate: 1.0e-8
   main_sp: 1000               # time scaling x 1000 of the main simulations (scaling factor 1)
 mu_list: [0, 0.01, 0.05]      # migration proportion X3 -> X2 (not a mutation rate)
-runs_f4: 100                  # Supplementary Fig. S2: runs per mu (scenario B)
+runs_f4: 100                  # Supplementary Fig. S2: runs per mu and scenario
 runs_complete: 20             # exact-identity check (hcPCA all PCs = ADMIXTOOLS 2): runs at mu = 0.05
 ploidy_check_runs: 20         # ADMIXTOOLS 2 ploidy-inference check: runs per mu (3 x 20 = 60 simulations)
 divergence:                   # Figs 2D and 3
@@ -21,9 +21,9 @@ divergence:                   # Figs 2D and 3
   runs: 20
 q: 9                          # PCs for the ten-population model
 q_list: [2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 19, 20, 23, 25, 27, 30, 31, 35]   # complete data (all PCs added automatically)
-q_list_missing: [2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 19, 20, 23, 25, 27, 30, 31, 35]
+q_list_missing: [2, 5, 9, 10, 20, 30]
 miss_rate: 0.5                # scenario A
-em:                           # PPCA with EM imputation (Supplementary Fig. S2): fixed number of iterations
+em:                           # Iterative imputation (Figs. 3 and S2): fixed number of iterations
   max_iters: 30
   tol: 0.0
 

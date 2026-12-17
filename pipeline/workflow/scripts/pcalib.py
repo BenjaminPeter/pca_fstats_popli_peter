@@ -108,20 +108,49 @@ def observed_site_cov(Xt, Of):
 def mean_imputed_cov(Xt, M_snps):
     return dcenter(Xt.T @ Xt / M_snps)
 
-def em_impute(Xc, miss, q, kind, iters, tol=1e-6, check_every=10):
-    """EM imputation (individuals x SNPs, SNP-centred on observed mean, missing = 0 start).
+def em_impute(Xc, miss, q, kind, iters, tol=1e-6, check_every=10, return_predictions=False, noise=None):
+    """With return_predictions, also return the last reconstruction at every site.
+    EM imputation (individuals x SNPs, SNP-centred on observed mean, missing = 0 start).
     kind 'pca': hard rank-q projection; 'ppca': shrinkage (lambda - s2)/lambda. Convergence: relative Frobenius change of
     imputed entries < tol (checked every `check_every` iterations) or `iters` iterations."""
+    if iters < 1 or not 0 < q < Xc.shape[0]:
+        raise ValueError("Invalid iteration count or rank")
+    if kind == "hcpca":
+        # Only observed entries carry genotype sampling noise. Predicted entries
+        # are conditional means, so scale each diagonal by its observed fraction.
+        if noise is None or np.shape(noise) != (Xc.shape[0],):
+            raise ValueError("hcPCA needs one sampling variance per individual")
+        D = dcenter(np.diag(noise * (~miss).mean(axis=1)))
     X = Xc.copy(); Mf = miss.astype(float); buf = np.empty_like(X); relF = np.inf; it = 0
     for it in range(1, iters + 1):
-        G = X @ X.T / X.shape[1]; l, V = eig_desc(G); Vq = V[:, :q]
-        if kind == "ppca":
-            s2 = l[q:].sum() / (len(l) - q); sh = np.maximum(l[:q] - s2, 0) / np.maximum(l[:q], 1e-12)
-        else: sh = np.ones(q)
-        np.matmul(Vq, sh[:, None] * (Vq.T @ X), out=buf); buf -= X; buf *= Mf; X += buf
+        G = X @ X.T / X.shape[1]
+        if kind == "hcpca":
+            l, V = eig_desc(dcenter(G) - D)
+            # Best linear prediction from the retained PC scores: signal
+            # covariance times the inverse of signal plus projected noise.
+            r = min(q, np.count_nonzero(l > 1e-12))
+            Vq = V[:, :r]
+            signal = np.diag(l[:r])
+            shrink = np.linalg.solve(signal + Vq.T @ D @ Vq, signal).T
+            np.matmul(Vq @ shrink, Vq.T @ X, out=buf)
+        else:
+            l, V = eig_desc(G); Vq = V[:, :q]
+            if kind == "ppca":
+                s2 = l[q:].sum() / (len(l) - q); sh = np.maximum(l[:q] - s2, 0) / np.maximum(l[:q], 1e-12)
+            elif kind == "pca":
+                sh = np.ones(q)
+            else:
+                raise ValueError(kind)
+            np.matmul(Vq, sh[:, None] * (Vq.T @ X), out=buf)
+        if return_predictions and (it == iters or (tol > 0 and it % check_every == 0)):
+            predictions = buf.copy()
+        buf -= X; buf *= Mf; X += buf
         if it % check_every == 0 or it == iters:
             relF = np.sqrt(np.einsum("ij,ij->", buf, buf) / max(np.einsum("ij,ij,ij->", X, X, Mf), 1e-300))
             if relF < tol: break
+    if return_predictions:
+        # Return all entries from the last fitted model, including observed ones.
+        return X, it, relF, predictions
     return X, it, relF
 
 def drop_centering_mode(lam, U):
