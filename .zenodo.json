@@ -1,7 +1,7 @@
 {
   "title": "A joint framework for studying population structure using principal component analysis and F-statistics: code, results and data",
   "upload_type": "dataset",
-  "description": "Snakemake pipeline, final results, per-replicate intermediate statistics and manuscript sources for Popli and Peter, 'A joint framework for studying population structure using principal component analysis and F-statistics' (GENETICS, in revision). The pipeline simulates a ten-population admixture graph and 900 random admixture graphs, estimates F-statistics with classical PCA, probabilistic PCA, heterozygosity-corrected PCA (hcPCA) and ADMIXTOOLS 2, analyses the Human Origins release of the Allen Ancient DNA Resource v66.p1, and regenerates every figure, table and quoted number of the paper. Raw AADR genotypes are not included; see data/README_data.md.",
+  "description": "Snakemake pipeline, final results, per-replicate intermediate statistics and manuscript sources for Popli and Peter, 'A joint framework for studying population structure using principal component analysis and F-statistics' (GENETICS, in revision). The pipeline simulates a ten-population admixture graph and 900 random admixture graphs, estimates F-statistics with classical PCA, probabilistic PCA, heterozygosity-corrected PCA (hcPCA) and ADMIXTOOLS 2, analyses the Human Origins release of the Allen Ancient DNA Resource v66.p1, and regenerates every figure, table and quoted number of the paper. Version 1.1 adds the clean workflow in final/ that produces the figures and numbers of the revised manuscript (text freeze of 18 December 2026). Raw AADR genotypes are not included; see data/README_data.md.",
   "creators": [
     {
       "name": "Popli, Divyaratan",
@@ -24,7 +24,7 @@
   ],
   "license": "cc-by-4.0",
   "access_right": "open",
-  "version": "1.0",
+  "version": "1.1",
   "related_identifiers": [
     {
       "identifier": "10.1101/2024.09.25.615036",

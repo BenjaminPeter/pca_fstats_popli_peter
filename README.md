@@ -4,6 +4,8 @@ Deposit accompanying Popli D. and Peter B. M., "A joint framework for studying p
 
 It contains the Snakemake pipeline that regenerates every figure, table and quoted number of the paper and its supplement, the final outputs of that pipeline, the per-replicate intermediate statistics behind them, and the manuscript sources.
 
+**Version 1.1 (text freeze, 18 December 2026).** The figures, tables and numbers of the revised manuscript in `paper/` are produced by the clean workflow in `final/` (outputs in `final/results/`); start with `final/README.md`. The `pipeline/` folder and top-level `results/` are the version 1.0 workflow and outputs, kept for reference.
+
 ## Layout
 ```
 pipeline/        Snakemake workflow (workflow/Snakefile, rules/, scripts/), configs (config/config.yaml full run, config/smoke.yaml test run),
