@@ -45,7 +45,7 @@ for _, r in sm.iterrows():
         if c in sm: add(f"figS2_{r.scenario}_{r.method}_{c}", lambda r=r, c=c: r[c], I.f4sum, f"Fig S2 {r.scenario}: {r.method}: {c}")
 for sc, path in zip("AB", I.allf4):
     af = pd.read_csv(path).drop_duplicates(["mu", "run"])
-    for method in ("ppca", "hcpca"):
+    for method in ("ppca",):
         col = f"em_iters_{method}9"
         add(f"figS2_{sc}_{method}_iterations_median", lambda: af[col].median(), path,
             f"Fig S2 {sc}: median number of {method} iterations")
@@ -57,7 +57,7 @@ for _, r in gq.iterrows(): add(f"graphs_qedge_{r.depth}_median", lambda r=r: r["
 if sn.params.aadr:
     for panel, fn in (("modern", I.f2_modern), ("world", I.f2_world), ("ancient", I.f2_anc)):
         F = pd.read_csv(fn); F["any_ancient"] = F.any_ancient.astype(str).str.upper().eq("TRUE")
-        for c in [c for c in F if re.match(r"^(smartpca|hcind|ppind|hcgind|hcpop|pppop)_(\d+|all)$", c)]:
+        for c in [c for c in F if re.match(r"^(smartpca|hcind|ppind|hcgind)_(\d+|all)$", c)]:
             add(f"aadr_{panel}_r_{c}", lambda F=F, c=c: np.corrcoef(F[c], F.at2_f2)[0, 1], fn, f"{panel} panel: Pearson r of {c} with ADMIXTOOLS 2 F2 (pairwise complete), all pairs")
             add(f"aadr_{panel}_meanratio_{c}", lambda F=F, c=c: F[c].mean() / F.at2_f2.mean(), fn, f"{panel} panel: mean {c} / mean ADMIXTOOLS 2 F2")
             if panel == "ancient": add(f"aadr_{panel}_r_{c}_presentday", lambda F=F, c=c: np.corrcoef(F.loc[~F.any_ancient, c], F.loc[~F.any_ancient, "at2_f2"])[0, 1], fn, f"{panel} panel: r of {c}, present-day pairs only")
