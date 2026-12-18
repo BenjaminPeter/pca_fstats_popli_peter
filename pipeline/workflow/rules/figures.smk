@@ -34,7 +34,7 @@ rule figS1:
 
 rule figS2:
     input: data = OUT + "/tables/figS2_f4_tests_input.csv", deciles = OUT + "/tables/figS2_coverage_deciles.csv"
-    output: multiext(FIGD + "/figS2_f4_missing_tests", ".pdf", ".png"), multiext(FIGD + "/figS10_missingness", ".pdf", ".png"), [OUT + "/tables/figS2_f4_tests_" + f + ".csv" for f in ["panelA_per_run", "panelBC_rates", "summary_by_method", "panelG_individuals", "panelG_bins"]]
+    output: multiext(FIGD + "/figS2_f4_missing_tests", ".pdf", ".png"), multiext(FIGD + "/figS10_missingness", ".pdf", ".png"), [OUT + "/tables/figS2_f4_tests_" + f + ".csv" for f in ["panelA_per_run", "panelBC_rates", "summary_by_method", "panelD_individuals", "panelD_bins"]]
     shell: "Rscript {SC}/figS_f4_tests.R {input.data} {FIGD}/figS2_f4_missing_tests {OUT}/tables figS2_f4_tests {input.deciles} {FIGD}/figS10_missingness"
 
 HOFIG = {"fig5_aadr_modern": "ho_fig.R modern", "fig6_aadr_ancient": "ho_fig.R ancient", "figS5_aadr_world": "ho_fig.R world", "figS4_aadr_modern_pcs": "ho_pc_strips.R modern", "figS6_aadr_ancient_pcs": "ho_pc_strips.R ancient", "figS8_aadr_ancient_biplots": "ancS_fig.R"}
@@ -56,10 +56,11 @@ rule figS_ancient_f3_mds:
     output: multiext(FIGD + "/figS9_ancient_f3_mds", ".pdf", ".png"), tab = OUT + "/tables/aadr_ancx_f3_mds.csv", f3 = OUT + "/tables/aadr_ancx_ind_outgroup_f3_mbuti.npz"
     shell: "Rscript {SC}/figS_ancient_f3_mds.R {input} {FIGD}/figS9_ancient_f3_mds && cp {input} {output.tab} && cp {W}/aadr/f3mds/ancx_ind_outgroup_f3_mbuti.npz {output.f3}"
 
-rule table_ancient_groups:
-    input: W + "/aadr/panels/summary_ancx.csv"
-    output: csv = OUT + "/tables/tableS_ancient_groups.csv", tex = OUT + "/tables/tableS_ancient_groups.tex"
-    shell: "python {SC}/table_ancient_groups.py {input} {output.csv} {output.tex}"
+rule table_populations:
+    """Supplementary Table S1: all groups of the West Eurasian, worldwide and ancient Human Origins panels"""
+    input: expand(W + "/aadr/panels/{p}.panel_table.csv", p=["we_v66", "world_v66", "ancx_v66"]), anno = AIN + "/HO.anno", sc = SC + "/table_populations.py"
+    output: csv = OUT + "/tables/tableS1_populations.csv", tex = OUT + "/tables/tableS1_populations.tex"
+    shell: "python {SC}/table_populations.py {W}/aadr/panels {input.anno} {output.csv} {output.tex}"
 
 rule aadr_tables:
     """copy the AADR figure tables and variance summaries into the results folder"""
