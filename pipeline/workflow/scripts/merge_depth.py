@@ -18,7 +18,10 @@ cur = pd.concat(cur); md = pd.concat(md); meta = pd.concat(meta); a2 = pd.DataFr
 rows = []
 for (sp, d, m, q), g in cur[cur.method != "uncorrected (all PCs)"].groupby(["sp", "design", "method", "q"]):
     rows.append(dict(sp=sp, panel=des[d], method=m, npcs=q, n_runs=len(g), F2=g.f2_X1X4.mean(), SD=g.f2_X1X4.std(ddof=1)))
-mp = md[md.strategy.isin(["pairwise", "corrected_em"])]
+mp = md[md.strategy.isin(["pairwise", "corrected_em", "corrected_em_hc"])].copy()
+mp.loc[mp.strategy == "corrected_em", "method"] = "PPCA (EM)"
+mp.loc[mp.strategy == "corrected_em_hc", "method"] = "hcPCA (EM)"
+assert not mp.duplicated(["sp", "run", "scenario", "method", "npcs"]).any()
 for (sp, sc, m, q), g in mp.groupby(["sp", "scenario", "method", "npcs"]):
     rows.append(dict(sp=sp, panel="missing_" + sc, method=m, npcs=q, n_runs=len(g), F2=g.f2_per_site.mean(), SD=g.f2_per_site.std(ddof=1)))
 out = pd.DataFrame(rows)
