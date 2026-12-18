@@ -25,16 +25,16 @@ Human Origins input: AADR v66.p1 HO release (`config aadr.input_dir`), not redis
 | Supp Figs S4-S6, S8 | aadr_figure | figS4_aadr_modern_pcs, figS5_aadr_world, figS6_aadr_ancient_pcs, figS8_aadr_ancient_biplots |
 | Supp Fig S7 | aadr_pseudohaploid_panel, aadr_figdata_pseudohaploid, aadr_pseudohaploid_compare, figS_aadr_pseudohaploid | figS7_aadr_ancient_pseudohaploid (+ tables/aadr_pseudohaploid_comparison.csv) |
 | Supp Fig S9 | aadr_f3_mds, figS_ancient_f3_mds | figS9_ancient_f3_mds |
-| Supp Table S1 | table_ancient_groups | tables/tableS_ancient_groups.{csv,tex} |
+| Supp Table S1 | table_populations | tables/tableS1_populations.{csv,tex} |
 | Quoted numbers | numbers | numbers.csv |
 
 Plot-time sign conventions for the Human Origins biplots: `resources/aadr/plot_signs.csv`. `paper/figures` holds copies of these outputs (renamed fig1_overview.png for Fig 1).
 
 ### Missing data in Figs. 3, S2 and S10 and the Human Origins panels
 
-Missing-data PPCA uses a separate EM fit at each displayed rank. At full rank, the initial centered matrix is reconstructed exactly. In Fig. S2, retain pairwise PPCA for comparison with EM. Both scenarios use the same 300 underlying replicates. Scenario A masks half of all genotype cells without replacement. In scenario B each individual has an independent missing probability drawn uniformly between 0 and 0.9.
+Missing-data PPCA uses a separate EM fit at each displayed rank. At full rank, the initial centered matrix is reconstructed exactly. Figs. 3 and S2 retain pairwise-complete PPCA and hcPCA for comparison with EM. Both scenarios use the same 300 underlying replicates. Scenario A masks half of all genotype cells without replacement. In scenario B each individual has an independent missing probability drawn uniformly between 0 and 0.9.
 
-For hcPCA, iterative prediction uses the positive eigenvectors of the corrected covariance and the sampling covariance projected onto these directions. Only observed genotypes contribute to the sampling noise in the iteration. The final observed-site correction uses each individual's full observed heterozygosity estimate. This is an EM-style prediction algorithm, without an assumption that it maximizes a likelihood. Run `python workflow/scripts/test_em.py` for small numerical checks.
+The EM always uses the PPCA model. Its predictions give the corrected covariance (mean of predicted products over all SNPs plus the observed-site-corrected mean of observed minus predicted products). PPCA-EM fits PPCA to this matrix; hcPCA-EM subtracts the observed-site heterozygosity term diag(h/o) and keeps the leading components, so the heterozygosity correction is applied only once. hcPCA-EM is not defined at full rank. Run `python workflow/scripts/test_em.py` for small numerical checks of `pcalib.em_impute`.
 
 Fig. S2G uses the count of SNPs observed in all four individuals. Fig. S10 compares this with shared fraction, maximum, mean and individual missingness. The `figS2_coverage_correlations.csv` table reports signed Spearman correlations with absolute error. For the individual metric the four rows within a replicate have the same error. These correlations are descriptive. The other measures use one row per quartet.
 
