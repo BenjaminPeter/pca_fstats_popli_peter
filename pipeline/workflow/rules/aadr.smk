@@ -1,5 +1,5 @@
 # Stage aadr: AADR v66.p1 Human Origins release -> three panels (present-day West Eurasia, worldwide, West Eurasia + 795 ancient individuals),
-# individual- and population-level hcPCA / PPCA, smartpca, ADMIXTOOLS 2 on pairwise-complete site sets, variance shares, figure tables.
+# individual-level hcPCA / PPCA, smartpca, ADMIXTOOLS 2 on pairwise-complete site sets, variance shares, figure tables.
 AIN = config["aadr"]["input_dir"]
 AW = W + "/aadr"
 RESA = os.path.join(workflow.basedir, "..", "resources", "aadr")
@@ -27,7 +27,7 @@ rule aadr_pseudohaploid_panel:
     shell: "python {SC}/pseudohaploidize_panel.py {AW}/panels {params.src} {wildcards.panel} {input.snp} {params.seed} > {log} 2>&1"
 
 rule aadr_analysis:
-    """individual-level hcPCA (pairwise; group heterozygosity), PPCA, population-level hcPCA, population F2 at several q"""
+    """individual-level hcPCA (pairwise; group heterozygosity), PPCA, population F2 at several q"""
     input: multiext(AW + "/panels/{panel}", ".geno", ".snp", ".ind"), SC + "/ho_v66_analysis.py", SC + "/em_panel.py"
     output: multiext(AW + "/res/{panel}", "_pcs.csv", "_eig.npz", "_het.csv", "_popF2.csv")
     log: AW + "/logs/analysis_{panel}.log"
