@@ -1,8 +1,0 @@
-genotypename: /home/bp/proj/pca/clean/res/pipeline_work/aadr/panels/weph_v66.geno
-snpname: /home/bp/proj/pca/clean/res/pipeline_work/aadr/panels/weph_v66.snp
-indivname: /home/bp/proj/pca/clean/res/pipeline_work/aadr/panels/weph_v66.ind
-evecoutname: /home/bp/proj/pca/clean/res/pipeline_work/aadr/smartpca/weph_v66.evec
-evaloutname: /home/bp/proj/pca/clean/res/pipeline_work/aadr/smartpca/weph_v66.eval
-numoutevec: 10
-numoutlieriter: 0
-numthreads: 4

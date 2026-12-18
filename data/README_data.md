@@ -15,4 +15,4 @@ Files used (put them in one directory and set `aadr.input_dir` in pipeline/confi
 
 (`aadr_v66p1_HO.md5` holds the same checksums for `md5sum -c`. The Dataverse file names may carry a version prefix; rename the .ind, .snp and .anno files to HO.ind, HO.snp and HO.anno.)
 
-The pipeline builds three panels from these files (rule `aadr_panels`, script `build_panels_v66.py`); their membership is in `intermediate/aadr_v66p1/panel_definitions/` (`*.ind`, `*.panel_table.csv`, `summary_*.csv`) so the panels can be checked without rerunning.
+The pipeline builds three panels from these files (rule `aadr_panels`, script `build_panels_v66.py`); their membership is in `intermediate/aadr/panels/` (`*.ind`, `*.panel_table.csv`, `summary_*.csv`) so the panels can be checked without rerunning.

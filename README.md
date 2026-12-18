@@ -4,18 +4,16 @@ Deposit accompanying Popli D. and Peter B. M., "A joint framework for studying p
 
 It contains the Snakemake pipeline that regenerates every figure, table and quoted number of the paper and its supplement, the final outputs of that pipeline, the per-replicate intermediate statistics behind them, and the manuscript sources.
 
-**Version 1.1 (text freeze, 18 December 2026).** `pipeline/` is the clean Snakemake workflow that produces every figure, table and quoted number of the revised manuscript, and `pipeline/results/` holds its outputs. The version 1.0 workflow is replaced. The top-level `results/` and `intermediate/` folders are the version 1.0 outputs.
+**Version 1.2 (18 December 2026).** `pipeline/` is the clean Snakemake workflow that produces every figure, table and quoted number of the revised manuscript, and `pipeline/results/` holds its outputs. `intermediate/` holds the per-replicate statistics written by this workflow. The version 1.0 workflow and its outputs (top-level `results/`, old `intermediate/`) are removed; they remain available in version 1.0 of this deposit.
 
 ## Layout
 ```
 pipeline/        Snakemake workflow (workflow/Snakefile, rules/, scripts/), configs (config/config.yaml full run, config/smoke.yaml test run,
                  config/local.example.yaml for local paths), environment (workflow/envs/), run profile (profiles/local), resources/aadr,
                  and results/ (figures/, tables/, numbers.csv with every number quoted in the text, seeds.csv); see pipeline/README.md
-results/         version 1.0 outputs: figures/ (main Figs 1-6, Supplementary Figs S1-S10, PDF and PNG), tables/ (figure data, Supplementary Table S1),
-                 numbers.csv (every number quoted in the text, with its source file), seeds.csv (every random seed used)
-intermediate/    per-replicate statistics: ten-population simulations (estimates, true F-statistics, missingness rates, Fig 2 panels),
-                 random admixture graphs (per-replicate metrics, z-scores, PC sweeps, truth), AADR v66.p1 analyses
-                 (PCs, eigenvalues, heterozygosity, population F2, ADMIXTOOLS 2 F2, smartpca, outgroup-f3 MDS, figure tables, panel definitions)
+intermediate/    per-replicate statistics written by pipeline/: ten-population simulations, random admixture graphs,
+                 AADR v66.p1 analyses (PCs, eigenvalues, heterozygosity, F2, ADMIXTOOLS 2, smartpca, outgroup-f3 MDS, panel membership);
+                 see intermediate/README.md
 data/            how to obtain the AADR v66.p1 Human Origins release, with MD5 checksums
 paper/           LaTeX sources of the manuscript and supplement (main.tex, supplement.tex, references.bib, figures/)
 MANIFEST.sha256  SHA-256 checksum of every file in this deposit
@@ -41,5 +39,5 @@ Python 3.10.22, Snakemake 7.32.4, msprime 1.4.0, tskit 1.0.1, NumPy 2.2.6, panda
 Code (`pipeline/`): MIT licence. Results, intermediate files, data notes and figures: CC BY 4.0. See `LICENSE`. The AADR itself is CC0 1.0.
 
 ## Citation
-Please cite the paper and this deposit: doi:10.5281/zenodo.25398623 (https://doi.org/10.5281/zenodo.25398623, version 1.1; see `CITATION.cff`).
+Please cite the paper and this deposit: doi:10.5281/zenodo.25134325 (https://doi.org/10.5281/zenodo.25134325, all versions; see `CITATION.cff`).
 Code repository: https://github.com/BenjaminPeter/pca_fstats_popli_peter
