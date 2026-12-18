@@ -69,7 +69,7 @@ rule all:
     default_target: True
     input:
         expand(FIGD + "/{f}.{ext}", f=FIGS_SIM + (FIGS_AADR if AADR_ON else []), ext=["pdf", "png"]),
-        [OUT + "/tables/tableS_ancient_groups.tex", OUT + "/tables/aadr"] if AADR_ON else [],
+        [OUT + "/tables/tableS1_populations.tex", OUT + "/tables/aadr"] if AADR_ON else [],
         OUT + "/tables/equality_hcpca_vs_admixtools2.csv",
         rules.compare_coverage.output,
         OUT + "/numbers.csv",
