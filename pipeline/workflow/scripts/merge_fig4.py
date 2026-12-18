@@ -14,7 +14,7 @@ for sc, out in zip("AB", sn.output.allf4):
     complete = f4.method == "a_complete_hcPCA_all"
     ref = f4.loc[complete, keys + ["f4_full"]].rename(columns={"f4_full": "ref"})
     keep = ["b_pairwise_hcPCA_9", "b_pairwise_hcPCA_all", "e_obscorr_PPCA_9",
-            "f_EM_PPCA9_PPCA_9", "g_EM_hcPCA9_hcPCA_9"]
+            "f_EM_PPCA9_PPCA_9", "g_EM_PPCA9_hcPCA_9"]
     estimates = f4.loc[f4.method.isin(keep), keys + ["method", "f4_jk", "se", "z"]]
     names = {"allsnps_4ind": "at2_allsnps", "maxmiss1_104ind": "at2_maxmiss1"}
     a = at2.loc[at2.setting.isin(names) & (at2.statistic == "f4(X1,X2;X3,X4)")].copy()
