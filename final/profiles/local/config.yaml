@@ -1,0 +1,8 @@
+# One machine. Adjust cores and mem_mb to the machine; at2 limits concurrent ADMIXTOOLS 2 jobs (up to ~10 GB each).
+# numpy should use an optimized BLAS (OpenBLAS or MKL): the EM fits are ~50x slower with the reference BLAS.
+cores: 12
+resources: [at2=2, mem_mb=26000]
+rerun-incomplete: true
+keep-going: true
+printshellcmds: true
+latency-wait: 30

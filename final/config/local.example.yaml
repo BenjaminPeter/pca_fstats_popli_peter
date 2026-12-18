@@ -1,0 +1,7 @@
+# Copy to config/local.yaml (git-ignored) to point the workflow at data and work folders elsewhere, then run
+#   snakemake --configfile config/local.yaml
+# Paths may be absolute or relative to the final/ folder.
+paths:
+  aadr: ../data/raw/aadr_v66p1
+  work: ../res/pipeline_work
+  results: results

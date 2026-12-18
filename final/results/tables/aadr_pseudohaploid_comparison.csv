@@ -1,0 +1,174 @@
+method,stat,PC,subset,value
+smartpca,pc_r,1,all,0.9986710659915997
+smartpca,pc_r,1,present-day,0.9995687121393988
+smartpca,pc_r,1,ancient,0.9997021186643197
+smartpca,pc_scale,1,all,1.0401553265904453
+smartpca,pc_r,2,all,0.9876981154481869
+smartpca,pc_r,2,present-day,0.9925552427175632
+smartpca,pc_r,2,ancient,0.9987223969856529
+smartpca,pc_scale,2,all,1.0002170860982094
+smartpca,pc_r,3,all,0.9425121096101733
+smartpca,pc_r,3,present-day,0.9297111389857486
+smartpca,pc_r,3,ancient,0.9903153297908769
+smartpca,pc_scale,3,all,1.1335899267491343
+smartpca,pc_r,4,all,0.7095646820199114
+smartpca,pc_r,4,present-day,0.7125899055301673
+smartpca,pc_r,4,ancient,0.9188053093470964
+smartpca,pc_scale,4,all,1.1401540576166695
+smartpca,pc_r,5,all,0.030779872831506013
+smartpca,pc_r,5,present-day,0.02232337456422183
+smartpca,pc_r,5,ancient,0.5412006088587575
+smartpca,pc_scale,5,all,1.2547688528887955
+smartpca,pc_r,6,all,0.22853052658678605
+smartpca,pc_r,6,present-day,0.22699957873118437
+smartpca,pc_r,6,ancient,0.38329363577612663
+smartpca,pc_scale,6,all,1.3709506747814655
+smartpca,pc_r,7,all,0.22865500792513752
+smartpca,pc_r,7,present-day,0.23478251801688002
+smartpca,pc_r,7,ancient,-0.13071449981703065
+smartpca,pc_scale,7,all,1.3481910180107524
+smartpca,pc_r,8,all,0.4268457464370252
+smartpca,pc_r,8,present-day,0.4280855868931761
+smartpca,pc_r,8,ancient,0.3204200954864521
+smartpca,pc_scale,8,all,1.3293662911533113
+smartpca,procrustes,1-8,all,0.9513364832948457
+smartpca,procrustes,1-8,present-day,0.9458975500613016
+smartpca,procrustes,1-8,ancient,0.9934531195150907
+hcPCA,pc_r,1,all,0.999906498809417
+hcPCA,pc_r,1,present-day,0.9994706445084391
+hcPCA,pc_r,1,ancient,0.9999960639967568
+hcPCA,pc_scale,1,all,1.0000813852574308
+hcPCA,pc_r,2,all,0.9998391108522745
+hcPCA,pc_r,2,present-day,0.9996589199057195
+hcPCA,pc_r,2,ancient,0.9999404702117648
+hcPCA,pc_scale,2,all,1.0003409210289678
+hcPCA,pc_r,3,all,0.9992600505440923
+hcPCA,pc_r,3,present-day,0.9915342408289441
+hcPCA,pc_r,3,ancient,0.9997848354009674
+hcPCA,pc_scale,3,all,1.0001015326349008
+hcPCA,pc_r,4,all,0.9983637537018331
+hcPCA,pc_r,4,present-day,0.9971546091380548
+hcPCA,pc_r,4,ancient,0.9993582693436248
+hcPCA,pc_scale,4,all,0.9999737230944984
+hcPCA,pc_r,5,all,0.9973049578898603
+hcPCA,pc_r,5,present-day,0.9913427708635311
+hcPCA,pc_r,5,ancient,0.9993848755859409
+hcPCA,pc_scale,5,all,1.003734342052705
+hcPCA,pc_r,6,all,0.9956220181369455
+hcPCA,pc_r,6,present-day,0.9949111646515626
+hcPCA,pc_r,6,ancient,0.9967102263808205
+hcPCA,pc_scale,6,all,1.0027633811733172
+hcPCA,pc_r,7,all,0.9969861573769051
+hcPCA,pc_r,7,present-day,0.9598613926595185
+hcPCA,pc_r,7,ancient,0.9992885488065244
+hcPCA,pc_scale,7,all,1.0032988550021924
+hcPCA,pc_r,8,all,0.9951995089798666
+hcPCA,pc_r,8,present-day,0.9795665387103026
+hcPCA,pc_r,8,ancient,0.9985215909400863
+hcPCA,pc_scale,8,all,1.0036409972988947
+hcPCA,procrustes,1-8,all,0.9992328754863289
+hcPCA,procrustes,1-8,present-day,0.997614434592266
+hcPCA,procrustes,1-8,ancient,0.9997670037062318
+PPCA,pc_r,1,all,0.9995524687216183
+PPCA,pc_r,1,present-day,0.9992724613682266
+PPCA,pc_r,1,ancient,0.999962994283706
+PPCA,pc_scale,1,all,0.9879728454781246
+PPCA,pc_r,2,all,0.9991574039446282
+PPCA,pc_r,2,present-day,0.9995663812380373
+PPCA,pc_r,2,ancient,0.9989635786851939
+PPCA,pc_scale,2,all,0.9971668921851469
+PPCA,pc_r,3,all,0.9965067963872127
+PPCA,pc_r,3,present-day,0.9910220963044529
+PPCA,pc_r,3,ancient,0.9984164368615666
+PPCA,pc_scale,3,all,0.9570947726543356
+PPCA,pc_r,4,all,0.9761256005468115
+PPCA,pc_r,4,present-day,0.9814758127765772
+PPCA,pc_r,4,ancient,0.9865310597985831
+PPCA,pc_scale,4,all,0.9750210227730323
+PPCA,pc_r,5,all,0.9483079440990636
+PPCA,pc_r,5,present-day,0.9516221594936847
+PPCA,pc_r,5,ancient,0.9803519669669636
+PPCA,pc_scale,5,all,0.9273667553524713
+PPCA,pc_r,6,all,0.09485698901231983
+PPCA,pc_r,6,present-day,0.11581097865020706
+PPCA,pc_r,6,ancient,0.13822889624199752
+PPCA,pc_scale,6,all,0.9047718729259147
+PPCA,pc_r,7,all,0.10324081882365949
+PPCA,pc_r,7,present-day,0.22256393856714576
+PPCA,pc_r,7,ancient,0.10219219962345451
+PPCA,pc_scale,7,all,0.9064415451769564
+PPCA,pc_r,8,all,0.028349026890771494
+PPCA,pc_r,8,present-day,0.17028417286172665
+PPCA,pc_r,8,ancient,0.01284121968166281
+PPCA,pc_scale,8,all,0.9308245308871617
+PPCA,procrustes,1-8,all,0.9589932415888072
+PPCA,procrustes,1-8,present-day,0.9747906520544508
+PPCA,procrustes,1-8,ancient,0.9678686571145804
+smartpca (ancient projected),mean_f2,,published,
+smartpca (ancient projected),pct,1,published,0.7754690812720847
+smartpca (ancient projected),pct,2,published,0.3570555653710248
+smartpca (ancient projected),mean_f2,,pseudohaploid,
+smartpca (ancient projected),pct,1,pseudohaploid,0.4494545112560227
+smartpca (ancient projected),pct,2,pseudohaploid,0.2287714694625194
+PPCA (all individuals),mean_f2,,published,0.0041106038886562
+PPCA (all individuals),pct,1,published,0.8451493086152259
+PPCA (all individuals),pct,2,published,0.5779412564928608
+PPCA (all individuals),mean_f2,,pseudohaploid,0.0038614949535192
+PPCA (all individuals),pct,1,pseudohaploid,0.5856561408968901
+PPCA (all individuals),pct,2,pseudohaploid,0.4079797841186022
+hcPCA (group heterozygosity),mean_f2,,published,0.0055408419304596
+hcPCA (group heterozygosity),pct,1,published,0.8325250252020432
+hcPCA (group heterozygosity),pct,2,published,0.5778989858648701
+hcPCA (group heterozygosity),mean_f2,,pseudohaploid,0.0050202540787876
+hcPCA (group heterozygosity),pct,1,pseudohaploid,0.5911357557712222
+hcPCA (group heterozygosity),pct,2,pseudohaploid,0.4105511252325783
+ADMIXTOOLS 2,f2_r_published_at2,,all,0.9994495358424149
+ADMIXTOOLS 2,f2_ratio,,all,0.9986700308492783
+smartpca,f2_r_same_panel_at2,2,published,0.6200504761139903
+smartpca,f2_rmse_same_panel_at2,2,published,0.005485505810037505
+smartpca,f2_r_same_panel_at2,2,pseudohaploid,0.5186976251082825
+smartpca,f2_rmse_same_panel_at2,2,pseudohaploid,0.005501545315701036
+smartpca,f2_r_published_at2,2,pseudohaploid,0.5265815018806982
+smartpca,f2_ratio,2,pseudohaploid/published,1.0061412645189287
+smartpca,f2_r_same_panel_at2,10,published,0.5637486856719918
+smartpca,f2_rmse_same_panel_at2,10,published,0.00513579876610707
+smartpca,f2_r_same_panel_at2,10,pseudohaploid,0.46918078838088617
+smartpca,f2_rmse_same_panel_at2,10,pseudohaploid,0.00518398029021279
+smartpca,f2_r_published_at2,10,pseudohaploid,0.47606293277109724
+smartpca,f2_ratio,10,pseudohaploid/published,1.007510903073795
+hcPCA (group heterozygosity),f2_r_same_panel_at2,2,published,0.8856432853115656
+hcPCA (group heterozygosity),f2_rmse_same_panel_at2,2,published,0.003683859550760477
+hcPCA (group heterozygosity),f2_r_same_panel_at2,2,pseudohaploid,0.8859581117851179
+hcPCA (group heterozygosity),f2_rmse_same_panel_at2,2,pseudohaploid,0.0036392424081572194
+hcPCA (group heterozygosity),f2_r_published_at2,2,pseudohaploid,0.8856154533890048
+hcPCA (group heterozygosity),f2_ratio,2,pseudohaploid/published,1.0000954901428385
+hcPCA (group heterozygosity),f2_r_same_panel_at2,10,published,0.9599239802803016
+hcPCA (group heterozygosity),f2_rmse_same_panel_at2,10,published,0.0021825909865623035
+hcPCA (group heterozygosity),f2_r_same_panel_at2,10,pseudohaploid,0.9609319633604766
+hcPCA (group heterozygosity),f2_rmse_same_panel_at2,10,pseudohaploid,0.002132583284215037
+hcPCA (group heterozygosity),f2_r_published_at2,10,pseudohaploid,0.9602993991647502
+hcPCA (group heterozygosity),f2_ratio,10,pseudohaploid/published,1.000633218871569
+hcPCA (group heterozygosity),f2_r_same_panel_at2,all,published,0.9884486974187489
+hcPCA (group heterozygosity),f2_rmse_same_panel_at2,all,published,0.0007240790058587833
+hcPCA (group heterozygosity),f2_r_same_panel_at2,all,pseudohaploid,0.9885614258519358
+hcPCA (group heterozygosity),f2_rmse_same_panel_at2,all,pseudohaploid,0.0006971800766906396
+hcPCA (group heterozygosity),f2_r_published_at2,all,pseudohaploid,0.9883155164519329
+hcPCA (group heterozygosity),f2_ratio,all,pseudohaploid/published,1.0001020323984164
+PPCA,f2_r_same_panel_at2,2,published,0.888714126740492
+PPCA,f2_rmse_same_panel_at2,2,published,0.0036309728359227877
+PPCA,f2_r_same_panel_at2,2,pseudohaploid,0.8845850431053214
+PPCA,f2_rmse_same_panel_at2,2,pseudohaploid,0.003666812080023633
+PPCA,f2_r_published_at2,2,pseudohaploid,0.8842958216175203
+PPCA,f2_ratio,2,pseudohaploid/published,0.990223596662963
+PPCA,f2_r_same_panel_at2,10,published,0.9614729437964747
+PPCA,f2_rmse_same_panel_at2,10,published,0.0020595736267013565
+PPCA,f2_r_same_panel_at2,10,pseudohaploid,0.9594546354478013
+PPCA,f2_rmse_same_panel_at2,10,pseudohaploid,0.002216069613927995
+PPCA,f2_r_published_at2,10,pseudohaploid,0.9589108386668103
+PPCA,f2_ratio,10,pseudohaploid/published,0.9801277009127569
+PPCA,f2_r_same_panel_at2,all,published,0.9884486974187491
+PPCA,f2_rmse_same_panel_at2,all,published,0.0007240790058587785
+PPCA,f2_r_same_panel_at2,all,pseudohaploid,0.9885614258519354
+PPCA,f2_rmse_same_panel_at2,all,pseudohaploid,0.0006971800766906429
+PPCA,f2_r_published_at2,all,pseudohaploid,0.9883155164519329
+PPCA,f2_ratio,all,pseudohaploid/published,1.0001020323984164

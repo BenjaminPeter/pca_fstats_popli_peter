@@ -1,0 +1,672 @@
+id,value,source_file,description
+profile,full,config,workflow profile (smoke = pipeline test; values are not results)
+fig2_f3_X10_X1_X2,-0.0011299985958054,../res/pipeline_work/panels/fig2/fig2_fstats.csv,"Fig 2 example replicate (PPCA, q=9, M-q-1, population design): f3(X10;X1,X2)"
+fig2_f3_X9_X1_X4,0.017874715925819,../res/pipeline_work/panels/fig2/fig2_fstats.csv,"Fig 2 example replicate (PPCA, q=9, M-q-1, population design): f3(X9;X1,X4)"
+fig2_f2_X1_X4,0.0824907153415741,../res/pipeline_work/panels/fig2/fig2_fstats.csv,"Fig 2 example replicate (PPCA, q=9, M-q-1, population design): f2(X1,X4)"
+fig2_n_snps,118078,../res/pipeline_work/panels/fig2/fig2_fstats.csv,SNPs in the example replicate
+fig2_PPCA_mean_f2,0.0529182804542272,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,PPCA: mean pairwise f2 across individuals
+fig2_hcPCA_mean_f2,0.0530416164193993,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,hcPCA: mean pairwise f2 across individuals
+fig2_Classical_PCA_pc1_pct,32.21370537859811,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"Classical PCA: variance share of PC1 (total structure for corrected methods, observed for classical PCA)"
+fig2_Classical_PCA_pc1_observed_pct,32.21370537859811,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,Classical PCA: PC1 share of observed variance (%)
+fig2_Classical_PCA_pc2_pct,16.4820629097727,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"Classical PCA: variance share of PC2 (total structure for corrected methods, observed for classical PCA)"
+fig2_Classical_PCA_pc2_observed_pct,16.4820629097727,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,Classical PCA: PC2 share of observed variance (%)
+fig2_Classical_PCA_pc3_pct,8.261578174128866,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"Classical PCA: variance share of PC3 (total structure for corrected methods, observed for classical PCA)"
+fig2_Classical_PCA_pc3_observed_pct,8.261578174128866,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,Classical PCA: PC3 share of observed variance (%)
+fig2_Classical_PCA_pc4_pct,6.664947467192386,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"Classical PCA: variance share of PC4 (total structure for corrected methods, observed for classical PCA)"
+fig2_Classical_PCA_pc4_observed_pct,6.664947467192386,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,Classical PCA: PC4 share of observed variance (%)
+fig2_Classical_PCA_pc5_pct,4.695417993960488,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"Classical PCA: variance share of PC5 (total structure for corrected methods, observed for classical PCA)"
+fig2_Classical_PCA_pc5_observed_pct,4.695417993960488,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,Classical PCA: PC5 share of observed variance (%)
+fig2_Classical_PCA_pc6_pct,3.088581399820795,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"Classical PCA: variance share of PC6 (total structure for corrected methods, observed for classical PCA)"
+fig2_Classical_PCA_pc6_observed_pct,3.088581399820795,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,Classical PCA: PC6 share of observed variance (%)
+fig2_Classical_PCA_pc7_pct,1.5062185737739426,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"Classical PCA: variance share of PC7 (total structure for corrected methods, observed for classical PCA)"
+fig2_Classical_PCA_pc7_observed_pct,1.5062185737739426,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,Classical PCA: PC7 share of observed variance (%)
+fig2_Classical_PCA_pc8_pct,0.8308289795252343,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"Classical PCA: variance share of PC8 (total structure for corrected methods, observed for classical PCA)"
+fig2_Classical_PCA_pc8_observed_pct,0.8308289795252343,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,Classical PCA: PC8 share of observed variance (%)
+fig2_Classical_PCA_pc9_pct,0.7518136354923832,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"Classical PCA: variance share of PC9 (total structure for corrected methods, observed for classical PCA)"
+fig2_Classical_PCA_pc9_observed_pct,0.7518136354923832,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,Classical PCA: PC9 share of observed variance (%)
+fig2_PPCA_pc1_pct,44.33165590684741,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"PPCA: variance share of PC1 (total structure for corrected methods, observed for classical PCA)"
+fig2_PPCA_pc1_observed_pct,31.94237723511156,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,PPCA: PC1 share of observed variance (%)
+fig2_PPCA_pc2_pct,22.49828528310712,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"PPCA: variance share of PC2 (total structure for corrected methods, observed for classical PCA)"
+fig2_PPCA_pc2_observed_pct,16.210734766286155,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,PPCA: PC2 share of observed variance (%)
+fig2_PPCA_pc3_pct,11.08937548263462,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"PPCA: variance share of PC3 (total structure for corrected methods, observed for classical PCA)"
+fig2_PPCA_pc3_observed_pct,7.990250030642322,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,PPCA: PC3 share of observed variance (%)
+fig2_PPCA_pc4_pct,8.873470179493605,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"PPCA: variance share of PC4 (total structure for corrected methods, observed for classical PCA)"
+fig2_PPCA_pc4_observed_pct,6.393619323705842,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,PPCA: PC4 share of observed variance (%)
+fig2_PPCA_pc5_pct,6.140032330987587,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"PPCA: variance share of PC5 (total structure for corrected methods, observed for classical PCA)"
+fig2_PPCA_pc5_observed_pct,4.424089850473944,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,PPCA: PC5 share of observed variance (%)
+fig2_PPCA_pc6_pct,3.909962650649888,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"PPCA: variance share of PC6 (total structure for corrected methods, observed for classical PCA)"
+fig2_PPCA_pc6_observed_pct,2.817253256334252,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,PPCA: PC6 share of observed variance (%)
+fig2_PPCA_pc7_pct,1.713859217027324,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"PPCA: variance share of PC7 (total structure for corrected methods, observed for classical PCA)"
+fig2_PPCA_pc7_observed_pct,1.234890430287399,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,PPCA: PC7 share of observed variance (%)
+fig2_PPCA_pc8_pct,0.7765107261834032,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"PPCA: variance share of PC8 (total structure for corrected methods, observed for classical PCA)"
+fig2_PPCA_pc8_observed_pct,0.5595008360386907,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,PPCA: PC8 share of observed variance (%)
+fig2_PPCA_pc9_pct,0.666848223069042,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"PPCA: variance share of PC9 (total structure for corrected methods, observed for classical PCA)"
+fig2_PPCA_pc9_observed_pct,0.4804854920058397,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,PPCA: PC9 share of observed variance (%)
+fig2_hcPCA_pc1_pct,44.26081188486216,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"hcPCA: variance share of PC1 (total structure for corrected methods, observed for classical PCA)"
+fig2_hcPCA_pc1_observed_pct,31.9656605721094,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,hcPCA: PC1 share of observed variance (%)
+fig2_hcPCA_pc2_pct,22.51365604806696,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"hcPCA: variance share of PC2 (total structure for corrected methods, observed for classical PCA)"
+fig2_hcPCA_pc2_observed_pct,16.259617861096256,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,hcPCA: PC2 share of observed variance (%)
+fig2_hcPCA_pc3_pct,11.073854985082932,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"hcPCA: variance share of PC3 (total structure for corrected methods, observed for classical PCA)"
+fig2_hcPCA_pc3_observed_pct,7.997663725617061,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,hcPCA: PC3 share of observed variance (%)
+fig2_hcPCA_pc4_pct,8.863575432692684,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"hcPCA: variance share of PC4 (total structure for corrected methods, observed for classical PCA)"
+fig2_hcPCA_pc4_observed_pct,6.4013747527673575,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,hcPCA: PC4 share of observed variance (%)
+fig2_hcPCA_pc5_pct,6.155061470278488,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"hcPCA: variance share of PC5 (total structure for corrected methods, observed for classical PCA)"
+fig2_hcPCA_pc5_observed_pct,4.4452552355164165,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,hcPCA: PC5 share of observed variance (%)
+fig2_hcPCA_pc6_pct,3.9234355114228574,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"hcPCA: variance share of PC6 (total structure for corrected methods, observed for classical PCA)"
+fig2_hcPCA_pc6_observed_pct,2.8335496456990508,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,hcPCA: PC6 share of observed variance (%)
+fig2_hcPCA_pc7_pct,1.6913202425152096,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"hcPCA: variance share of PC7 (total structure for corrected methods, observed for classical PCA)"
+fig2_hcPCA_pc7_observed_pct,1.2214906706099005,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,hcPCA: PC7 share of observed variance (%)
+fig2_hcPCA_pc8_pct,0.7233985093274925,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"hcPCA: variance share of PC8 (total structure for corrected methods, observed for classical PCA)"
+fig2_hcPCA_pc8_observed_pct,0.5224466118625639,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,hcPCA: PC8 share of observed variance (%)
+fig2_hcPCA_pc9_pct,0.5736843854713145,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,"hcPCA: variance share of PC9 (total structure for corrected methods, observed for classical PCA)"
+fig2_hcPCA_pc9_observed_pct,0.4143213728026335,../res/pipeline_work/panels/fig2/fig2_pct_all_methods.csv,hcPCA: PC9 share of observed variance (%)
+div_sp50_individual_based_ADMIXTOOLS_2_f3x_est_mean,-0.0007110142079919,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x0.05, individual-based, ADMIXTOOLS 2"
+div_sp50_individual_based_ADMIXTOOLS_2_f3x_est_lo,-0.0019509657301912,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x0.05, individual-based, ADMIXTOOLS 2"
+div_sp50_individual_based_ADMIXTOOLS_2_f3x_est_hi,0.0006535002984632,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x0.05, individual-based, ADMIXTOOLS 2"
+div_sp50_individual_based_ADMIXTOOLS_2_f3y_est_mean,-0.001916619681738,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x0.05, individual-based, ADMIXTOOLS 2"
+div_sp50_individual_based_ADMIXTOOLS_2_f3y_est_lo,-0.0029127568220973,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x0.05, individual-based, ADMIXTOOLS 2"
+div_sp50_individual_based_ADMIXTOOLS_2_f3y_est_hi,-0.0009249542530761,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x0.05, individual-based, ADMIXTOOLS 2"
+div_sp50_individual_based_PPCA_f3x_est_mean,0.00061860351851,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x0.05, individual-based, PPCA"
+div_sp50_individual_based_PPCA_f3x_est_lo,0.0002524119925077,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x0.05, individual-based, PPCA"
+div_sp50_individual_based_PPCA_f3x_est_hi,0.0009902908280516,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x0.05, individual-based, PPCA"
+div_sp50_individual_based_PPCA_f3y_est_mean,-0.000466742022785,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x0.05, individual-based, PPCA"
+div_sp50_individual_based_PPCA_f3y_est_lo,-0.0008940258273283,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x0.05, individual-based, PPCA"
+div_sp50_individual_based_PPCA_f3y_est_hi,-4.218813851475456e-05,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x0.05, individual-based, PPCA"
+div_sp50_individual_based_classical_PCA_f3x_est_mean,0.0011813262594936,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x0.05, individual-based, classical PCA"
+div_sp50_individual_based_classical_PCA_f3x_est_lo,0.0003963302746249,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x0.05, individual-based, classical PCA"
+div_sp50_individual_based_classical_PCA_f3x_est_hi,0.0019590622222126,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x0.05, individual-based, classical PCA"
+div_sp50_individual_based_classical_PCA_f3y_est_mean,0.0003859388791022,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x0.05, individual-based, classical PCA"
+div_sp50_individual_based_classical_PCA_f3y_est_lo,-0.000393953337557,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x0.05, individual-based, classical PCA"
+div_sp50_individual_based_classical_PCA_f3y_est_hi,0.0011402326119234,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x0.05, individual-based, classical PCA"
+div_sp50_individual_based_hcPCA_f3x_est_mean,0.0006329252133771,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x0.05, individual-based, hcPCA"
+div_sp50_individual_based_hcPCA_f3x_est_lo,0.0002610340439457,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x0.05, individual-based, hcPCA"
+div_sp50_individual_based_hcPCA_f3x_est_hi,0.0010089528914231,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x0.05, individual-based, hcPCA"
+div_sp50_individual_based_hcPCA_f3y_est_mean,-0.0006023624413307,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x0.05, individual-based, hcPCA"
+div_sp50_individual_based_hcPCA_f3y_est_lo,-0.0010466839593413,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x0.05, individual-based, hcPCA"
+div_sp50_individual_based_hcPCA_f3y_est_hi,-0.0001667351619288,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x0.05, individual-based, hcPCA"
+div_sp50_population_based_ADMIXTOOLS_2_f3x_est_mean,-0.0001543908013265,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x0.05, population-based, ADMIXTOOLS 2"
+div_sp50_population_based_ADMIXTOOLS_2_f3x_est_lo,-0.0002635472614172,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x0.05, population-based, ADMIXTOOLS 2"
+div_sp50_population_based_ADMIXTOOLS_2_f3x_est_hi,-4.41138311669257e-05,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x0.05, population-based, ADMIXTOOLS 2"
+div_sp50_population_based_ADMIXTOOLS_2_f3y_est_mean,-0.0023647285651185,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x0.05, population-based, ADMIXTOOLS 2"
+div_sp50_population_based_ADMIXTOOLS_2_f3y_est_lo,-0.0025173040256248,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x0.05, population-based, ADMIXTOOLS 2"
+div_sp50_population_based_ADMIXTOOLS_2_f3y_est_hi,-0.0022237420827686,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x0.05, population-based, ADMIXTOOLS 2"
+div_sp50_population_based_PPCA_f3x_est_mean,-0.0001340738979524,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x0.05, population-based, PPCA"
+div_sp50_population_based_PPCA_f3x_est_lo,-0.0002365502206246,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x0.05, population-based, PPCA"
+div_sp50_population_based_PPCA_f3x_est_hi,-1.926274151128137e-05,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x0.05, population-based, PPCA"
+div_sp50_population_based_PPCA_f3y_est_mean,-0.0022277501768003,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x0.05, population-based, PPCA"
+div_sp50_population_based_PPCA_f3y_est_lo,-0.0023596132738179,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x0.05, population-based, PPCA"
+div_sp50_population_based_PPCA_f3y_est_hi,-0.002098515337839,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x0.05, population-based, PPCA"
+div_sp50_population_based_classical_PCA_f3x_est_mean,-0.0002615811866301,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x0.05, population-based, classical PCA"
+div_sp50_population_based_classical_PCA_f3x_est_lo,-0.0004703500878128,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x0.05, population-based, classical PCA"
+div_sp50_population_based_classical_PCA_f3x_est_hi,-3.709313498918456e-05,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x0.05, population-based, classical PCA"
+div_sp50_population_based_classical_PCA_f3y_est_mean,-0.0026148296273,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x0.05, population-based, classical PCA"
+div_sp50_population_based_classical_PCA_f3y_est_lo,-0.0028155990940278,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x0.05, population-based, classical PCA"
+div_sp50_population_based_classical_PCA_f3y_est_hi,-0.0024123817737393,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x0.05, population-based, classical PCA"
+div_sp50_population_based_hcPCA_f3x_est_mean,-0.0001201362984855,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x0.05, population-based, hcPCA"
+div_sp50_population_based_hcPCA_f3x_est_lo,-0.0002208531417167,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x0.05, population-based, hcPCA"
+div_sp50_population_based_hcPCA_f3x_est_hi,-1.1400519482822228e-05,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x0.05, population-based, hcPCA"
+div_sp50_population_based_hcPCA_f3y_est_mean,-0.0022273005961163,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x0.05, population-based, hcPCA"
+div_sp50_population_based_hcPCA_f3y_est_lo,-0.002357496745534,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x0.05, population-based, hcPCA"
+div_sp50_population_based_hcPCA_f3y_est_hi,-0.0021034622407232,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x0.05, population-based, hcPCA"
+div_sp200_individual_based_ADMIXTOOLS_2_f3x_est_mean,0.0002632369369856,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x0.2, individual-based, ADMIXTOOLS 2"
+div_sp200_individual_based_ADMIXTOOLS_2_f3x_est_lo,-0.0005799971893982,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x0.2, individual-based, ADMIXTOOLS 2"
+div_sp200_individual_based_ADMIXTOOLS_2_f3x_est_hi,0.0011308356044804,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x0.2, individual-based, ADMIXTOOLS 2"
+div_sp200_individual_based_ADMIXTOOLS_2_f3y_est_mean,-0.0055820632754151,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x0.2, individual-based, ADMIXTOOLS 2"
+div_sp200_individual_based_ADMIXTOOLS_2_f3y_est_lo,-0.0064508989483769,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x0.2, individual-based, ADMIXTOOLS 2"
+div_sp200_individual_based_ADMIXTOOLS_2_f3y_est_hi,-0.0047547818612052,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x0.2, individual-based, ADMIXTOOLS 2"
+div_sp200_individual_based_PPCA_f3x_est_mean,-0.0004531364690096,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x0.2, individual-based, PPCA"
+div_sp200_individual_based_PPCA_f3x_est_lo,-0.0007834866985139,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x0.2, individual-based, PPCA"
+div_sp200_individual_based_PPCA_f3x_est_hi,-0.0001130838606641,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x0.2, individual-based, PPCA"
+div_sp200_individual_based_PPCA_f3y_est_mean,-0.0050750077742622,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x0.2, individual-based, PPCA"
+div_sp200_individual_based_PPCA_f3y_est_lo,-0.0056167758846045,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x0.2, individual-based, PPCA"
+div_sp200_individual_based_PPCA_f3y_est_hi,-0.0044842702868238,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x0.2, individual-based, PPCA"
+div_sp200_individual_based_classical_PCA_f3x_est_mean,6.096198226416499e-05,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x0.2, individual-based, classical PCA"
+div_sp200_individual_based_classical_PCA_f3x_est_lo,-0.0006518412378888,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x0.2, individual-based, classical PCA"
+div_sp200_individual_based_classical_PCA_f3x_est_hi,0.0007809251130443,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x0.2, individual-based, classical PCA"
+div_sp200_individual_based_classical_PCA_f3y_est_mean,-0.0041925279968814,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x0.2, individual-based, classical PCA"
+div_sp200_individual_based_classical_PCA_f3y_est_lo,-0.0053103308614099,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x0.2, individual-based, classical PCA"
+div_sp200_individual_based_classical_PCA_f3y_est_hi,-0.0028596179764674,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x0.2, individual-based, classical PCA"
+div_sp200_individual_based_hcPCA_f3x_est_mean,-0.0001232698982572,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x0.2, individual-based, hcPCA"
+div_sp200_individual_based_hcPCA_f3x_est_lo,-0.0005934564439579,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x0.2, individual-based, hcPCA"
+div_sp200_individual_based_hcPCA_f3x_est_hi,0.0003942712932544,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x0.2, individual-based, hcPCA"
+div_sp200_individual_based_hcPCA_f3y_est_mean,-0.0057913407711971,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x0.2, individual-based, hcPCA"
+div_sp200_individual_based_hcPCA_f3y_est_lo,-0.006161394744818,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x0.2, individual-based, hcPCA"
+div_sp200_individual_based_hcPCA_f3y_est_hi,-0.0054080455958031,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x0.2, individual-based, hcPCA"
+div_sp200_population_based_ADMIXTOOLS_2_f3x_est_mean,-0.0003714070727072,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x0.2, population-based, ADMIXTOOLS 2"
+div_sp200_population_based_ADMIXTOOLS_2_f3x_est_lo,-0.0004676884862514,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x0.2, population-based, ADMIXTOOLS 2"
+div_sp200_population_based_ADMIXTOOLS_2_f3x_est_hi,-0.0002806088091529,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x0.2, population-based, ADMIXTOOLS 2"
+div_sp200_population_based_ADMIXTOOLS_2_f3y_est_mean,-0.0061431224180728,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x0.2, population-based, ADMIXTOOLS 2"
+div_sp200_population_based_ADMIXTOOLS_2_f3y_est_lo,-0.0063168427358339,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x0.2, population-based, ADMIXTOOLS 2"
+div_sp200_population_based_ADMIXTOOLS_2_f3y_est_hi,-0.0059842166663275,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x0.2, population-based, ADMIXTOOLS 2"
+div_sp200_population_based_PPCA_f3x_est_mean,-0.000764194691523,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x0.2, population-based, PPCA"
+div_sp200_population_based_PPCA_f3x_est_lo,-0.0009023498527881,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x0.2, population-based, PPCA"
+div_sp200_population_based_PPCA_f3x_est_hi,-0.0006319413446105,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x0.2, population-based, PPCA"
+div_sp200_population_based_PPCA_f3y_est_mean,-0.0062123343224017,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x0.2, population-based, PPCA"
+div_sp200_population_based_PPCA_f3y_est_lo,-0.0063794852184619,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x0.2, population-based, PPCA"
+div_sp200_population_based_PPCA_f3y_est_hi,-0.0060584980530276,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x0.2, population-based, PPCA"
+div_sp200_population_based_classical_PCA_f3x_est_mean,-0.0005990595936682,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x0.2, population-based, classical PCA"
+div_sp200_population_based_classical_PCA_f3x_est_lo,-0.0009015901370571,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x0.2, population-based, classical PCA"
+div_sp200_population_based_classical_PCA_f3x_est_hi,-0.0002861433331945,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x0.2, population-based, classical PCA"
+div_sp200_population_based_classical_PCA_f3y_est_mean,-0.0065089569810521,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x0.2, population-based, classical PCA"
+div_sp200_population_based_classical_PCA_f3y_est_lo,-0.0067606047034461,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x0.2, population-based, classical PCA"
+div_sp200_population_based_classical_PCA_f3y_est_hi,-0.0062283078904125,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x0.2, population-based, classical PCA"
+div_sp200_population_based_hcPCA_f3x_est_mean,-0.0007190614654933,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x0.2, population-based, hcPCA"
+div_sp200_population_based_hcPCA_f3x_est_lo,-0.0008542323828297,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x0.2, population-based, hcPCA"
+div_sp200_population_based_hcPCA_f3x_est_hi,-0.0005817172350653,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x0.2, population-based, hcPCA"
+div_sp200_population_based_hcPCA_f3y_est_mean,-0.0063078929106009,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x0.2, population-based, hcPCA"
+div_sp200_population_based_hcPCA_f3y_est_lo,-0.0064651215591291,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x0.2, population-based, hcPCA"
+div_sp200_population_based_hcPCA_f3y_est_hi,-0.0061573934756014,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x0.2, population-based, hcPCA"
+div_sp500_individual_based_ADMIXTOOLS_2_f3x_est_mean,-0.0004207586619785,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x0.5, individual-based, ADMIXTOOLS 2"
+div_sp500_individual_based_ADMIXTOOLS_2_f3x_est_lo,-0.0010290279491825,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x0.5, individual-based, ADMIXTOOLS 2"
+div_sp500_individual_based_ADMIXTOOLS_2_f3x_est_hi,0.000248145276238,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x0.5, individual-based, ADMIXTOOLS 2"
+div_sp500_individual_based_ADMIXTOOLS_2_f3y_est_mean,-0.0119722381526145,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x0.5, individual-based, ADMIXTOOLS 2"
+div_sp500_individual_based_ADMIXTOOLS_2_f3y_est_lo,-0.0127854814705765,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x0.5, individual-based, ADMIXTOOLS 2"
+div_sp500_individual_based_ADMIXTOOLS_2_f3y_est_hi,-0.0111925937171207,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x0.5, individual-based, ADMIXTOOLS 2"
+div_sp500_individual_based_PPCA_f3x_est_mean,-0.0009837270945499,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x0.5, individual-based, PPCA"
+div_sp500_individual_based_PPCA_f3x_est_lo,-0.0012561344511386,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x0.5, individual-based, PPCA"
+div_sp500_individual_based_PPCA_f3x_est_hi,-0.0007100195053453,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x0.5, individual-based, PPCA"
+div_sp500_individual_based_PPCA_f3y_est_mean,-0.0106557417016406,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x0.5, individual-based, PPCA"
+div_sp500_individual_based_PPCA_f3y_est_lo,-0.0111810533578905,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x0.5, individual-based, PPCA"
+div_sp500_individual_based_PPCA_f3y_est_hi,-0.0101520203538864,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x0.5, individual-based, PPCA"
+div_sp500_individual_based_classical_PCA_f3x_est_mean,-0.0002746959821984,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x0.5, individual-based, classical PCA"
+div_sp500_individual_based_classical_PCA_f3x_est_lo,-0.0007687842566586,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x0.5, individual-based, classical PCA"
+div_sp500_individual_based_classical_PCA_f3x_est_hi,0.0002078356236905,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x0.5, individual-based, classical PCA"
+div_sp500_individual_based_classical_PCA_f3y_est_mean,-0.0096998584516655,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x0.5, individual-based, classical PCA"
+div_sp500_individual_based_classical_PCA_f3y_est_lo,-0.0106949539945953,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x0.5, individual-based, classical PCA"
+div_sp500_individual_based_classical_PCA_f3y_est_hi,-0.0086760736135174,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x0.5, individual-based, classical PCA"
+div_sp500_individual_based_hcPCA_f3x_est_mean,-0.0007420874267068,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x0.5, individual-based, hcPCA"
+div_sp500_individual_based_hcPCA_f3x_est_lo,-0.0010193017472611,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x0.5, individual-based, hcPCA"
+div_sp500_individual_based_hcPCA_f3x_est_hi,-0.0004538017913697,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x0.5, individual-based, hcPCA"
+div_sp500_individual_based_hcPCA_f3y_est_mean,-0.0114185124282218,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x0.5, individual-based, hcPCA"
+div_sp500_individual_based_hcPCA_f3y_est_lo,-0.0117943315346762,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x0.5, individual-based, hcPCA"
+div_sp500_individual_based_hcPCA_f3y_est_hi,-0.0110684657845739,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x0.5, individual-based, hcPCA"
+div_sp500_population_based_ADMIXTOOLS_2_f3x_est_mean,-0.0006809641601245,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x0.5, population-based, ADMIXTOOLS 2"
+div_sp500_population_based_ADMIXTOOLS_2_f3x_est_lo,-0.0007867277972195,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x0.5, population-based, ADMIXTOOLS 2"
+div_sp500_population_based_ADMIXTOOLS_2_f3x_est_hi,-0.0005680926628726,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x0.5, population-based, ADMIXTOOLS 2"
+div_sp500_population_based_ADMIXTOOLS_2_f3y_est_mean,-0.0113311781166785,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x0.5, population-based, ADMIXTOOLS 2"
+div_sp500_population_based_ADMIXTOOLS_2_f3y_est_lo,-0.0115302391238502,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x0.5, population-based, ADMIXTOOLS 2"
+div_sp500_population_based_ADMIXTOOLS_2_f3y_est_hi,-0.0111336322596634,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x0.5, population-based, ADMIXTOOLS 2"
+div_sp500_population_based_PPCA_f3x_est_mean,-0.00093299403164,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x0.5, population-based, PPCA"
+div_sp500_population_based_PPCA_f3x_est_lo,-0.001147975063911,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x0.5, population-based, PPCA"
+div_sp500_population_based_PPCA_f3x_est_hi,-0.000740860080749,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x0.5, population-based, PPCA"
+div_sp500_population_based_PPCA_f3y_est_mean,-0.0114226276098292,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x0.5, population-based, PPCA"
+div_sp500_population_based_PPCA_f3y_est_lo,-0.0116716252632103,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x0.5, population-based, PPCA"
+div_sp500_population_based_PPCA_f3y_est_hi,-0.01118457941595,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x0.5, population-based, PPCA"
+div_sp500_population_based_classical_PCA_f3x_est_mean,-0.0001149328085389,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x0.5, population-based, classical PCA"
+div_sp500_population_based_classical_PCA_f3x_est_lo,-0.0004828010911596,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x0.5, population-based, classical PCA"
+div_sp500_population_based_classical_PCA_f3x_est_hi,0.0002143018382406,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x0.5, population-based, classical PCA"
+div_sp500_population_based_classical_PCA_f3y_est_mean,-0.0112088015033886,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x0.5, population-based, classical PCA"
+div_sp500_population_based_classical_PCA_f3y_est_lo,-0.0115906711280357,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x0.5, population-based, classical PCA"
+div_sp500_population_based_classical_PCA_f3y_est_hi,-0.010807880697026,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x0.5, population-based, classical PCA"
+div_sp500_population_based_hcPCA_f3x_est_mean,-0.0007000269054697,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x0.5, population-based, hcPCA"
+div_sp500_population_based_hcPCA_f3x_est_lo,-0.0008099873493192,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x0.5, population-based, hcPCA"
+div_sp500_population_based_hcPCA_f3x_est_hi,-0.0005835095280354,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x0.5, population-based, hcPCA"
+div_sp500_population_based_hcPCA_f3y_est_mean,-0.0115953117303365,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x0.5, population-based, hcPCA"
+div_sp500_population_based_hcPCA_f3y_est_lo,-0.0118187050135506,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x0.5, population-based, hcPCA"
+div_sp500_population_based_hcPCA_f3y_est_hi,-0.0113630998640491,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x0.5, population-based, hcPCA"
+div_sp1000_individual_based_ADMIXTOOLS_2_f3x_est_mean,-0.001265339887455,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x1, individual-based, ADMIXTOOLS 2"
+div_sp1000_individual_based_ADMIXTOOLS_2_f3x_est_lo,-0.0016837579064601,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x1, individual-based, ADMIXTOOLS 2"
+div_sp1000_individual_based_ADMIXTOOLS_2_f3x_est_hi,-0.0008416003263669,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x1, individual-based, ADMIXTOOLS 2"
+div_sp1000_individual_based_ADMIXTOOLS_2_f3y_est_mean,-0.0175962315054414,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x1, individual-based, ADMIXTOOLS 2"
+div_sp1000_individual_based_ADMIXTOOLS_2_f3y_est_lo,-0.0190947232416019,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x1, individual-based, ADMIXTOOLS 2"
+div_sp1000_individual_based_ADMIXTOOLS_2_f3y_est_hi,-0.0161144075253309,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x1, individual-based, ADMIXTOOLS 2"
+div_sp1000_individual_based_PPCA_f3x_est_mean,-0.0011076451896874,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x1, individual-based, PPCA"
+div_sp1000_individual_based_PPCA_f3x_est_lo,-0.0013472823102742,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x1, individual-based, PPCA"
+div_sp1000_individual_based_PPCA_f3x_est_hi,-0.0008178383712448,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x1, individual-based, PPCA"
+div_sp1000_individual_based_PPCA_f3y_est_mean,-0.0164158058326646,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x1, individual-based, PPCA"
+div_sp1000_individual_based_PPCA_f3y_est_lo,-0.0171299901894843,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x1, individual-based, PPCA"
+div_sp1000_individual_based_PPCA_f3y_est_hi,-0.015693368600675,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x1, individual-based, PPCA"
+div_sp1000_individual_based_classical_PCA_f3x_est_mean,-0.0001322071426915,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x1, individual-based, classical PCA"
+div_sp1000_individual_based_classical_PCA_f3x_est_lo,-0.0004899916234334,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x1, individual-based, classical PCA"
+div_sp1000_individual_based_classical_PCA_f3x_est_hi,0.0002962013382528,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x1, individual-based, classical PCA"
+div_sp1000_individual_based_classical_PCA_f3y_est_mean,-0.0155503531694403,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x1, individual-based, classical PCA"
+div_sp1000_individual_based_classical_PCA_f3y_est_lo,-0.0165207936894156,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x1, individual-based, classical PCA"
+div_sp1000_individual_based_classical_PCA_f3y_est_hi,-0.0145590733220822,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x1, individual-based, classical PCA"
+div_sp1000_individual_based_hcPCA_f3x_est_mean,-0.0010663594897668,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x1, individual-based, hcPCA"
+div_sp1000_individual_based_hcPCA_f3x_est_lo,-0.0013200820446294,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x1, individual-based, hcPCA"
+div_sp1000_individual_based_hcPCA_f3x_est_hi,-0.0007725905361398,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x1, individual-based, hcPCA"
+div_sp1000_individual_based_hcPCA_f3y_est_mean,-0.0172035977034172,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x1, individual-based, hcPCA"
+div_sp1000_individual_based_hcPCA_f3y_est_lo,-0.0178220948225546,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x1, individual-based, hcPCA"
+div_sp1000_individual_based_hcPCA_f3y_est_hi,-0.0166153889731223,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x1, individual-based, hcPCA"
+div_sp1000_population_based_ADMIXTOOLS_2_f3x_est_mean,-0.0010561711705778,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x1, population-based, ADMIXTOOLS 2"
+div_sp1000_population_based_ADMIXTOOLS_2_f3x_est_lo,-0.0011586163047214,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x1, population-based, ADMIXTOOLS 2"
+div_sp1000_population_based_ADMIXTOOLS_2_f3x_est_hi,-0.0009531386531781,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x1, population-based, ADMIXTOOLS 2"
+div_sp1000_population_based_ADMIXTOOLS_2_f3y_est_mean,-0.0172025906727991,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x1, population-based, ADMIXTOOLS 2"
+div_sp1000_population_based_ADMIXTOOLS_2_f3y_est_lo,-0.0175080097170275,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x1, population-based, ADMIXTOOLS 2"
+div_sp1000_population_based_ADMIXTOOLS_2_f3y_est_hi,-0.0168765688736579,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x1, population-based, ADMIXTOOLS 2"
+div_sp1000_population_based_PPCA_f3x_est_mean,-0.0011073596737142,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x1, population-based, PPCA"
+div_sp1000_population_based_PPCA_f3x_est_lo,-0.0012172199640243,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x1, population-based, PPCA"
+div_sp1000_population_based_PPCA_f3x_est_hi,-0.0009936273780145,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x1, population-based, PPCA"
+div_sp1000_population_based_PPCA_f3y_est_mean,-0.0166402977933643,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x1, population-based, PPCA"
+div_sp1000_population_based_PPCA_f3y_est_lo,-0.0169806963595414,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x1, population-based, PPCA"
+div_sp1000_population_based_PPCA_f3y_est_hi,-0.0162787098016499,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x1, population-based, PPCA"
+div_sp1000_population_based_classical_PCA_f3x_est_mean,-0.0001266492332366,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x1, population-based, classical PCA"
+div_sp1000_population_based_classical_PCA_f3x_est_lo,-0.0002496290928533,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x1, population-based, classical PCA"
+div_sp1000_population_based_classical_PCA_f3x_est_hi,-4.629878412361066e-06,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x1, population-based, classical PCA"
+div_sp1000_population_based_classical_PCA_f3y_est_mean,-0.0158307688461928,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x1, population-based, classical PCA"
+div_sp1000_population_based_classical_PCA_f3y_est_lo,-0.0162067254899584,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x1, population-based, classical PCA"
+div_sp1000_population_based_classical_PCA_f3y_est_hi,-0.0154332311672998,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x1, population-based, classical PCA"
+div_sp1000_population_based_hcPCA_f3x_est_mean,-0.0010592903221101,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_mean, time scaling x1, population-based, hcPCA"
+div_sp1000_population_based_hcPCA_f3x_est_lo,-0.0011599254921138,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_lo, time scaling x1, population-based, hcPCA"
+div_sp1000_population_based_hcPCA_f3x_est_hi,-0.0009531214820587,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3x est_hi, time scaling x1, population-based, hcPCA"
+div_sp1000_population_based_hcPCA_f3y_est_mean,-0.0173182442581186,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_mean, time scaling x1, population-based, hcPCA"
+div_sp1000_population_based_hcPCA_f3y_est_lo,-0.017659033118193,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_lo, time scaling x1, population-based, hcPCA"
+div_sp1000_population_based_hcPCA_f3y_est_hi,-0.0169793776642812,results/tables/fig2_panelD_rmse_ci.csv,"Fig 2D: f3y est_hi, time scaling x1, population-based, hcPCA"
+fig3_sp50_complete_ind_ADMIXTOOLS_2_q103_mean,0.0099400906976577,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, complete_ind, ADMIXTOOLS 2, 103 PCs"
+fig3_sp50_complete_ind_PPCA_q9_mean,0.0122447145520963,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, complete_ind, PPCA, 9 PCs"
+fig3_sp50_complete_ind_PPCA_q103_mean,0.0562947575196207,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, complete_ind, PPCA, 103 PCs"
+fig3_sp50_complete_ind_classical_PCA_q9_mean,0.0162691307458741,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, complete_ind, classical PCA, 9 PCs"
+fig3_sp50_complete_ind_classical_PCA_q103_mean,0.0562944057629697,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, complete_ind, classical PCA, 103 PCs"
+fig3_sp50_complete_ind_hcPCA_q9_mean,0.012073205384866,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, complete_ind, hcPCA, 9 PCs"
+fig3_sp50_complete_ind_hcPCA_q103_mean,0.0099400906976577,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, complete_ind, hcPCA, 103 PCs"
+fig3_sp50_complete_ind_hcPCA_eigenvalue_order_q9_mean,0.012073205384866,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, complete_ind, hcPCA (|eigenvalue| order), 9 PCs"
+fig3_sp50_complete_ind_hcPCA_eigenvalue_order_q103_mean,0.0099400906976577,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, complete_ind, hcPCA (|eigenvalue| order), 103 PCs"
+fig3_sp50_complete_pop_ADMIXTOOLS_2_q103_mean,0.011237857864989,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, complete_pop, ADMIXTOOLS 2, 103 PCs"
+fig3_sp50_complete_pop_PPCA_q9_mean,0.0111218996311925,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, complete_pop, PPCA, 9 PCs"
+fig3_sp50_complete_pop_PPCA_q103_mean,0.0154101063298062,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, complete_pop, PPCA, 103 PCs"
+fig3_sp50_complete_pop_classical_PCA_q9_mean,0.0137750432722083,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, complete_pop, classical PCA, 9 PCs"
+fig3_sp50_complete_pop_classical_PCA_q103_mean,0.0154101858628683,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, complete_pop, classical PCA, 103 PCs"
+fig3_sp50_complete_pop_hcPCA_q9_mean,0.0110668946226758,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, complete_pop, hcPCA, 9 PCs"
+fig3_sp50_complete_pop_hcPCA_q103_mean,0.0112219953566031,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, complete_pop, hcPCA, 103 PCs"
+fig3_sp50_complete_pop_hcPCA_eigenvalue_order_q9_mean,0.0110668946226758,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, complete_pop, hcPCA (|eigenvalue| order), 9 PCs"
+fig3_sp50_complete_pop_hcPCA_eigenvalue_order_q103_mean,0.0112219953566031,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, complete_pop, hcPCA (|eigenvalue| order), 103 PCs"
+fig3_sp50_missing_A_ADMIXTOOLS_2_q103_mean,0.0100459851287112,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, missing_A, ADMIXTOOLS 2, 103 PCs"
+fig3_sp50_missing_A_PPCA_q9_mean,0.012132466188242,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, missing_A, PPCA, 9 PCs"
+fig3_sp50_missing_A_PPCA_q103_mean,0.0559437845202958,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, missing_A, PPCA, 103 PCs"
+fig3_sp50_missing_A_PPCA_EM_q9_mean,0.0121222550205684,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, missing_A, PPCA (EM), 9 PCs"
+fig3_sp50_missing_A_PPCA_EM_q103_mean,0.0559437845202958,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, missing_A, PPCA (EM), 103 PCs"
+fig3_sp50_missing_A_classical_PCA_q9_mean,0.0161311059758173,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, missing_A, classical PCA, 9 PCs"
+fig3_sp50_missing_A_classical_PCA_q103_mean,0.0559437845202959,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, missing_A, classical PCA, 103 PCs"
+fig3_sp50_missing_A_hcPCA_q9_mean,0.0119406422666947,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, missing_A, hcPCA, 9 PCs"
+fig3_sp50_missing_A_hcPCA_q103_mean,0.009774173640917,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, missing_A, hcPCA, 103 PCs"
+fig3_sp50_missing_A_hcPCA_EM_q9_mean,0.011976113036189,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, missing_A, hcPCA (EM), 9 PCs"
+fig3_sp50_missing_A_hcPCA_EM_q103_mean,0.009774173640917,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, missing_A, hcPCA (EM), 103 PCs"
+fig3_sp50_missing_A_hcPCA_eigenvalue_order_q9_mean,0.0119406422666947,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, missing_A, hcPCA (|eigenvalue| order), 9 PCs"
+fig3_sp50_missing_A_hcPCA_eigenvalue_order_q103_mean,0.009774173640917,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, missing_A, hcPCA (|eigenvalue| order), 103 PCs"
+fig3_sp50_missing_B_ADMIXTOOLS_2_q103_mean,0.0095306978489864,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, missing_B, ADMIXTOOLS 2, 103 PCs"
+fig3_sp50_missing_B_PPCA_q9_mean,0.012424912981635,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, missing_B, PPCA, 9 PCs"
+fig3_sp50_missing_B_PPCA_q103_mean,0.0562487588849357,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, missing_B, PPCA, 103 PCs"
+fig3_sp50_missing_B_PPCA_EM_q9_mean,0.0122177898659126,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, missing_B, PPCA (EM), 9 PCs"
+fig3_sp50_missing_B_PPCA_EM_q103_mean,0.0562487588849357,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, missing_B, PPCA (EM), 103 PCs"
+fig3_sp50_missing_B_classical_PCA_q9_mean,0.0162877050885653,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, missing_B, classical PCA, 9 PCs"
+fig3_sp50_missing_B_classical_PCA_q103_mean,0.0562487588849357,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, missing_B, classical PCA, 103 PCs"
+fig3_sp50_missing_B_hcPCA_q9_mean,0.0123036724327353,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, missing_B, hcPCA, 9 PCs"
+fig3_sp50_missing_B_hcPCA_q103_mean,0.0098933441236845,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, missing_B, hcPCA, 103 PCs"
+fig3_sp50_missing_B_hcPCA_EM_q9_mean,0.0121065939645162,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, missing_B, hcPCA (EM), 9 PCs"
+fig3_sp50_missing_B_hcPCA_EM_q103_mean,0.0098933441236845,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, missing_B, hcPCA (EM), 103 PCs"
+fig3_sp50_missing_B_hcPCA_eigenvalue_order_q9_mean,0.0123008545532627,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, missing_B, hcPCA (|eigenvalue| order), 9 PCs"
+fig3_sp50_missing_B_hcPCA_eigenvalue_order_q103_mean,0.0098933441236845,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=50, missing_B, hcPCA (|eigenvalue| order), 103 PCs"
+fig3_sp200_complete_ind_ADMIXTOOLS_2_q103_mean,0.0284571845588508,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, complete_ind, ADMIXTOOLS 2, 103 PCs"
+fig3_sp200_complete_ind_PPCA_q9_mean,0.0288079420636424,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, complete_ind, PPCA, 9 PCs"
+fig3_sp200_complete_ind_PPCA_q103_mean,0.0581776922556994,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, complete_ind, PPCA, 103 PCs"
+fig3_sp200_complete_ind_classical_PCA_q9_mean,0.03158357557576,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, complete_ind, classical PCA, 9 PCs"
+fig3_sp200_complete_ind_classical_PCA_q103_mean,0.0581776320964206,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, complete_ind, classical PCA, 103 PCs"
+fig3_sp200_complete_ind_hcPCA_q9_mean,0.0291492401927916,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, complete_ind, hcPCA, 9 PCs"
+fig3_sp200_complete_ind_hcPCA_q103_mean,0.0284571845588508,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, complete_ind, hcPCA, 103 PCs"
+fig3_sp200_complete_ind_hcPCA_eigenvalue_order_q9_mean,0.0291483749571381,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, complete_ind, hcPCA (|eigenvalue| order), 9 PCs"
+fig3_sp200_complete_ind_hcPCA_eigenvalue_order_q103_mean,0.0284571845588508,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, complete_ind, hcPCA (|eigenvalue| order), 103 PCs"
+fig3_sp200_complete_pop_ADMIXTOOLS_2_q103_mean,0.0289570818648741,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, complete_pop, ADMIXTOOLS 2, 103 PCs"
+fig3_sp200_complete_pop_PPCA_q9_mean,0.0287597761062546,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, complete_pop, PPCA, 9 PCs"
+fig3_sp200_complete_pop_PPCA_q103_mean,0.0316337861767881,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, complete_pop, PPCA, 103 PCs"
+fig3_sp200_complete_pop_classical_PCA_q9_mean,0.0312213840064016,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, complete_pop, classical PCA, 9 PCs"
+fig3_sp200_complete_pop_classical_PCA_q103_mean,0.0316335436078525,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, complete_pop, classical PCA, 103 PCs"
+fig3_sp200_complete_pop_hcPCA_q9_mean,0.0288866939049656,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, complete_pop, hcPCA, 9 PCs"
+fig3_sp200_complete_pop_hcPCA_q103_mean,0.028960864003864,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, complete_pop, hcPCA, 103 PCs"
+fig3_sp200_complete_pop_hcPCA_eigenvalue_order_q9_mean,0.0288861453906001,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, complete_pop, hcPCA (|eigenvalue| order), 9 PCs"
+fig3_sp200_complete_pop_hcPCA_eigenvalue_order_q103_mean,0.028960864003864,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, complete_pop, hcPCA (|eigenvalue| order), 103 PCs"
+fig3_sp200_missing_A_ADMIXTOOLS_2_q103_mean,0.029085470328895,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, missing_A, ADMIXTOOLS 2, 103 PCs"
+fig3_sp200_missing_A_PPCA_q9_mean,0.0287487471777587,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, missing_A, PPCA, 9 PCs"
+fig3_sp200_missing_A_PPCA_q103_mean,0.0583134686361554,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, missing_A, PPCA, 103 PCs"
+fig3_sp200_missing_A_PPCA_EM_q9_mean,0.0282997495140276,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, missing_A, PPCA (EM), 9 PCs"
+fig3_sp200_missing_A_PPCA_EM_q103_mean,0.0583134686361554,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, missing_A, PPCA (EM), 103 PCs"
+fig3_sp200_missing_A_classical_PCA_q9_mean,0.0317408749490578,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, missing_A, classical PCA, 9 PCs"
+fig3_sp200_missing_A_classical_PCA_q103_mean,0.0583134686361555,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, missing_A, classical PCA, 103 PCs"
+fig3_sp200_missing_A_hcPCA_q9_mean,0.0290631431636348,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, missing_A, hcPCA, 9 PCs"
+fig3_sp200_missing_A_hcPCA_q103_mean,0.0286411314510375,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, missing_A, hcPCA, 103 PCs"
+fig3_sp200_missing_A_hcPCA_EM_q9_mean,0.0286110785561661,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, missing_A, hcPCA (EM), 9 PCs"
+fig3_sp200_missing_A_hcPCA_EM_q103_mean,0.0286411314510376,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, missing_A, hcPCA (EM), 103 PCs"
+fig3_sp200_missing_A_hcPCA_eigenvalue_order_q9_mean,0.0290631431636348,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, missing_A, hcPCA (|eigenvalue| order), 9 PCs"
+fig3_sp200_missing_A_hcPCA_eigenvalue_order_q103_mean,0.0286411314510375,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, missing_A, hcPCA (|eigenvalue| order), 103 PCs"
+fig3_sp200_missing_B_ADMIXTOOLS_2_q103_mean,0.0284680293439726,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, missing_B, ADMIXTOOLS 2, 103 PCs"
+fig3_sp200_missing_B_PPCA_q9_mean,0.0288449651800299,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, missing_B, PPCA, 9 PCs"
+fig3_sp200_missing_B_PPCA_q103_mean,0.0580137882078313,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, missing_B, PPCA, 103 PCs"
+fig3_sp200_missing_B_PPCA_EM_q9_mean,0.0284560463765845,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, missing_B, PPCA (EM), 9 PCs"
+fig3_sp200_missing_B_PPCA_EM_q103_mean,0.0580137882078313,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, missing_B, PPCA (EM), 103 PCs"
+fig3_sp200_missing_B_classical_PCA_q9_mean,0.0318530584362701,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, missing_B, classical PCA, 9 PCs"
+fig3_sp200_missing_B_classical_PCA_q103_mean,0.0580137882078313,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, missing_B, classical PCA, 103 PCs"
+fig3_sp200_missing_B_hcPCA_q9_mean,0.0291865528743066,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, missing_B, hcPCA, 9 PCs"
+fig3_sp200_missing_B_hcPCA_q103_mean,0.0283728016800242,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, missing_B, hcPCA, 103 PCs"
+fig3_sp200_missing_B_hcPCA_EM_q9_mean,0.0287938114581782,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, missing_B, hcPCA (EM), 9 PCs"
+fig3_sp200_missing_B_hcPCA_EM_q103_mean,0.0283728016800242,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, missing_B, hcPCA (EM), 103 PCs"
+fig3_sp200_missing_B_hcPCA_eigenvalue_order_q9_mean,0.0291737395926206,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, missing_B, hcPCA (|eigenvalue| order), 9 PCs"
+fig3_sp200_missing_B_hcPCA_eigenvalue_order_q103_mean,0.0283728016800242,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=200, missing_B, hcPCA (|eigenvalue| order), 103 PCs"
+fig3_sp1000_complete_ind_ADMIXTOOLS_2_q103_mean,0.0846230926775345,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, complete_ind, ADMIXTOOLS 2, 103 PCs"
+fig3_sp1000_complete_ind_PPCA_q9_mean,0.0842728899594766,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, complete_ind, PPCA, 9 PCs"
+fig3_sp1000_complete_ind_PPCA_q103_mean,0.1017138652746122,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, complete_ind, PPCA, 103 PCs"
+fig3_sp1000_complete_ind_classical_PCA_q9_mean,0.0861293919461342,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, complete_ind, classical PCA, 9 PCs"
+fig3_sp1000_complete_ind_classical_PCA_q103_mean,0.1017140413634867,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, complete_ind, classical PCA, 103 PCs"
+fig3_sp1000_complete_ind_hcPCA_q9_mean,0.0846149305949909,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, complete_ind, hcPCA, 9 PCs"
+fig3_sp1000_complete_ind_hcPCA_q103_mean,0.0846230926775345,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, complete_ind, hcPCA, 103 PCs"
+fig3_sp1000_complete_ind_hcPCA_eigenvalue_order_q9_mean,0.0846149305949909,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, complete_ind, hcPCA (|eigenvalue| order), 9 PCs"
+fig3_sp1000_complete_ind_hcPCA_eigenvalue_order_q103_mean,0.0846230926775345,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, complete_ind, hcPCA (|eigenvalue| order), 103 PCs"
+fig3_sp1000_complete_pop_ADMIXTOOLS_2_q103_mean,0.0846130780873559,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, complete_pop, ADMIXTOOLS 2, 103 PCs"
+fig3_sp1000_complete_pop_PPCA_q9_mean,0.0842765233668257,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, complete_pop, PPCA, 9 PCs"
+fig3_sp1000_complete_pop_PPCA_q103_mean,0.0861692903183148,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, complete_pop, PPCA, 103 PCs"
+fig3_sp1000_complete_pop_classical_PCA_q9_mean,0.0861518354955774,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, complete_pop, classical PCA, 9 PCs"
+fig3_sp1000_complete_pop_classical_PCA_q103_mean,0.0861694931898902,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, complete_pop, classical PCA, 103 PCs"
+fig3_sp1000_complete_pop_hcPCA_q9_mean,0.0846098818811812,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, complete_pop, hcPCA, 9 PCs"
+fig3_sp1000_complete_pop_hcPCA_q103_mean,0.0846106580881722,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, complete_pop, hcPCA, 103 PCs"
+fig3_sp1000_complete_pop_hcPCA_eigenvalue_order_q9_mean,0.0846098818811812,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, complete_pop, hcPCA (|eigenvalue| order), 9 PCs"
+fig3_sp1000_complete_pop_hcPCA_eigenvalue_order_q103_mean,0.0846106580881722,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, complete_pop, hcPCA (|eigenvalue| order), 103 PCs"
+fig3_sp1000_missing_A_ADMIXTOOLS_2_q103_mean,0.0842089768924785,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, missing_A, ADMIXTOOLS 2, 103 PCs"
+fig3_sp1000_missing_A_PPCA_q9_mean,0.0825869723899338,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, missing_A, PPCA, 9 PCs"
+fig3_sp1000_missing_A_PPCA_q103_mean,0.1009708118452186,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, missing_A, PPCA, 103 PCs"
+fig3_sp1000_missing_A_PPCA_EM_q9_mean,0.0822011068206692,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, missing_A, PPCA (EM), 9 PCs"
+fig3_sp1000_missing_A_PPCA_EM_q103_mean,0.1009708118452186,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, missing_A, PPCA (EM), 103 PCs"
+fig3_sp1000_missing_A_classical_PCA_q9_mean,0.0845429816290966,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, missing_A, classical PCA, 9 PCs"
+fig3_sp1000_missing_A_classical_PCA_q103_mean,0.1009708118452186,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, missing_A, classical PCA, 103 PCs"
+fig3_sp1000_missing_A_hcPCA_q9_mean,0.0830256405773608,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, missing_A, hcPCA, 9 PCs"
+fig3_sp1000_missing_A_hcPCA_q103_mean,0.0838919822975187,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, missing_A, hcPCA, 103 PCs"
+fig3_sp1000_missing_A_hcPCA_EM_q9_mean,0.0826360484670717,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, missing_A, hcPCA (EM), 9 PCs"
+fig3_sp1000_missing_A_hcPCA_EM_q103_mean,0.0838919822975186,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, missing_A, hcPCA (EM), 103 PCs"
+fig3_sp1000_missing_A_hcPCA_eigenvalue_order_q9_mean,0.0830256405773608,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, missing_A, hcPCA (|eigenvalue| order), 9 PCs"
+fig3_sp1000_missing_A_hcPCA_eigenvalue_order_q103_mean,0.0838919822975187,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, missing_A, hcPCA (|eigenvalue| order), 103 PCs"
+fig3_sp1000_missing_B_ADMIXTOOLS_2_q103_mean,0.0841134246168088,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, missing_B, ADMIXTOOLS 2, 103 PCs"
+fig3_sp1000_missing_B_PPCA_q9_mean,0.0823692160135532,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, missing_B, PPCA, 9 PCs"
+fig3_sp1000_missing_B_PPCA_q103_mean,0.1006882351305903,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, missing_B, PPCA, 103 PCs"
+fig3_sp1000_missing_B_PPCA_EM_q9_mean,0.0820865186763824,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, missing_B, PPCA (EM), 9 PCs"
+fig3_sp1000_missing_B_PPCA_EM_q103_mean,0.1006882351305903,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, missing_B, PPCA (EM), 103 PCs"
+fig3_sp1000_missing_B_classical_PCA_q9_mean,0.0843406407185163,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, missing_B, classical PCA, 9 PCs"
+fig3_sp1000_missing_B_classical_PCA_q103_mean,0.1006882351305903,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, missing_B, classical PCA, 103 PCs"
+fig3_sp1000_missing_B_hcPCA_q9_mean,0.0828220314307792,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, missing_B, hcPCA, 9 PCs"
+fig3_sp1000_missing_B_hcPCA_q103_mean,0.0836444228885335,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, missing_B, hcPCA, 103 PCs"
+fig3_sp1000_missing_B_hcPCA_EM_q9_mean,0.0825367315733191,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, missing_B, hcPCA (EM), 9 PCs"
+fig3_sp1000_missing_B_hcPCA_EM_q103_mean,0.0836444228885334,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, missing_B, hcPCA (EM), 103 PCs"
+fig3_sp1000_missing_B_hcPCA_eigenvalue_order_q9_mean,0.0828220314307792,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, missing_B, hcPCA (|eigenvalue| order), 9 PCs"
+fig3_sp1000_missing_B_hcPCA_eigenvalue_order_q103_mean,0.0836444228885335,results/tables/fig3_input.csv,"Fig 3: mean F2(X1,X4), time scaling sp=1000, missing_B, hcPCA (|eigenvalue| order), 103 PCs"
+fig3_ref_sp50_complete_pop_true,0.0114071623506881,results/tables/fig3_reference.csv,"Fig 3 reference line: true, sp=50, complete_pop"
+fig3_ref_sp50_complete_pop_uncorrected,0.0154101858628683,results/tables/fig3_reference.csv,"Fig 3 reference line: uncorrected, sp=50, complete_pop"
+fig3_ref_sp50_complete_ind_true,0.0114071623506881,results/tables/fig3_reference.csv,"Fig 3 reference line: true, sp=50, complete_ind"
+fig3_ref_sp50_complete_ind_uncorrected,0.0562944057629697,results/tables/fig3_reference.csv,"Fig 3 reference line: uncorrected, sp=50, complete_ind"
+fig3_ref_sp50_missing_A_true,0.0114071623506881,results/tables/fig3_reference.csv,"Fig 3 reference line: true, sp=50, missing_A"
+fig3_ref_sp50_missing_A_uncorrected,0.0561249282701764,results/tables/fig3_reference.csv,"Fig 3 reference line: uncorrected, sp=50, missing_A"
+fig3_ref_sp50_missing_B_true,0.0114071623506881,results/tables/fig3_reference.csv,"Fig 3 reference line: true, sp=50, missing_B"
+fig3_ref_sp50_missing_B_uncorrected,0.0561334013343051,results/tables/fig3_reference.csv,"Fig 3 reference line: uncorrected, sp=50, missing_B"
+fig3_ref_sp200_complete_pop_true,0.0291968273834631,results/tables/fig3_reference.csv,"Fig 3 reference line: true, sp=200, complete_pop"
+fig3_ref_sp200_complete_pop_uncorrected,0.0316335436078525,results/tables/fig3_reference.csv,"Fig 3 reference line: uncorrected, sp=200, complete_pop"
+fig3_ref_sp200_complete_ind_true,0.0291968273834631,results/tables/fig3_reference.csv,"Fig 3 reference line: true, sp=200, complete_ind"
+fig3_ref_sp200_complete_ind_uncorrected,0.0581776320964206,results/tables/fig3_reference.csv,"Fig 3 reference line: uncorrected, sp=200, complete_ind"
+fig3_ref_sp200_missing_A_true,0.0291968273834631,results/tables/fig3_reference.csv,"Fig 3 reference line: true, sp=200, missing_A"
+fig3_ref_sp200_missing_A_uncorrected,0.0588210369010429,results/tables/fig3_reference.csv,"Fig 3 reference line: uncorrected, sp=200, missing_A"
+fig3_ref_sp200_missing_B_true,0.0291968273834631,results/tables/fig3_reference.csv,"Fig 3 reference line: true, sp=200, missing_B"
+fig3_ref_sp200_missing_B_uncorrected,0.0579812873354876,results/tables/fig3_reference.csv,"Fig 3 reference line: uncorrected, sp=200, missing_B"
+fig3_ref_sp1000_complete_pop_true,0.0852524200907697,results/tables/fig3_reference.csv,"Fig 3 reference line: true, sp=1000, complete_pop"
+fig3_ref_sp1000_complete_pop_uncorrected,0.0861694931898902,results/tables/fig3_reference.csv,"Fig 3 reference line: uncorrected, sp=1000, complete_pop"
+fig3_ref_sp1000_complete_ind_true,0.0852524200907697,results/tables/fig3_reference.csv,"Fig 3 reference line: true, sp=1000, complete_ind"
+fig3_ref_sp1000_complete_ind_uncorrected,0.1017140413634867,results/tables/fig3_reference.csv,"Fig 3 reference line: uncorrected, sp=1000, complete_ind"
+fig3_ref_sp1000_missing_A_true,0.0852524200907697,results/tables/fig3_reference.csv,"Fig 3 reference line: true, sp=1000, missing_A"
+fig3_ref_sp1000_missing_A_uncorrected,0.1012392395218303,results/tables/fig3_reference.csv,"Fig 3 reference line: uncorrected, sp=1000, missing_A"
+fig3_ref_sp1000_missing_B_true,0.0852524200907697,results/tables/fig3_reference.csv,"Fig 3 reference line: true, sp=1000, missing_B"
+fig3_ref_sp1000_missing_B_uncorrected,0.1010951249119059,results/tables/fig3_reference.csv,"Fig 3 reference line: uncorrected, sp=1000, missing_B"
+equality_population_max_abs_diff,2.269018306577664e-15,results/tables/equality_hcpca_vs_admixtools2.csv,"max |hcPCA all PCs (population design) - ADMIXTOOLS 2 (adjust_pseudohaploid=FALSE, poly_only=FALSE)|"
+equality_individual_max_abs_diff,2.498001805406602e-16,results/tables/equality_hcpca_vs_admixtools2.csv,"max |hcPCA all PCs (individual design) - ADMIXTOOLS 2 (adjust_pseudohaploid=FALSE, poly_only=FALSE)|"
+figS2_A_at2_allsnps_mu_0_Z_2_k,3,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 A: at2_allsnps, mu = 0: |Z| > 2: count of n=100"
+figS2_A_b_pairwise_hcPCA_9_mu_0_Z_2_k,2,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 A: b_pairwise_hcPCA_9, mu = 0: |Z| > 2: count of n=100"
+figS2_A_b_pairwise_hcPCA_all_mu_0_Z_2_k,7,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 A: b_pairwise_hcPCA_all, mu = 0: |Z| > 2: count of n=100"
+figS2_A_e_obscorr_PPCA_9_mu_0_Z_2_k,3,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 A: e_obscorr_PPCA_9, mu = 0: |Z| > 2: count of n=100"
+figS2_A_f_EM_PPCA9_PPCA_9_mu_0_Z_2_k,1,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 A: f_EM_PPCA9_PPCA_9, mu = 0: |Z| > 2: count of n=100"
+figS2_A_g_EM_PPCA9_hcPCA_9_mu_0_Z_2_k,4,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 A: g_EM_PPCA9_hcPCA_9, mu = 0: |Z| > 2: count of n=100"
+figS2_A_at2_allsnps_mu_0_05_Z_2_k,38,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 A: at2_allsnps, mu = 0.05: Z < -2: count of n=100"
+figS2_A_b_pairwise_hcPCA_9_mu_0_05_Z_2_k,44,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 A: b_pairwise_hcPCA_9, mu = 0.05: Z < -2: count of n=100"
+figS2_A_b_pairwise_hcPCA_all_mu_0_05_Z_2_k,29,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 A: b_pairwise_hcPCA_all, mu = 0.05: Z < -2: count of n=100"
+figS2_A_e_obscorr_PPCA_9_mu_0_05_Z_2_k,45,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 A: e_obscorr_PPCA_9, mu = 0.05: Z < -2: count of n=100"
+figS2_A_f_EM_PPCA9_PPCA_9_mu_0_05_Z_2_k,82,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 A: f_EM_PPCA9_PPCA_9, mu = 0.05: Z < -2: count of n=100"
+figS2_A_g_EM_PPCA9_hcPCA_9_mu_0_05_Z_2_k,84,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 A: g_EM_PPCA9_hcPCA_9, mu = 0.05: Z < -2: count of n=100"
+figS2_A_at2_allsnps_mu_0_01_Z_2_k,11,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 A: at2_allsnps, mu = 0.01: Z < -2: count of n=100"
+figS2_A_b_pairwise_hcPCA_9_mu_0_01_Z_2_k,4,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 A: b_pairwise_hcPCA_9, mu = 0.01: Z < -2: count of n=100"
+figS2_A_b_pairwise_hcPCA_all_mu_0_01_Z_2_k,3,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 A: b_pairwise_hcPCA_all, mu = 0.01: Z < -2: count of n=100"
+figS2_A_e_obscorr_PPCA_9_mu_0_01_Z_2_k,3,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 A: e_obscorr_PPCA_9, mu = 0.01: Z < -2: count of n=100"
+figS2_A_f_EM_PPCA9_PPCA_9_mu_0_01_Z_2_k,15,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 A: f_EM_PPCA9_PPCA_9, mu = 0.01: Z < -2: count of n=100"
+figS2_A_g_EM_PPCA9_hcPCA_9_mu_0_01_Z_2_k,18,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 A: g_EM_PPCA9_hcPCA_9, mu = 0.01: Z < -2: count of n=100"
+figS2_B_at2_allsnps_mu_0_Z_2_k,4,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 B: at2_allsnps, mu = 0: |Z| > 2: count of n=100"
+figS2_B_b_pairwise_hcPCA_9_mu_0_Z_2_k,5,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 B: b_pairwise_hcPCA_9, mu = 0: |Z| > 2: count of n=100"
+figS2_B_b_pairwise_hcPCA_all_mu_0_Z_2_k,6,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 B: b_pairwise_hcPCA_all, mu = 0: |Z| > 2: count of n=100"
+figS2_B_e_obscorr_PPCA_9_mu_0_Z_2_k,5,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 B: e_obscorr_PPCA_9, mu = 0: |Z| > 2: count of n=100"
+figS2_B_f_EM_PPCA9_PPCA_9_mu_0_Z_2_k,6,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 B: f_EM_PPCA9_PPCA_9, mu = 0: |Z| > 2: count of n=100"
+figS2_B_g_EM_PPCA9_hcPCA_9_mu_0_Z_2_k,6,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 B: g_EM_PPCA9_hcPCA_9, mu = 0: |Z| > 2: count of n=100"
+figS2_B_at2_allsnps_mu_0_05_Z_2_k,37,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 B: at2_allsnps, mu = 0.05: Z < -2: count of n=100"
+figS2_B_b_pairwise_hcPCA_9_mu_0_05_Z_2_k,41,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 B: b_pairwise_hcPCA_9, mu = 0.05: Z < -2: count of n=100"
+figS2_B_b_pairwise_hcPCA_all_mu_0_05_Z_2_k,23,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 B: b_pairwise_hcPCA_all, mu = 0.05: Z < -2: count of n=100"
+figS2_B_e_obscorr_PPCA_9_mu_0_05_Z_2_k,40,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 B: e_obscorr_PPCA_9, mu = 0.05: Z < -2: count of n=100"
+figS2_B_f_EM_PPCA9_PPCA_9_mu_0_05_Z_2_k,74,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 B: f_EM_PPCA9_PPCA_9, mu = 0.05: Z < -2: count of n=100"
+figS2_B_g_EM_PPCA9_hcPCA_9_mu_0_05_Z_2_k,74,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 B: g_EM_PPCA9_hcPCA_9, mu = 0.05: Z < -2: count of n=100"
+figS2_B_at2_allsnps_mu_0_01_Z_2_k,3,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 B: at2_allsnps, mu = 0.01: Z < -2: count of n=100"
+figS2_B_b_pairwise_hcPCA_9_mu_0_01_Z_2_k,5,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 B: b_pairwise_hcPCA_9, mu = 0.01: Z < -2: count of n=100"
+figS2_B_b_pairwise_hcPCA_all_mu_0_01_Z_2_k,4,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 B: b_pairwise_hcPCA_all, mu = 0.01: Z < -2: count of n=100"
+figS2_B_e_obscorr_PPCA_9_mu_0_01_Z_2_k,4,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 B: e_obscorr_PPCA_9, mu = 0.01: Z < -2: count of n=100"
+figS2_B_f_EM_PPCA9_PPCA_9_mu_0_01_Z_2_k,13,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 B: f_EM_PPCA9_PPCA_9, mu = 0.01: Z < -2: count of n=100"
+figS2_B_g_EM_PPCA9_hcPCA_9_mu_0_01_Z_2_k,16,results/tables/figS2_f4_tests_panelBC_rates.csv,"Fig S2 B: g_EM_PPCA9_hcPCA_9, mu = 0.01: Z < -2: count of n=100"
+figS2_A_b_pairwise_hcPCA_9_mean_diff_e4,0.1405494031283,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 A: b_pairwise_hcPCA_9: mean_diff_e4
+figS2_A_b_pairwise_hcPCA_9_se_mean_diff_e4,0.126038360678068,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 A: b_pairwise_hcPCA_9: se_mean_diff_e4
+figS2_A_b_pairwise_hcPCA_9_sd_diff_e4,2.18304844397105,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 A: b_pairwise_hcPCA_9: sd_diff_e4
+figS2_A_b_pairwise_hcPCA_9_median_se_e4,2.71580620117,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 A: b_pairwise_hcPCA_9: median_se_e4
+figS2_A_b_pairwise_hcPCA_all_mean_diff_e4,0.276668149905765,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 A: b_pairwise_hcPCA_all: mean_diff_e4
+figS2_A_b_pairwise_hcPCA_all_se_mean_diff_e4,0.246453003164878,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 A: b_pairwise_hcPCA_all: se_mean_diff_e4
+figS2_A_b_pairwise_hcPCA_all_sd_diff_e4,4.26869123159502,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 A: b_pairwise_hcPCA_all: sd_diff_e4
+figS2_A_b_pairwise_hcPCA_all_median_se_e4,4.294879974017,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 A: b_pairwise_hcPCA_all: median_se_e4
+figS2_A_g_EM_PPCA9_hcPCA_9_mean_diff_e4,0.124286460598037,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 A: g_EM_PPCA9_hcPCA_9: mean_diff_e4
+figS2_A_g_EM_PPCA9_hcPCA_9_se_mean_diff_e4,0.0552183957012798,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 A: g_EM_PPCA9_hcPCA_9: se_mean_diff_e4
+figS2_A_g_EM_PPCA9_hcPCA_9_sd_diff_e4,0.956410668670594,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 A: g_EM_PPCA9_hcPCA_9: sd_diff_e4
+figS2_A_g_EM_PPCA9_hcPCA_9_median_se_e4,1.172274721196,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 A: g_EM_PPCA9_hcPCA_9: median_se_e4
+figS2_A_e_obscorr_PPCA_9_mean_diff_e4,0.255609299394684,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 A: e_obscorr_PPCA_9: mean_diff_e4
+figS2_A_e_obscorr_PPCA_9_se_mean_diff_e4,0.124019847261704,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 A: e_obscorr_PPCA_9: se_mean_diff_e4
+figS2_A_e_obscorr_PPCA_9_sd_diff_e4,2.14808676604203,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 A: e_obscorr_PPCA_9: sd_diff_e4
+figS2_A_e_obscorr_PPCA_9_median_se_e4,2.670296876428,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 A: e_obscorr_PPCA_9: median_se_e4
+figS2_A_f_EM_PPCA9_PPCA_9_mean_diff_e4,0.263149562898623,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 A: f_EM_PPCA9_PPCA_9: mean_diff_e4
+figS2_A_f_EM_PPCA9_PPCA_9_se_mean_diff_e4,0.0523397930144922,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 A: f_EM_PPCA9_PPCA_9: se_mean_diff_e4
+figS2_A_f_EM_PPCA9_PPCA_9_sd_diff_e4,0.906551807587391,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 A: f_EM_PPCA9_PPCA_9: sd_diff_e4
+figS2_A_f_EM_PPCA9_PPCA_9_median_se_e4,1.18047928276,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 A: f_EM_PPCA9_PPCA_9: median_se_e4
+figS2_A_at2_allsnps_mean_diff_e4,-0.0694040601948717,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 A: at2_allsnps: mean_diff_e4
+figS2_A_at2_allsnps_se_mean_diff_e4,0.130051394530392,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 A: at2_allsnps: se_mean_diff_e4
+figS2_A_at2_allsnps_sd_diff_e4,2.25255622921825,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 A: at2_allsnps: sd_diff_e4
+figS2_A_at2_allsnps_median_se_e4,2.1696744386905,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 A: at2_allsnps: median_se_e4
+figS2_B_b_pairwise_hcPCA_9_mean_diff_e4,0.494895891235084,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 B: b_pairwise_hcPCA_9: mean_diff_e4
+figS2_B_b_pairwise_hcPCA_9_se_mean_diff_e4,0.204894979852346,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 B: b_pairwise_hcPCA_9: se_mean_diff_e4
+figS2_B_b_pairwise_hcPCA_9_sd_diff_e4,3.54888515320064,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 B: b_pairwise_hcPCA_9: sd_diff_e4
+figS2_B_b_pairwise_hcPCA_9_median_se_e4,3.361775998588,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 B: b_pairwise_hcPCA_9: median_se_e4
+figS2_B_b_pairwise_hcPCA_all_mean_diff_e4,0.992125677450174,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 B: b_pairwise_hcPCA_all: mean_diff_e4
+figS2_B_b_pairwise_hcPCA_all_se_mean_diff_e4,0.351825930215091,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 B: b_pairwise_hcPCA_all: se_mean_diff_e4
+figS2_B_b_pairwise_hcPCA_all_sd_diff_e4,6.0938038655272,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 B: b_pairwise_hcPCA_all: sd_diff_e4
+figS2_B_b_pairwise_hcPCA_all_median_se_e4,4.740706033096,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 B: b_pairwise_hcPCA_all: median_se_e4
+figS2_B_g_EM_PPCA9_hcPCA_9_mean_diff_e4,0.160259760092443,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 B: g_EM_PPCA9_hcPCA_9: mean_diff_e4
+figS2_B_g_EM_PPCA9_hcPCA_9_se_mean_diff_e4,0.0752918748581179,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 B: g_EM_PPCA9_hcPCA_9: se_mean_diff_e4
+figS2_B_g_EM_PPCA9_hcPCA_9_sd_diff_e4,1.30409352651378,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 B: g_EM_PPCA9_hcPCA_9: sd_diff_e4
+figS2_B_g_EM_PPCA9_hcPCA_9_median_se_e4,1.5199508646245,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 B: g_EM_PPCA9_hcPCA_9: median_se_e4
+figS2_B_e_obscorr_PPCA_9_mean_diff_e4,0.586333197709066,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 B: e_obscorr_PPCA_9: mean_diff_e4
+figS2_B_e_obscorr_PPCA_9_se_mean_diff_e4,0.199079579957753,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 B: e_obscorr_PPCA_9: se_mean_diff_e4
+figS2_B_e_obscorr_PPCA_9_sd_diff_e4,3.44815947236299,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 B: e_obscorr_PPCA_9: sd_diff_e4
+figS2_B_e_obscorr_PPCA_9_median_se_e4,3.2890372704315,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 B: e_obscorr_PPCA_9: median_se_e4
+figS2_B_f_EM_PPCA9_PPCA_9_mean_diff_e4,0.298071996416418,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 B: f_EM_PPCA9_PPCA_9: mean_diff_e4
+figS2_B_f_EM_PPCA9_PPCA_9_se_mean_diff_e4,0.0717633093291793,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 B: f_EM_PPCA9_PPCA_9: se_mean_diff_e4
+figS2_B_f_EM_PPCA9_PPCA_9_sd_diff_e4,1.2429769787742,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 B: f_EM_PPCA9_PPCA_9: sd_diff_e4
+figS2_B_f_EM_PPCA9_PPCA_9_median_se_e4,1.4847470503505,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 B: f_EM_PPCA9_PPCA_9: median_se_e4
+figS2_B_at2_allsnps_mean_diff_e4,0.166849560988077,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 B: at2_allsnps: mean_diff_e4
+figS2_B_at2_allsnps_se_mean_diff_e4,0.170031862690391,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 B: at2_allsnps: se_mean_diff_e4
+figS2_B_at2_allsnps_sd_diff_e4,2.94503825085332,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 B: at2_allsnps: sd_diff_e4
+figS2_B_at2_allsnps_median_se_e4,2.1454338257015,results/tables/figS2_f4_tests_summary_by_method.csv,Fig S2 B: at2_allsnps: median_se_e4
+figS2_A_ppca_iterations_median,30.0,results/tables/missing_f4_A_all_methods.csv,Fig S2 A: median number of ppca iterations
+figS2_B_ppca_iterations_median,30.0,results/tables/missing_f4_B_all_methods.csv,Fig S2 B: median number of ppca iterations
+graphs_B_f2_nrmse_depth100_ADMIXTOOLS_2_median,0.1468855912488174,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f2_nrmse, root age 100, ADMIXTOOLS 2"
+graphs_B_f2_nrmse_depth100_PPCA_median,0.183527140101405,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f2_nrmse, root age 100, PPCA"
+graphs_B_f2_nrmse_depth100_classical_PCA_median,0.8800943730227221,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f2_nrmse, root age 100, classical PCA"
+graphs_B_f2_nrmse_depth100_hcPCA_median,0.1969868589871273,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f2_nrmse, root age 100, hcPCA"
+graphs_B_f2_nrmse_depth300_ADMIXTOOLS_2_median,0.0719028762389012,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f2_nrmse, root age 300, ADMIXTOOLS 2"
+graphs_B_f2_nrmse_depth300_PPCA_median,0.074402397309546,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f2_nrmse, root age 300, PPCA"
+graphs_B_f2_nrmse_depth300_classical_PCA_median,0.4323542538001933,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f2_nrmse, root age 300, classical PCA"
+graphs_B_f2_nrmse_depth300_hcPCA_median,0.0776199113127975,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f2_nrmse, root age 300, hcPCA"
+graphs_B_f2_nrmse_depth1000_ADMIXTOOLS_2_median,0.0437134077128543,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f2_nrmse, root age 1000, ADMIXTOOLS 2"
+graphs_B_f2_nrmse_depth1000_PPCA_median,0.0448192543119798,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f2_nrmse, root age 1000, PPCA"
+graphs_B_f2_nrmse_depth1000_classical_PCA_median,0.1565915596302325,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f2_nrmse, root age 1000, classical PCA"
+graphs_B_f2_nrmse_depth1000_hcPCA_median,0.0436006608624072,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f2_nrmse, root age 1000, hcPCA"
+graphs_B_f3_nrmse_depth100_ADMIXTOOLS_2_median,0.1141584238585058,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f3_nrmse, root age 100, ADMIXTOOLS 2"
+graphs_B_f3_nrmse_depth100_PPCA_median,0.1390161777433434,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f3_nrmse, root age 100, PPCA"
+graphs_B_f3_nrmse_depth100_classical_PCA_median,0.5115551263126283,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f3_nrmse, root age 100, classical PCA"
+graphs_B_f3_nrmse_depth100_hcPCA_median,0.1454943091276126,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f3_nrmse, root age 100, hcPCA"
+graphs_B_f3_nrmse_depth300_ADMIXTOOLS_2_median,0.0559168079101531,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f3_nrmse, root age 300, ADMIXTOOLS 2"
+graphs_B_f3_nrmse_depth300_PPCA_median,0.0579363851088506,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f3_nrmse, root age 300, PPCA"
+graphs_B_f3_nrmse_depth300_classical_PCA_median,0.2258964287614908,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f3_nrmse, root age 300, classical PCA"
+graphs_B_f3_nrmse_depth300_hcPCA_median,0.0599865958898087,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f3_nrmse, root age 300, hcPCA"
+graphs_B_f3_nrmse_depth1000_ADMIXTOOLS_2_median,0.0334602186990575,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f3_nrmse, root age 1000, ADMIXTOOLS 2"
+graphs_B_f3_nrmse_depth1000_PPCA_median,0.0340460417147485,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f3_nrmse, root age 1000, PPCA"
+graphs_B_f3_nrmse_depth1000_classical_PCA_median,0.0822324340083321,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f3_nrmse, root age 1000, classical PCA"
+graphs_B_f3_nrmse_depth1000_hcPCA_median,0.0335648476900247,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f3_nrmse, root age 1000, hcPCA"
+graphs_B_f4_nrmse_depth100_ADMIXTOOLS_2_median,0.0841678096144993,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f4_nrmse, root age 100, ADMIXTOOLS 2"
+graphs_B_f4_nrmse_depth100_PPCA_median,0.1054007242263135,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f4_nrmse, root age 100, PPCA"
+graphs_B_f4_nrmse_depth100_classical_PCA_median,0.2532454052295767,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f4_nrmse, root age 100, classical PCA"
+graphs_B_f4_nrmse_depth100_hcPCA_median,0.1069454995335031,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f4_nrmse, root age 100, hcPCA"
+graphs_B_f4_nrmse_depth300_ADMIXTOOLS_2_median,0.0429856285260063,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f4_nrmse, root age 300, ADMIXTOOLS 2"
+graphs_B_f4_nrmse_depth300_PPCA_median,0.0450076004670212,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f4_nrmse, root age 300, PPCA"
+graphs_B_f4_nrmse_depth300_classical_PCA_median,0.0508242762953213,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f4_nrmse, root age 300, classical PCA"
+graphs_B_f4_nrmse_depth300_hcPCA_median,0.0459277039836833,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f4_nrmse, root age 300, hcPCA"
+graphs_B_f4_nrmse_depth1000_ADMIXTOOLS_2_median,0.0250286088093501,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f4_nrmse, root age 1000, ADMIXTOOLS 2"
+graphs_B_f4_nrmse_depth1000_PPCA_median,0.0255200758025623,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f4_nrmse, root age 1000, PPCA"
+graphs_B_f4_nrmse_depth1000_classical_PCA_median,0.025662727942444,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f4_nrmse, root age 1000, classical PCA"
+graphs_B_f4_nrmse_depth1000_hcPCA_median,0.0255942288609071,results/tables/fig4_data_B_pooled.csv,"median NRMSE of f4_nrmse, root age 1000, hcPCA"
+graphs_qedge_100_median,6.0,results/tables/graphs_qedge.csv,"median hcPCA noise edge, root age 100"
+graphs_qedge_300_median,6.0,results/tables/graphs_qedge.csv,"median hcPCA noise edge, root age 300"
+graphs_qedge_1000_median,6.0,results/tables/graphs_qedge.csv,"median hcPCA noise edge, root age 1000"
+graphs_qedge_all_median,6.0,results/tables/graphs_qedge.csv,"median hcPCA noise edge, root age all"
+aadr_modern_r_hcind_2,0.8414132219877637,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,"modern panel: Pearson r of hcind_2 with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_modern_meanratio_hcind_2,0.47704529864052697,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,modern panel: mean hcind_2 / mean ADMIXTOOLS 2 F2
+aadr_modern_r_hcgind_2,0.8402545092428945,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,"modern panel: Pearson r of hcgind_2 with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_modern_meanratio_hcgind_2,0.47633900625220355,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,modern panel: mean hcgind_2 / mean ADMIXTOOLS 2 F2
+aadr_modern_r_ppind_2,0.8401271471088251,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,"modern panel: Pearson r of ppind_2 with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_modern_meanratio_ppind_2,0.47439575311956217,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,modern panel: mean ppind_2 / mean ADMIXTOOLS 2 F2
+aadr_modern_r_hcind_10,0.9436714328229416,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,"modern panel: Pearson r of hcind_10 with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_modern_meanratio_hcind_10,0.6881388379325671,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,modern panel: mean hcind_10 / mean ADMIXTOOLS 2 F2
+aadr_modern_r_hcgind_10,0.9400310927082233,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,"modern panel: Pearson r of hcgind_10 with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_modern_meanratio_hcgind_10,0.6845752986120145,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,modern panel: mean hcgind_10 / mean ADMIXTOOLS 2 F2
+aadr_modern_r_ppind_10,0.941350106061136,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,"modern panel: Pearson r of ppind_10 with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_modern_meanratio_ppind_10,0.6768350734300081,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,modern panel: mean ppind_10 / mean ADMIXTOOLS 2 F2
+aadr_modern_r_hcind_30,0.97554133242569,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,"modern panel: Pearson r of hcind_30 with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_modern_meanratio_hcind_30,0.7889547419633609,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,modern panel: mean hcind_30 / mean ADMIXTOOLS 2 F2
+aadr_modern_r_hcgind_30,0.9739950924473407,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,"modern panel: Pearson r of hcgind_30 with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_modern_meanratio_hcgind_30,0.7810266247359672,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,modern panel: mean hcgind_30 / mean ADMIXTOOLS 2 F2
+aadr_modern_r_ppind_30,0.9728938429007005,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,"modern panel: Pearson r of ppind_30 with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_modern_meanratio_ppind_30,0.7755546900188627,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,modern panel: mean ppind_30 / mean ADMIXTOOLS 2 F2
+aadr_modern_r_hcgind_all,0.9960677331221979,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,"modern panel: Pearson r of hcgind_all with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_modern_meanratio_hcgind_all,0.9607894614415007,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,modern panel: mean hcgind_all / mean ADMIXTOOLS 2 F2
+aadr_modern_r_hcind_all,0.9960677331221979,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,"modern panel: Pearson r of hcind_all with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_modern_meanratio_hcind_all,0.9607894614415006,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,modern panel: mean hcind_all / mean ADMIXTOOLS 2 F2
+aadr_modern_r_ppind_all,0.9960677331221981,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,"modern panel: Pearson r of ppind_all with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_modern_meanratio_ppind_all,0.9607894614415005,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,modern panel: mean ppind_all / mean ADMIXTOOLS 2 F2
+aadr_modern_r_smartpca_2,0.8674797410008321,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,"modern panel: Pearson r of smartpca_2 with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_modern_meanratio_smartpca_2,0.4811779126387025,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,modern panel: mean smartpca_2 / mean ADMIXTOOLS 2 F2
+aadr_modern_r_smartpca_10,0.8502530901219552,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,"modern panel: Pearson r of smartpca_10 with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_modern_meanratio_smartpca_10,0.6700587278826807,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,modern panel: mean smartpca_10 / mean ADMIXTOOLS 2 F2
+aadr_modern_n_pairs,1830,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,modern panel: population pairs
+aadr_modern_qedge_ind,11,../res/pipeline_work/aadr/figdata/modern_f2_v66.csv,modern panel: individual hcPCA noise edge
+aadr_world_r_hcind_2,0.759159431046533,../res/pipeline_work/aadr/figdata/world_f2_v66.csv,"world panel: Pearson r of hcind_2 with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_world_meanratio_hcind_2,0.533583619657648,../res/pipeline_work/aadr/figdata/world_f2_v66.csv,world panel: mean hcind_2 / mean ADMIXTOOLS 2 F2
+aadr_world_r_hcgind_2,0.7591981575162289,../res/pipeline_work/aadr/figdata/world_f2_v66.csv,"world panel: Pearson r of hcgind_2 with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_world_meanratio_hcgind_2,0.53357347496216,../res/pipeline_work/aadr/figdata/world_f2_v66.csv,world panel: mean hcgind_2 / mean ADMIXTOOLS 2 F2
+aadr_world_r_ppind_2,0.7588111216079421,../res/pipeline_work/aadr/figdata/world_f2_v66.csv,"world panel: Pearson r of ppind_2 with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_world_meanratio_ppind_2,0.5331899401436894,../res/pipeline_work/aadr/figdata/world_f2_v66.csv,world panel: mean ppind_2 / mean ADMIXTOOLS 2 F2
+aadr_world_r_hcind_10,0.9819497493591165,../res/pipeline_work/aadr/figdata/world_f2_v66.csv,"world panel: Pearson r of hcind_10 with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_world_meanratio_hcind_10,0.8653526360442511,../res/pipeline_work/aadr/figdata/world_f2_v66.csv,world panel: mean hcind_10 / mean ADMIXTOOLS 2 F2
+aadr_world_r_hcgind_10,0.9817684841582383,../res/pipeline_work/aadr/figdata/world_f2_v66.csv,"world panel: Pearson r of hcgind_10 with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_world_meanratio_hcgind_10,0.8658614729845616,../res/pipeline_work/aadr/figdata/world_f2_v66.csv,world panel: mean hcgind_10 / mean ADMIXTOOLS 2 F2
+aadr_world_r_ppind_10,0.9774201426674022,../res/pipeline_work/aadr/figdata/world_f2_v66.csv,"world panel: Pearson r of ppind_10 with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_world_meanratio_ppind_10,0.8456930757423545,../res/pipeline_work/aadr/figdata/world_f2_v66.csv,world panel: mean ppind_10 / mean ADMIXTOOLS 2 F2
+aadr_world_r_hcgind_all,0.9999814957692412,../res/pipeline_work/aadr/figdata/world_f2_v66.csv,"world panel: Pearson r of hcgind_all with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_world_meanratio_hcgind_all,0.9992153799616076,../res/pipeline_work/aadr/figdata/world_f2_v66.csv,world panel: mean hcgind_all / mean ADMIXTOOLS 2 F2
+aadr_world_r_hcind_all,0.9999814957692414,../res/pipeline_work/aadr/figdata/world_f2_v66.csv,"world panel: Pearson r of hcind_all with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_world_meanratio_hcind_all,0.9992153799616066,../res/pipeline_work/aadr/figdata/world_f2_v66.csv,world panel: mean hcind_all / mean ADMIXTOOLS 2 F2
+aadr_world_r_ppind_all,0.9999814957692414,../res/pipeline_work/aadr/figdata/world_f2_v66.csv,"world panel: Pearson r of ppind_all with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_world_meanratio_ppind_all,0.9992153799616073,../res/pipeline_work/aadr/figdata/world_f2_v66.csv,world panel: mean ppind_all / mean ADMIXTOOLS 2 F2
+aadr_world_r_smartpca_2,0.7846685504168035,../res/pipeline_work/aadr/figdata/world_f2_v66.csv,"world panel: Pearson r of smartpca_2 with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_world_meanratio_smartpca_2,0.5067663770213693,../res/pipeline_work/aadr/figdata/world_f2_v66.csv,world panel: mean smartpca_2 / mean ADMIXTOOLS 2 F2
+aadr_world_r_smartpca_10,0.773640581681429,../res/pipeline_work/aadr/figdata/world_f2_v66.csv,"world panel: Pearson r of smartpca_10 with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_world_meanratio_smartpca_10,0.8884081596925276,../res/pipeline_work/aadr/figdata/world_f2_v66.csv,world panel: mean smartpca_10 / mean ADMIXTOOLS 2 F2
+aadr_world_n_pairs,528,../res/pipeline_work/aadr/figdata/world_f2_v66.csv,world panel: population pairs
+aadr_world_qedge_ind,23,../res/pipeline_work/aadr/figdata/world_f2_v66.csv,world panel: individual hcPCA noise edge
+aadr_ancient_r_hcind_2,0.8918112200705841,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,"ancient panel: Pearson r of hcind_2 with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_ancient_meanratio_hcind_2,0.5085559412062401,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,ancient panel: mean hcind_2 / mean ADMIXTOOLS 2 F2
+aadr_ancient_r_hcind_2_presentday,0.7694304159425278,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,"ancient panel: r of hcind_2, present-day pairs only"
+aadr_ancient_r_hcgind_2,0.8856432853115656,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,"ancient panel: Pearson r of hcgind_2 with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_ancient_meanratio_hcgind_2,0.4763094314429688,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,ancient panel: mean hcgind_2 / mean ADMIXTOOLS 2 F2
+aadr_ancient_r_hcgind_2_presentday,0.7716750126682423,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,"ancient panel: r of hcgind_2, present-day pairs only"
+aadr_ancient_r_ppind_2,0.888714126740492,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,"ancient panel: Pearson r of ppind_2 with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_ancient_meanratio_ppind_2,0.48159546103029555,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,ancient panel: mean ppind_2 / mean ADMIXTOOLS 2 F2
+aadr_ancient_r_ppind_2_presentday,0.7708263379757846,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,"ancient panel: r of ppind_2, present-day pairs only"
+aadr_ancient_r_hcind_10,0.9484570283584052,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,"ancient panel: Pearson r of hcind_10 with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_ancient_meanratio_hcind_10,0.8180302864680629,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,ancient panel: mean hcind_10 / mean ADMIXTOOLS 2 F2
+aadr_ancient_r_hcind_10_presentday,0.829558784956474,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,"ancient panel: r of hcind_10, present-day pairs only"
+aadr_ancient_r_hcgind_10,0.9599239802803016,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,"ancient panel: Pearson r of hcgind_10 with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_ancient_meanratio_hcgind_10,0.6834106440141519,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,ancient panel: mean hcgind_10 / mean ADMIXTOOLS 2 F2
+aadr_ancient_r_hcgind_10_presentday,0.9072949305319833,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,"ancient panel: r of hcgind_10, present-day pairs only"
+aadr_ancient_r_ppind_10,0.9614729437964747,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,"ancient panel: Pearson r of ppind_10 with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_ancient_meanratio_ppind_10,0.7023423283928765,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,ancient panel: mean ppind_10 / mean ADMIXTOOLS 2 F2
+aadr_ancient_r_ppind_10_presentday,0.8497279388639051,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,"ancient panel: r of ppind_10, present-day pairs only"
+aadr_ancient_r_hcgind_all,0.9884486974187489,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,"ancient panel: Pearson r of hcgind_all with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_ancient_meanratio_hcgind_all,0.9430013751098827,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,ancient panel: mean hcgind_all / mean ADMIXTOOLS 2 F2
+aadr_ancient_r_hcgind_all_presentday,0.996052360380828,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,"ancient panel: r of hcgind_all, present-day pairs only"
+aadr_ancient_r_hcind_all,0.9884486974187489,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,"ancient panel: Pearson r of hcind_all with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_ancient_meanratio_hcind_all,0.9430013751098844,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,ancient panel: mean hcind_all / mean ADMIXTOOLS 2 F2
+aadr_ancient_r_hcind_all_presentday,0.9960523603808278,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,"ancient panel: r of hcind_all, present-day pairs only"
+aadr_ancient_r_ppind_all,0.9884486974187491,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,"ancient panel: Pearson r of ppind_all with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_ancient_meanratio_ppind_all,0.9430013751098836,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,ancient panel: mean ppind_all / mean ADMIXTOOLS 2 F2
+aadr_ancient_r_ppind_all_presentday,0.996052360380828,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,"ancient panel: r of ppind_all, present-day pairs only"
+aadr_ancient_r_smartpca_2,0.6200504761139903,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,"ancient panel: Pearson r of smartpca_2 with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_ancient_meanratio_smartpca_2,0.25933627790510416,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,ancient panel: mean smartpca_2 / mean ADMIXTOOLS 2 F2
+aadr_ancient_r_smartpca_2_presentday,0.8674832345074133,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,"ancient panel: r of smartpca_2, present-day pairs only"
+aadr_ancient_r_smartpca_10,0.5637486856719918,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,"ancient panel: Pearson r of smartpca_10 with ADMIXTOOLS 2 F2 (pairwise complete), all pairs"
+aadr_ancient_meanratio_smartpca_10,0.3357762956773473,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,ancient panel: mean smartpca_10 / mean ADMIXTOOLS 2 F2
+aadr_ancient_r_smartpca_10_presentday,0.8502540408966497,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,"ancient panel: r of smartpca_10, present-day pairs only"
+aadr_ancient_n_pairs,6441,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,ancient panel: population pairs
+aadr_ancient_qedge_ind,804,../res/pipeline_work/aadr/figdata/anc_f2_v66.csv,ancient panel: individual hcPCA noise edge
+aadr_we_v66_M,1133,../res/pipeline_work/aadr/figdata/v66_fst_variance_summary.csv,we_v66: M
+aadr_we_v66_sigma2_q10,0.0657501586821557,../res/pipeline_work/aadr/figdata/v66_fst_variance_summary.csv,we_v66: sigma2_q10
+aadr_we_v66_hc_between,2.5182088302434025,../res/pipeline_work/aadr/figdata/v66_fst_variance_summary.csv,we_v66: hc_between
+aadr_we_v66_pp_between,1.350061919857876,../res/pipeline_work/aadr/figdata/v66_fst_variance_summary.csv,we_v66: pp_between
+aadr_world_v66_M,616,../res/pipeline_work/aadr/figdata/v66_fst_variance_summary.csv,world_v66: M
+aadr_world_v66_sigma2_q10,0.0594164697184213,../res/pipeline_work/aadr/figdata/v66_fst_variance_summary.csv,world_v66: sigma2_q10
+aadr_world_v66_hc_between,10.513430883957824,../res/pipeline_work/aadr/figdata/v66_fst_variance_summary.csv,world_v66: hc_between
+aadr_world_v66_pp_between,9.26057264413445,../res/pipeline_work/aadr/figdata/v66_fst_variance_summary.csv,world_v66: pp_between
+aadr_ancx_v66_M,1928,../res/pipeline_work/aadr/figdata/v66_fst_variance_summary.csv,ancx_v66: M
+aadr_ancx_v66_sigma2_q10,0.0874370545291094,../res/pipeline_work/aadr/figdata/v66_fst_variance_summary.csv,ancx_v66: sigma2_q10
+aadr_ancx_v66_hc_between,5.338601199997878,../res/pipeline_work/aadr/figdata/v66_fst_variance_summary.csv,ancx_v66: hc_between
+aadr_ancx_v66_pp_between,3.960566846720311,../res/pipeline_work/aadr/figdata/v66_fst_variance_summary.csv,ancx_v66: pp_between
+aadr_we_v66_hcPCA_pairwise_mean_f2,0.0044491322089106,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"we_v66, hcPCA (pairwise): mean_f2 (PC values in % of observed variance / % of full structure)"
+aadr_we_v66_hcPCA_pairwise_PC1,0.7984307631126388,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"we_v66, hcPCA (pairwise): PC1 (PC values in % of observed variance / % of full structure)"
+aadr_we_v66_hcPCA_pairwise_PC2,0.3269471804509694,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"we_v66, hcPCA (pairwise): PC2 (PC values in % of observed variance / % of full structure)"
+aadr_we_v66_hcPCA_pairwise_PC1_struct,24.02729353606112,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"we_v66, hcPCA (pairwise): PC1_struct (PC values in % of observed variance / % of full structure)"
+aadr_we_v66_hcPCA_pairwise_PC2_struct,9.838869240030457,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"we_v66, hcPCA (pairwise): PC2_struct (PC values in % of observed variance / % of full structure)"
+aadr_we_v66_PPCA_mean_f2,0.0023852684096428,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"we_v66, PPCA: mean_f2 (PC values in % of observed variance / % of full structure)"
+aadr_we_v66_PPCA_PC1,0.79483386680094,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"we_v66, PPCA: PC1 (PC values in % of observed variance / % of full structure)"
+aadr_we_v66_PPCA_PC2,0.3241370114713246,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"we_v66, PPCA: PC2 (PC values in % of observed variance / % of full structure)"
+aadr_we_v66_PPCA_PC1_struct,44.61511438089248,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"we_v66, PPCA: PC1_struct (PC values in % of observed variance / % of full structure)"
+aadr_we_v66_PPCA_PC2_struct,18.19425473159356,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"we_v66, PPCA: PC2_struct (PC values in % of observed variance / % of full structure)"
+aadr_world_v66_hcPCA_pairwise_mean_f2,0.0341900191348221,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"world_v66, hcPCA (pairwise): mean_f2 (PC values in % of observed variance / % of full structure)"
+aadr_world_v66_hcPCA_pairwise_PC1,9.683481238853338,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"world_v66, hcPCA (pairwise): PC1 (PC values in % of observed variance / % of full structure)"
+aadr_world_v66_hcPCA_pairwise_PC2,4.219207864988573,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"world_v66, hcPCA (pairwise): PC2 (PC values in % of observed variance / % of full structure)"
+aadr_world_v66_hcPCA_pairwise_PC1_struct,42.18368993858949,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"world_v66, hcPCA (pairwise): PC1_struct (PC values in % of observed variance / % of full structure)"
+aadr_world_v66_hcPCA_pairwise_PC2_struct,18.379935063953475,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"world_v66, hcPCA (pairwise): PC2_struct (PC values in % of observed variance / % of full structure)"
+aadr_world_v66_PPCA_mean_f2,0.0301156833955591,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"world_v66, PPCA: mean_f2 (PC values in % of observed variance / % of full structure)"
+aadr_world_v66_PPCA_PC1,9.692807872757864,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"world_v66, PPCA: PC1 (PC values in % of observed variance / % of full structure)"
+aadr_world_v66_PPCA_PC2,4.218923336556292,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"world_v66, PPCA: PC2 (PC values in % of observed variance / % of full structure)"
+aadr_world_v66_PPCA_PC1_struct,47.93682611854567,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"world_v66, PPCA: PC1_struct (PC values in % of observed variance / % of full structure)"
+aadr_world_v66_PPCA_PC2_struct,20.8651401169711,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"world_v66, PPCA: PC2_struct (PC values in % of observed variance / % of full structure)"
+aadr_ancx_v66_PPCA_all_individuals_mean_f2,0.0041106038886562,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"ancx_v66, PPCA (all individuals): mean_f2 (PC values in % of observed variance / % of full structure)"
+aadr_ancx_v66_PPCA_all_individuals_PC1,0.8451493086152259,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"ancx_v66, PPCA (all individuals): PC1 (PC values in % of observed variance / % of full structure)"
+aadr_ancx_v66_PPCA_all_individuals_PC2,0.5779412564928608,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"ancx_v66, PPCA (all individuals): PC2 (PC values in % of observed variance / % of full structure)"
+aadr_ancx_v66_PPCA_all_individuals_PC1_struct,36.79998819089907,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"ancx_v66, PPCA (all individuals): PC1_struct (PC values in % of observed variance / % of full structure)"
+aadr_ancx_v66_PPCA_all_individuals_PC2_struct,25.165058052071963,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"ancx_v66, PPCA (all individuals): PC2_struct (PC values in % of observed variance / % of full structure)"
+aadr_ancx_v66_hcPCA_group_heterozygosity_mean_f2,0.0055408419304596,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"ancx_v66, hcPCA (group heterozygosity): mean_f2 (PC values in % of observed variance / % of full structure)"
+aadr_ancx_v66_hcPCA_group_heterozygosity_PC1,0.8325250252020432,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"ancx_v66, hcPCA (group heterozygosity): PC1 (PC values in % of observed variance / % of full structure)"
+aadr_ancx_v66_hcPCA_group_heterozygosity_PC2,0.5778989858648701,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"ancx_v66, hcPCA (group heterozygosity): PC2 (PC values in % of observed variance / % of full structure)"
+aadr_ancx_v66_hcPCA_group_heterozygosity_PC1_struct,26.89313325495062,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"ancx_v66, hcPCA (group heterozygosity): PC1_struct (PC values in % of observed variance / % of full structure)"
+aadr_ancx_v66_hcPCA_group_heterozygosity_PC2_struct,18.66792464405865,../res/pipeline_work/aadr/figdata/v66_fst_pc_units.csv,"ancx_v66, hcPCA (group heterozygosity): PC2_struct (PC values in % of observed variance / % of full structure)"
+aadr_ancx_f3mds_r_dim1_hcpca_pc1,0.9990812105657187,results/tables/aadr_ancx_f3_mds.csv,"ancient panel: r of MDS dimension 1 (1 - outgroup f3, individuals) with hcPCA PC1 (Supplementary Fig. S8)"
+aadr_ancx_f3mds_r_dim2_hcpca_pc2,0.9966716162094288,results/tables/aadr_ancx_f3_mds.csv,ancient panel: r of MDS dimension 2 with hcPCA PC2
+aadr_ancx_f3mds_pct_dim1,0.2107424226521208,results/tables/aadr_ancx_f3_mds.csv,"ancient panel: % of positive MDS eigenvalues, dimension 1"
