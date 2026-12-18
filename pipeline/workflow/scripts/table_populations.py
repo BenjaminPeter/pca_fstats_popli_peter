@@ -2,6 +2,7 @@
 """Supplementary Table S1: all groups of the three Human Origins panels (AADR v66.p1).
 Present-day groups (West Eurasian and worldwide panels; the West Eurasian groups are also the present-day part of the
 ancient panel) are sorted by name, ancient groups by median date. Country is the most common AADR political entity.
+Group names may break after underscores (fixed-width column in the supplement).
 usage: table_populations.py PANELS_DIR HO.anno OUT.csv OUT.tex   (rows of the longtable body; caption and header stay in the .tex)"""
 import sys, os, pandas as pd
 pdir, anno, out_csv, out_tex = sys.argv[1:5]
@@ -23,5 +24,5 @@ with open(out_tex, "w") as fh:
     for sec, d in g.groupby("section", sort=False):
         fh.write(f"\\midrule\n\\multicolumn{{7}}{{l}}{{\\textit{{{sec}}} ({len(d)} groups)}} \\\\\n")
         for r in d.itertuples():
-            fh.write(f"{esc(r.pop)} & {esc(r.country)} & {f(r.median_bp) if r.median_bp > 0 else '--'} & {n(r.n_we)} & {n(r.n_world)} & {n(r.n_anc)} & {f(r.snps_ho)} \\\\\n")
+            fh.write(f"{esc(r.pop).replace(chr(92) + '_', chr(92) + '_' + chr(92) + 'allowbreak{}')} & {esc(r.country)} & {f(r.median_bp) if r.median_bp > 0 else '--'} & {n(r.n_we)} & {n(r.n_world)} & {n(r.n_anc)} & {f(r.snps_ho)} \\\\\n")
 print(g.groupby("section")[["n_we", "n_world", "n_anc"]].agg(["count", "sum"]))
