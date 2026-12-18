@@ -7,7 +7,8 @@ Methods (method column):
   e_obscorr_PPCA_9                 observed-site-corrected PPCA (divisor M-q-1)
   f_EM_PPCA9_PPCA_9                PPCA (q = 9) on observed-site-corrected EM products (only if EM_MAX > 0): EM runs until the relative change of the imputed entries is
                                    below EM_TOL (checked every 10 iterations) or EM_MAX iterations; SEs hold predictions fixed
-  g_EM_hcPCA9_hcPCA_9             hcPCA with corrected iterative predictions and observed heterozygosities
+  g_EM_PPCA9_hcPCA_9               hcPCA (q = 9) on the same PPCA EM products, heterozygosity-corrected with diag(h/o): PPCA EM only supplies
+                                   predictions; the corrected covariance is unbiased for any predictor, and the correction is applied once
   q_edge (column)                  number of eigenvalues > |lambda_min| of the pairwise hcPCA matrix (reported only)
 usage: est_missing_f4.py COMPLETE_PREFIX MASKED_PREFIX MU RUN OUT.csv EM_MAX EM_TOL"""
 import sys, os, time
@@ -27,10 +28,9 @@ Atb = bs(Xt); Nb = bs(Of); hb = bv(X0 * (1 - X0) * Of); ob = bv(Of)
 em = {}
 if em_max > 0:
     XtT = np.ascontiguousarray(Xt.T); missT = ~O.T
-    noise = hb.sum(0) / ob.sum(0)
-    for kind in ("ppca", "hcpca"):
+    for kind in ("ppca",):
         Xi, it, rel, pred = P.em_impute(XtT, missT, 9, kind, em_max, tol=em_tol,
-                                       return_predictions=True, noise=noise)
+                                       return_predictions=True)
         del Xi
         pred = pred.T
         em[(kind, 9)] = dict(Ib=bs(pred), Ob=bs(pred * Of), it=it, rel=rel)
@@ -44,9 +44,8 @@ def mats(drop):
         # All-site prediction plus mean product error on jointly observed sites.
         # Hold predictions fixed, but recompute both means in each jackknife sample.
         C = sub(e["Ib"]) / n + (A - sub(e["Ob"])) / N
-        if kind == "hcpca":
-            C -= np.diag(h / o)
         r[f"em_{kind}{q}_cov"] = P.dcenter(C)
+        r[f"em_{kind}{q}_hc"] = P.dcenter(C - np.diag(h / o))
     return r
 Cf = mats(None)
 lam = np.linalg.eigvalsh(Cf["pw_c"])[::-1]; qe = int((lam > abs(lam.min())).sum())
@@ -54,7 +53,7 @@ ests = {"a_complete_hcPCA_all": ("complete", P.lse_T, None)}
 for lab_, q in (("9", 9), ("all", None)): ests[f"b_pairwise_hcPCA_{lab_}"] = ("pw_c", P.lse_T, q)
 ests["e_obscorr_PPCA_9"] = ("obs_cov", P.ppca_T, 9)
 if em_max > 0: ests["f_EM_PPCA9_PPCA_9"] = ("em_ppca9_cov", P.ppca_T, 9)
-if em_max > 0: ests["g_EM_hcPCA9_hcPCA_9"] = ("em_hcpca9_cov", P.lse_T, 9)
+if em_max > 0: ests["g_EM_PPCA9_hcPCA_9"] = ("em_ppca9_hc", P.lse_T, 9)
 Cl = [mats(b) for b in range(K)]; ref = f4(Cf["complete"]); rows = []
 emi = {f"em_iters_{k}{q}": v["it"] for (k, q), v in em.items()}; emr = {f"em_relF_{k}{q}": v["rel"] for (k, q), v in em.items()}
 for name, (key, fn, q) in ests.items():
