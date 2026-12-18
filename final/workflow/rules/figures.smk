@@ -24,17 +24,18 @@ rule plot_fig2:
 
 
 rule plot_fig3:
-    """Fig 3: F2(X1, X4) against the number of PCs, complete data and both missing-data scenarios."""
+    """Fig 3: F2(X1, X4) against the number of PCs with complete data (A-F), and F4 admixture tests with missing data (G-J)."""
     input:
         data=rules.table_fig3.output.data,
         ref=rules.table_fig3.output.ref,
+        f4=WORK + "/panels/fig3_f4_missing_panels.rds",
     output: figure("fig3_f2_vs_pcs")
-    shell: "Rscript {SCRIPTS}/fig_depth.R combined {input.data} {input.ref} {FIGURES}/fig3_f2_vs_pcs {Q}"
+    shell: "Rscript {SCRIPTS}/fig_depth.R complete {input.data} {input.ref} {FIGURES}/fig3_f2_vs_pcs {Q} {input.f4}"
 
 
 rule plot_fig4:
     """Fig 4: accuracy of F-statistics on random admixture graphs."""
-    input: FIG4_TABLES, TABLES + "/graphs_qedge.csv"
+    input: FIG4_TABLES
     output: figure("fig4_random_graphs")
     shell: "Rscript {SCRIPTS}/fig_graphs.R {TABLES} {FIGURES}/fig4_random_graphs"
 
@@ -46,17 +47,26 @@ rule plot_figS1:
     shell: "Rscript {SCRIPTS}/figS_pcs_methods.R {WORK}/panels/fig2 {FIGURES}/figS1_pcs_methods"
 
 
-rule plot_figS2:
-    """Fig S2: F4 admixture tests with missing data."""
+rule f4_missing_panels:
+    """Panels and tables of the F4 admixture tests with missing data (Fig 3G-J)."""
     input:
         data=rules.table_figS2.output.inp,
         deciles=rules.table_coverage.output.deciles,
     output:
-        figure("figS2_f4_missing_tests"),
-        [TABLES + f"/figS2_f4_tests_{f}.csv" for f in ["panelA_per_run", "panelBC_rates", "summary_by_method", "panelD_individuals", "panelD_bins"]],
+        rds=WORK + "/panels/fig3_f4_missing_panels.rds",
+        tables=[TABLES + f"/figS2_f4_tests_{f}.csv" for f in ["panelA_per_run", "panelBC_rates", "summary_by_method", "panelD_individuals", "panelD_bins"]],
     shell:
-        "Rscript {SCRIPTS}/figS_f4_tests.R {input.data} {FIGURES}/figS2_f4_missing_tests {TABLES} figS2_f4_tests"
+        "Rscript {SCRIPTS}/figS_f4_tests.R {input.data} {output.rds} {TABLES} figS2_f4_tests"
         " {input.deciles}"
+
+
+rule plot_figS2:
+    """Fig S2: F2(X1, X4) against the number of PCs with missing data, scenarios A and B."""
+    input:
+        data=rules.table_fig3.output.data,
+        ref=rules.table_fig3.output.ref,
+    output: figure("figS2_f2_missing")
+    shell: "Rscript {SCRIPTS}/fig_depth.R missing {input.data} {input.ref} {FIGURES}/figS2_f2_missing {Q}"
 
 
 rule plot_figS3:
@@ -135,7 +145,7 @@ rule tables_human_origins:
 # ------------------------------------------------------------------ short names: `snakemake fig3`, `snakemake figS2`, ...
 FIGURE_NAMES = {
     "fig1": "fig1_framework", "fig2": "fig2_example_graph", "fig3": "fig3_f2_vs_pcs", "fig4": "fig4_random_graphs",
-    "figS1": "figS1_pcs_methods", "figS2": "figS2_f4_missing_tests", "figS3": "figS3_graphs_by_pulse",
+    "figS1": "figS1_pcs_methods", "figS2": "figS2_f2_missing", "figS3": "figS3_graphs_by_pulse",
 }
 if AADR_ON:
     FIGURE_NAMES.update({

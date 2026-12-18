@@ -53,11 +53,11 @@ Short names build one item: `snakemake fig3`, `snakemake figS2`, `snakemake tabl
 |---|---|---|---|
 | Fig 1 | `fig1` | `plot_fig1` | `simulate_graph`, `fig1_matrices` |
 | Fig 2 | `fig2` | `plot_fig2` | `simulate_tenpop`, `example_replicate_pcs`, `estimate_complete`, `estimate_f3_x8`, `admixtools2_*`, `table_fig2_f3` |
-| Fig 3 | `fig3` | `plot_fig3` | `mask_scenario_A/B`, `estimate_complete`, `estimate_missing_f2`, `admixtools2_missing_f2`, `table_fig3` |
+| Fig 3 | `fig3` | `plot_fig3` | `estimate_complete`, `table_fig3` (A–F); `estimate_missing_f4`, `admixtools2_missing_f4`, `quartet_coverage`, `table_figS2`, `table_coverage`, `f4_missing_panels` (G–J) |
 | Fig 4 | `fig4` | `plot_fig4` | `random_graphs`, `simulate_graph`, `admixtools2_graph`, `estimate_graph`, `table_graphs` |
 | Fig 5, 6 | `fig5`, `fig6` | `plot_human_origins` | `build_panels`, `pca_panel`, `smartpca`, `admixtools2_panel`, `group_heterozygosity`, `figure_data_panels` |
 | Fig S1 | `figS1` | `plot_figS1` | `example_replicate_pcs` |
-| Fig S2 | `figS2` | `plot_figS2` | `estimate_missing_f4`, `admixtools2_missing_f4`, `quartet_coverage`, `table_figS2`, `table_coverage` |
+| Fig S2 | `figS2` | `plot_figS2` | `mask_scenario_A/B`, `estimate_missing_f2`, `admixtools2_missing_f2`, `table_fig3` |
 | Fig S3 | `figS3` | `plot_figS3` | `table_graphs` |
 | Fig S4, S5, S6, S8 | `figS4` ... | `plot_human_origins` | as Figs 5 and 6 |
 | Fig S7 | `figS7` | `plot_figS7` | `pseudohaploid_panel`, `reference_trace`, `figure_data_pseudohaploid`, `compare_pseudohaploid` |

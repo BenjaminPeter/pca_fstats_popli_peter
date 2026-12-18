@@ -4,7 +4,7 @@
 # Inputs (tables/fig4_data_*.csv, written by merge_graphs.py):
 #  fig4_data_A_*.csv            example topologies (graphs2.json; work/panelA_prep.py)
 #  fig4_data_B_pooled.csv  F2/F3/F4 NRMSE per depth pooled over pulses, q = 4 (stored pipeline F2)
-#  fig4_data_C_error_vs_q.csv  F2 NRMSE / ADMIXTOOLS 2 NRMSE vs number of PCs q; graphs_qedge.csv gives the median noise edge per depth (work/qsweep_edge.py)
+#  fig4_data_C_error_vs_q.csv  F2 NRMSE / ADMIXTOOLS 2 NRMSE vs number of PCs q
 #  (former panel E, scaled 10-population model, moved to Fig 2B: fig4_data_E_divergence_q9.csv)
 library(ggplot2); library(patchwork); library(scales)
 cols <- c("ADMIXTOOLS 2"="#4D4D4D", "Classical PCA"="#E69F00", "PPCA"="#CC79A7", "hcPCA"="#009E73")
@@ -44,13 +44,11 @@ pB <- ggplot(B, aes(depth, median, colour=method, fill=method)) +
   scale_colour_manual(values=cols, name=NULL, drop=FALSE) + scale_fill_manual(values=cols, name=NULL, drop=FALSE) +
   labs(x="root age (generations)", y="relative error (NRMSE)") + th + theme(legend.position="none", panel.spacing.x=unit(0.3,"cm"), axis.text.x=element_text(size=6))
 
-## C: F2 error relative to ADMIXTOOLS 2 against the number of PCs q (dotted: median hcPCA noise edge; dashed grey: q = 4 used in B and D)
+## C: F2 error relative to ADMIXTOOLS 2 against the number of PCs q (dashed: ADMIXTOOLS 2)
 C <- read.csv(file.path(IN, "fig4_data_C_error_vs_q.csv")); C$method <- fixm(C$method)
 C$dl <- factor(paste(C$depth, "gen."), levels=paste(sort(unique(C$depth)), "gen."))
-qe <- read.csv(file.path(IN, "graphs_qedge.csv")); qe <- qe[qe$depth != "all", ]; qe$dl <- factor(paste(qe$depth, "gen."), levels=levels(C$dl))
 pC <- ggplot(C, aes(q, med_rel, colour=method, fill=method)) +
   geom_hline(yintercept=1, colour=cols["ADMIXTOOLS 2"], linetype="dashed", linewidth=0.35) +
-  geom_vline(data=qe, aes(xintercept=median), colour="grey55", linetype="dotted", linewidth=0.35, inherit.aes=FALSE) +
   geom_ribbon(aes(ymin=q25, ymax=q75), alpha=0.15, colour=NA) + geom_line(linewidth=0.5) +
   facet_wrap(~dl, nrow=1) +
   scale_y_log10(breaks=c(1,2,5,10)) + scale_x_continuous(breaks=c(1,4,8,12,16,20)) +

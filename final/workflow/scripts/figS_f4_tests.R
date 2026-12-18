@@ -1,4 +1,5 @@
-# Supplementary Fig. S2, scenarios A and B. Input, figure prefix, table directory, table prefix.
+# F4 admixture tests with missing data, scenarios A and B (Fig. 3G-J). Input, panel RDS, table directory, table prefix, coverage curves.
+# Writes the four panels as a list (A-C, D) to the RDS; fig_depth.R places them in Fig. 3.
 suppressMessages({library(ggplot2); library(patchwork)})
 ARGS <- commandArgs(TRUE); FIN <- ARGS[1]; OUTB <- ARGS[2]; TABD <- ARGS[3]; PFX <- if (length(ARGS) > 3) ARGS[4] else "figS_f4_tests"
 data <- read.csv(FIN)
@@ -89,7 +90,6 @@ pC <- ggplot(pw, aes(frac, lab_f, colour = fam, group = interaction(mu, scenario
   theme(axis.text.y = element_blank(), axis.ticks.y = element_blank(), legend.position = "inside", legend.position.inside = c(0.97, 0.03),
         legend.justification = c(1, 0), legend.direction = "vertical", legend.background = element_blank(),
         legend.title = element_text(size = 7), legend.text = element_text(size = 6.5), legend.key.size = unit(0.3, "cm"))
-top <- wrap_plots(list(pA, pB, pC), nrow = 1, widths = c(1.45, 0.78, 0.78))
 # The four individuals share one quartet error. The bins are descriptive.
 g <- do.call(rbind, lapply(1:4, function(i) {
   v <- b$runs
@@ -116,15 +116,13 @@ gplot <- ggplot(shared, aes(median_x, mae_e4, colour = label, shape = label, lin
   scale_colour_manual(values = dcol) + scale_shape_manual(values = dshp) + scale_linetype_manual(values = dlty) +
   scale_x_log10(breaks = c(500, 2000, 10000, 40000), labels = c("500","2k","10k","40k")) +
   scale_y_log10(breaks = c(0.5, 1, 2, 5, 10, 20)) +
-  labs(x = "SNPs observed in all four individuals (log scale)", y = expression("Mean absolute error"~(10^-4)),
+  labs(x = "SNPs observed in all four (log scale)", y = expression("Mean abs. error"~(10^-4)),
        colour = NULL, shape = NULL, linetype = NULL, tag = "D") +
   guides(colour = guide_legend(ncol = 1, override.aes = list(linewidth = 0.45))) +
   theme_bw(base_size = 8) + theme(panel.grid.minor = element_blank(), legend.position = "right",
     legend.key.width = unit(0.9, "cm"), legend.key.height = unit(0.32, "cm"), legend.margin = margin(0,0,0,0),
     plot.tag = element_text(face = "bold", size = 10))
-fig <- (wrap_elements(full = top) / gplot) + plot_layout(heights = c(3.1, 2.05))
-ggsave(paste0(OUTB, ".png"), fig, width = 7.26, height = 5.7, dpi = 300)
-ggsave(paste0(OUTB, ".pdf"), fig, width = 7.26, height = 5.7, device = cairo_pdf)
+saveRDS(list(A = pA, B = pB, C = pC, D = gplot), OUTB)
 save_tables <- function(key, suffix) {
   tbl <- rbind(data.frame(scenario = "A", a[[key]]), data.frame(scenario = "B", b[[key]]))
   write.csv(tbl, file.path(TABD, paste0(PFX, suffix)), row.names = FALSE)
