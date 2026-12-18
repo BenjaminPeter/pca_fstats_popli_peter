@@ -1,5 +1,7 @@
 """Fig. 3: refit observed-site-corrected PPCA EM at each plotted rank.
-Classical and hcPCA estimates use pairwise-complete covariances.
+hcPCA (EM) uses the same corrected covariance with the heterozygosity term h/o subtracted and keeps the
+q leading components (signed order); it is not defined at rank M-1, where EM reproduces the data exactly.
+Classical PCA, hcPCA and the PPCA benchmark use pairwise-complete covariances.
 Usage: est_missing_f2.py MASKED_PREFIX OUT.csv RUN SCENARIO QLIST EM_MAX EM_TOL
 """
 import sys, os, numpy as np, pandas as pd
@@ -15,10 +17,12 @@ def add(strategy, method, qq, vals):
 # pairwise-complete family
 Cobs = P.observed_site_cov(Xt, Of); lam, V = P.eig_desc(Cobs)
 add("pairwise", "classical PCA", qs, P.f2_signed_curve(lam, V, i1, i4, qs))
+add("pairwise", "PPCA", qs, P.f2_ppca_curve(lam, V, i1, i4, qs))
 # At rank M-1 the initially centered matrix has rank at most M-1.
 # Noise is zero and its reconstruction is exact, so the product correction
 # vanishes and we obtain the mean-imputed covariance (no extra shrinkage).
 A, N = Xt.T @ Xt, Of.T @ Of
+h, o = (X0 * (1 - X0) * Of).sum(0), Of.sum(0)   # heterozygosity term, as in pcalib.pairwise_G
 iters, tol = int(sys.argv[6]), float(sys.argv[7])
 for q in qs:
     if q == M - 1:
@@ -29,6 +33,8 @@ for q in qs:
         fitted = prediction * Of.T
         C = P.dcenter(prediction @ prediction.T / S + (A - fitted @ fitted.T) / N)
         del _, prediction, fitted
+        lh, Uh = P.drop_centering_mode(*P.eig_desc(P.dcenter(C - np.diag(h / o))))
+        add("corrected_em_hc", "hcPCA", [q], P.f2_signed_curve(lh, Uh, i1, i4, [q]))
     l, U = P.eig_desc(C)
     add("corrected_em", "PPCA", [q], P.f2_ppca_curve(l, U, i1, i4, [q]))
 G = P.pairwise_G(Xt, X0, Of, centred=True); lam, V = P.drop_centering_mode(*P.eig_desc(G))   # M-1 non-null components: q = M-1 is the full matrix
