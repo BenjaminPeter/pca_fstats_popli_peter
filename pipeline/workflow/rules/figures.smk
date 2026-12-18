@@ -1,69 +1,160 @@
-# Stage figures: main Figs 1-6, Supplementary Figs S1-S10, the ancient-groups table. Figures go to OUT/figures, tables to OUT/tables.
-FD = W + "/aadr/figdata"
+# One rule per figure. Each writes results/figures/<name>.pdf and .png. Build a single figure by its short name,
+# e.g. `snakemake fig3` or `snakemake figS2` (aliases at the end of this file).
 
-rule fig1:
-    input: W + "/panels/fig1/fig1_cov_5pop.csv", W + "/panels/fig1/fig1_eigenvalues_common_scale.csv"
-    output: multiext(FIGD + "/fig1_framework", ".pdf", ".png")
-    shell: "Rscript {SC}/fig1.R {W}/panels/fig1 {FIGD}/fig1_framework"
+def figure(name):
+    return multiext(f"{FIGURES}/{name}", ".pdf", ".png")
 
-rule fig2:
-    input: ci = OUT + "/tables/fig2_panelD_rmse_ci.csv", pcs = W + "/panels/fig2/fig2_pcs_all_methods.csv", pct = W + "/panels/fig2/fig2_pct_all_methods.csv"
-    output: multiext(FIGD + "/fig2_example_graph", ".pdf", ".png")
-    shell: "Rscript {SC}/fig2.R {input.ci} {W}/panels/fig2 {FIGD}/fig2_example_graph"
 
-rule fig3:
-    input: data = OUT + "/tables/fig3_input.csv", ref = OUT + "/tables/fig3_reference.csv"
-    output: multiext(FIGD + "/fig3_f2_vs_pcs", ".pdf", ".png")
-    shell: "Rscript {SC}/fig_depth.R combined {input.data} {input.ref} {FIGD}/fig3_f2_vs_pcs {Q}"
+# ------------------------------------------------------------------ simulations
+rule plot_fig1:
+    """Fig 1: covariance matrices and eigenvalues of one random admixture graph."""
+    input: rules.fig1_matrices.output
+    output: figure("fig1_framework")
+    shell: "Rscript {SCRIPTS}/fig1.R {WORK}/panels/fig1 {FIGURES}/fig1_framework"
 
-rule fig4:
-    input: [OUT + "/tables/" + f + ".csv" for f in ["fig5_data_A_segments", "fig5_data_A_leaves", "fig5_data_A_pulses", "fig5_data_B_pooled", "fig5_data_C_error_vs_q", "graphs_qedge"]]
-    output: multiext(FIGD + "/fig4_random_graphs", ".pdf", ".png")
-    shell: "Rscript {SC}/fig_graphs.R {OUT}/tables {FIGD}/fig4_random_graphs"
 
-rule figS_graphs_by_pulse:
-    """Supplementary figure: Fig 4 B-C split by the number of admixture pulses"""
-    input: [OUT + "/tables/graphs_by_pulse_" + f + ".csv" for f in ["B", "C", "qedge"]]
-    output: multiext(FIGD + "/figS3_graphs_by_pulse", ".pdf", ".png")
-    shell: "Rscript {SC}/figS_graphs_by_pulse.R {OUT}/tables {FIGD}/figS3_graphs_by_pulse"
+rule plot_fig2:
+    """Fig 2: the ten-population model, its PCs (B-C) and F3 estimates against time scaling (D)."""
+    input:
+        ci=rules.table_fig2_f3.output.ci,
+        pcs=rules.example_replicate_pcs.output.pcs,
+        pct=rules.example_replicate_pcs.output.pct,
+    output: figure("fig2_example_graph")
+    shell: "Rscript {SCRIPTS}/fig2.R {input.ci} {WORK}/panels/fig2 {FIGURES}/fig2_example_graph"
 
-rule figS1:
-    input: W + "/panels/fig2/fig2_pcs_all_methods.csv", W + "/panels/fig2/fig2_pct_all_methods.csv"
-    output: multiext(FIGD + "/figS1_pcs_methods", ".pdf", ".png")
-    shell: "Rscript {SC}/figS_pcs_methods.R {W}/panels/fig2 {FIGD}/figS1_pcs_methods"
 
-rule figS2:
-    input: data = OUT + "/tables/figS2_f4_tests_input.csv", deciles = OUT + "/tables/figS2_coverage_deciles.csv"
-    output: multiext(FIGD + "/figS2_f4_missing_tests", ".pdf", ".png"), multiext(FIGD + "/figS10_missingness", ".pdf", ".png"), [OUT + "/tables/figS2_f4_tests_" + f + ".csv" for f in ["panelA_per_run", "panelBC_rates", "summary_by_method", "panelD_individuals", "panelD_bins"]]
-    shell: "Rscript {SC}/figS_f4_tests.R {input.data} {FIGD}/figS2_f4_missing_tests {OUT}/tables figS2_f4_tests {input.deciles} {FIGD}/figS10_missingness"
+rule plot_fig3:
+    """Fig 3: F2(X1, X4) against the number of PCs with complete data (A-F), and F4 admixture tests with missing data (G-J)."""
+    input:
+        data=rules.table_fig3.output.data,
+        ref=rules.table_fig3.output.ref,
+        f4=WORK + "/panels/fig3_f4_missing_panels.rds",
+    output: figure("fig3_f2_vs_pcs")
+    shell: "Rscript {SCRIPTS}/fig_depth.R complete {input.data} {input.ref} {FIGURES}/fig3_f2_vs_pcs {Q} {input.f4}"
 
-HOFIG = {"fig5_aadr_modern": "ho_fig.R modern", "fig6_aadr_ancient": "ho_fig.R ancient", "figS5_aadr_world": "ho_fig.R world", "figS4_aadr_modern_pcs": "ho_pc_strips.R modern", "figS6_aadr_ancient_pcs": "ho_pc_strips.R ancient", "figS8_aadr_ancient_biplots": "ancS_fig.R"}
-rule aadr_figure:
-    input: rules.aadr_figdata.output
-    output: multiext(FIGD + "/{hofig}", ".pdf", ".png")
-    wildcard_constraints: hofig = "|".join(HOFIG)
-    params: cmd = lambda w: HOFIG[w.hofig]
-    shell: "cd {FD} && Rscript {SC}/{params.cmd} {FIGD}/{wildcards.hofig}"
 
-rule figS_aadr_pseudohaploid:
-    """Supplementary figure: Fig 6 with every present-day individual made pseudo-haploid; comparison table with the published panel"""
-    input: rules.aadr_figdata_pseudohaploid.output, cmp = W + "/aadr/figdata_ph/pseudohaploid_comparison.csv"
-    output: multiext(FIGD + "/figS7_aadr_ancient_pseudohaploid", ".pdf", ".png"), tab = OUT + "/tables/aadr_pseudohaploid_comparison.csv"
-    shell: "cd {W}/aadr/figdata_ph && Rscript {SC}/ho_fig.R ancient {FIGD}/figS7_aadr_ancient_pseudohaploid && cp {input.cmp} {output.tab}"
+rule plot_fig4:
+    """Fig 4: accuracy of F-statistics on random admixture graphs."""
+    input: FIG4_TABLES
+    output: figure("fig4_random_graphs")
+    shell: "Rscript {SCRIPTS}/fig_graphs.R {TABLES} {FIGURES}/fig4_random_graphs"
 
-rule figS_ancient_f3_mds:
-    input: W + "/aadr/f3mds/ancx_f3_mds.csv"
-    output: multiext(FIGD + "/figS9_ancient_f3_mds", ".pdf", ".png"), tab = OUT + "/tables/aadr_ancx_f3_mds.csv", f3 = OUT + "/tables/aadr_ancx_ind_outgroup_f3_mbuti.npz"
-    shell: "Rscript {SC}/figS_ancient_f3_mds.R {input} {FIGD}/figS9_ancient_f3_mds && cp {input} {output.tab} && cp {W}/aadr/f3mds/ancx_ind_outgroup_f3_mbuti.npz {output.f3}"
 
-rule table_populations:
-    """Supplementary Table S1: all groups of the West Eurasian, worldwide and ancient Human Origins panels"""
-    input: expand(W + "/aadr/panels/{p}.panel_table.csv", p=["we_v66", "world_v66", "ancx_v66"]), anno = AIN + "/HO.anno", sc = SC + "/table_populations.py"
-    output: csv = OUT + "/tables/tableS1_populations.csv", tex = OUT + "/tables/tableS1_populations.tex"
-    shell: "python {SC}/table_populations.py {W}/aadr/panels {input.anno} {output.csv} {output.tex}"
+rule plot_figS1:
+    """Fig S1: PCs of the example replicate for every method."""
+    input: rules.example_replicate_pcs.output.pcs, rules.example_replicate_pcs.output.pct
+    output: figure("figS1_pcs_methods")
+    shell: "Rscript {SCRIPTS}/figS_pcs_methods.R {WORK}/panels/fig2 {FIGURES}/figS1_pcs_methods"
 
-rule aadr_tables:
-    """copy the AADR figure tables and variance summaries into the results folder"""
-    input: rules.aadr_figdata.output
-    output: directory(OUT + "/tables/aadr")
+
+rule f4_missing_panels:
+    """Panels and tables of the F4 admixture tests with missing data (Fig 3G-J)."""
+    input:
+        data=rules.table_figS2.output.inp,
+        deciles=rules.table_coverage.output.deciles,
+    output:
+        rds=WORK + "/panels/fig3_f4_missing_panels.rds",
+        tables=[TABLES + f"/figS2_f4_tests_{f}.csv" for f in ["panelA_per_run", "panelBC_rates", "summary_by_method", "panelD_individuals", "panelD_bins"]],
+    shell:
+        "Rscript {SCRIPTS}/figS_f4_tests.R {input.data} {output.rds} {TABLES} figS2_f4_tests"
+        " {input.deciles}"
+
+
+rule plot_figS2:
+    """Fig S2: F2(X1, X4) against the number of PCs with missing data, scenarios A and B."""
+    input:
+        data=rules.table_fig3.output.data,
+        ref=rules.table_fig3.output.ref,
+    output: figure("figS2_f2_missing")
+    shell: "Rscript {SCRIPTS}/fig_depth.R missing {input.data} {input.ref} {FIGURES}/figS2_f2_missing {Q}"
+
+
+rule plot_figS3:
+    """Fig S3: Fig 4B-C split by the number of admixture pulses."""
+    input: FIGS3_TABLES
+    output: figure("figS3_graphs_by_pulse")
+    shell: "Rscript {SCRIPTS}/figS_graphs_by_pulse.R {TABLES} {FIGURES}/figS3_graphs_by_pulse"
+
+
+# ------------------------------------------------------------------ Human Origins
+# The R scripts read their tables from the current folder, so each rule changes into the figure-data folder first.
+HUMAN_ORIGINS_FIGURES = {
+    "fig5_aadr_modern": "ho_fig.R modern",               # Fig 5: present-day West Eurasia
+    "fig6_aadr_ancient": "ho_fig.R ancient",             # Fig 6: West Eurasia + ancient individuals
+    "figS4_aadr_modern_pcs": "ho_pc_strips.R modern",    # Fig S4: PCs 1-10, present-day West Eurasia
+    "figS5_aadr_world": "ho_fig.R world",                # Fig S5: worldwide panel
+    "figS6_aadr_ancient_pcs": "ho_pc_strips.R ancient",  # Fig S6: PCs 1-10, ancient panel
+    "figS8_aadr_ancient_biplots": "ancS_fig.R",          # Fig S8: ancient biplots by group
+}
+
+rule plot_human_origins:
+    """Figs 5, 6, S4, S5, S6 and S8 from the Human Origins figure tables."""
+    input: FIGDATA_FILES
+    output: figure("{hofig}")
+    wildcard_constraints: hofig="|".join(HUMAN_ORIGINS_FIGURES)
+    params: command=lambda w: HUMAN_ORIGINS_FIGURES[w.hofig]
+    shell: "cd {FIGDATA} && Rscript {SCRIPTS}/{params.command} {FIGURES}/{wildcards.hofig}"
+
+
+rule plot_figS7:
+    """Fig S7: Fig 6 with pseudo-haploid present-day individuals; comparison table."""
+    input:
+        FIGDATA_PH_FILES,
+        comparison=rules.compare_pseudohaploid.output[0],
+    output:
+        figure("figS7_aadr_ancient_pseudohaploid"),
+        table=TABLES + "/aadr_pseudohaploid_comparison.csv",
+    shell:
+        "cd {FIGDATA_PH} && Rscript {SCRIPTS}/ho_fig.R ancient {FIGURES}/figS7_aadr_ancient_pseudohaploid"
+        " && cp {input.comparison} {output.table}"
+
+
+rule plot_figS9:
+    """Fig S9: MDS of outgroup f3 between individuals of the ancient panel, drawn with the group symbols of Fig S8."""
+    input:
+        rules.outgroup_f3_mds.output,
+        symbols=FIGDATA + "/ancS_keys.csv",   # group colours and symbols of Fig S8
+    output:
+        figure("figS9_ancient_f3_mds"),
+        mds=TABLES + "/aadr_ancx_f3_mds.csv",
+        f3=TABLES + "/aadr_ancx_ind_outgroup_f3_mbuti.npz",
+    shell:
+        "Rscript {SCRIPTS}/figS_ancient_f3_mds.R {input[0]} {input.symbols} {FIGURES}/figS9_ancient_f3_mds"
+        " && cp {input[0]} {output.mds} && cp {input[1]} {output.f3}"
+
+
+# ------------------------------------------------------------------ tables
+rule tableS1:
+    """Table S1: all groups of the West Eurasian, worldwide and ancient Human Origins panels."""
+    input:
+        expand(AADR_WORK + "/panels/{p}.panel_table.csv", p=PANELS),
+        anno=AADR_DIR + "/HO.anno",
+    output:
+        csv=TABLES + "/tableS1_populations.csv",
+        tex=TABLES + "/tableS1_populations.tex",
+    shell: "python {SCRIPTS}/table_populations.py {AADR_WORK}/panels {input.anno} {output.csv} {output.tex}"
+
+
+rule tables_human_origins:
+    """Copy the Human Origins figure tables and variance summaries into results/tables/aadr."""
+    input: FIGDATA_FILES
+    output: directory(TABLES + "/aadr")
     shell: "mkdir -p {output} && cp {input} {output}/"
+
+
+# ------------------------------------------------------------------ short names: `snakemake fig3`, `snakemake figS2`, ...
+FIGURE_NAMES = {
+    "fig1": "fig1_framework", "fig2": "fig2_example_graph", "fig3": "fig3_f2_vs_pcs", "fig4": "fig4_random_graphs",
+    "figS1": "figS1_pcs_methods", "figS2": "figS2_f2_missing", "figS3": "figS3_graphs_by_pulse",
+}
+if AADR_ON:
+    FIGURE_NAMES.update({
+        "fig5": "fig5_aadr_modern", "fig6": "fig6_aadr_ancient", "figS4": "figS4_aadr_modern_pcs", "figS5": "figS5_aadr_world",
+        "figS6": "figS6_aadr_ancient_pcs", "figS7": "figS7_aadr_ancient_pseudohaploid", "figS8": "figS8_aadr_ancient_biplots",
+        "figS9": "figS9_ancient_f3_mds",
+    })
+
+for _short, _name in FIGURE_NAMES.items():
+    rule:
+        name: _short
+        input: figure(_name)

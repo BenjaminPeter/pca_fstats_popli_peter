@@ -1,8 +1,0 @@
-Serbia_IronGates_Mesolithic
-Turkey_N
-Iran_GanjDareh_N
-Russia_Samara_EBA_Yamnaya
-Georgia_Kotias.SG
-Georgia_Satsurblia.SG
-Germany_EN_LBK
-Czech_CordedWare

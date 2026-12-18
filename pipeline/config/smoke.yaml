@@ -1,47 +1,69 @@
-# Smoke test: every simulation rule at small scale (minutes). Values are pipeline tests, not results. Human Origins stage off.
-profile: smoke
-global_seed: 20261125
-workdir: /ABSOLUTE/PATH/TO/smoke/work
-outdir: /ABSOLUTE/PATH/TO/smoke/results
-sim:
+# Smoke test: every simulation rule at small scale (minutes). Values test the pipeline; they are not results.
+# Run: snakemake --configfile config/smoke.yaml
+# Relative paths are relative to the folder snakemake is run from (this repository's pipeline/ folder).
+# To use other locations without editing this file, put a `paths:` block in config/local.yaml (git-ignored)
+# and run `snakemake --configfile config/local.yaml`.
+profile: smoke                # written into numbers.csv; "smoke" for the small test configuration
+global_seed: 20261125         # every simulation, mask and bootstrap seed derives from this (see workflow/rules/common.smk)
+
+paths:
+  aadr: data/aadr_v66p1       # AADR v66.p1 Human Origins release: HO.ind, HO.anno, HO.snp, v66.p1_HO.geno (not redistributable)
+  work: smoke/work            # simulations and per-replicate intermediates (large; not archived)
+  results: smoke/results        # figures/, tables/, numbers.csv, seeds.csv
+
+# ---------------------------------------------------------------- ten-population model (slendr; Figs 2, 3, S1, S2)
+tenpop:
   Ne: 1000
-  nind: 50
+  nind: 50                    # 104 individuals in total (X1-X4: 11 each, X5-X10: 10 each)
   length: 2.0e7
   mutation_rate: 1.0e-8
   recombination_rate: 1.0e-8
-  main_sp: 1000
-mu_list: [0, 0.01, 0.05]
-runs_f4: 3
-runs_complete: 2
-ploidy_check_runs: 2
-divergence:
-  sp_list: [50, 200, 1000]
-  runs: 2
-q: 9
-q_list: [2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 30]
+  generation_time: 30         # years (slendr works in years)
+  split_times: [1, 2, 5, 5.5]                     # in units of time scaling x Ne generations
+  admixture_times: [1.5, 0.4, 0.1, 2.4, 0.2]      # founding times of X6-X10
+  admixture_proportions: [0.8, 0.5, 0.4, 0.6, 0.6]
+  migration_time: 0.5         # X3 -> X2 pulse
+  main_scaling: 1000          # time scaling x 1000 of the main simulations (scaling factor 1)
+migration_proportions: [0, 0.01, 0.05]   # X3 -> X2 pulse (Supplementary Fig. S2: all; other figures: focal_migration)
+focal_migration: 0.05
+time_scalings: [50, 200, 1000]            # time scaling x 1000 (Fig 2D)
+time_scalings_fig3: [50, 200, 1000]       # rows of Fig 3
+runs_per_scaling: 2           # Figs 2D and 3
+runs_f4_tests: 3              # Supplementary Fig. S2: runs per migration proportion
+runs_equality_check: 2        # hcPCA with all PCs = ADMIXTOOLS 2 (complete data), first runs at focal_migration
+example_run: 1                # replicate shown in Fig 2B-C and Supplementary Fig. S1
+
+q: 9                          # PCs for the ten-population model
+q_list: [2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 30]   # complete data (all PCs added automatically)
 q_list_missing: [2, 5, 9, 10, 20, 30]
-miss_rate: 0.5
-em:
+missing:
+  rate_A: 0.5                 # scenario A: this fraction of genotypes missing in every individual
+                              # scenario B: per-individual missing rate ~ U(0, 0.9) (fixed in mask_genotypes.py)
+em:                           # PPCA-EM / hcPCA-EM (Figs 3 and S2, Human Origins PPCA): fixed number of iterations
   max_iters: 30
   tol: 0.0
+
+# ---------------------------------------------------------------- random admixture graphs (msprime; Figs 1, 4, S3)
 graphs:
-  depths: [100, 1000]
-  ks: [0, 2]
-  n_graphs: 1
-  n_reps: 2
+  depths: [100, 1000]         # root age in generations
+  pulses: [0, 2]              # admixture pulses per graph
+  n_graphs: 1                 # graphs per number of pulses
+  n_reps: 2                   # simulations per graph and depth
   nind: 10
   length: 3.0e7
   q: 4
-  seed_offset: 0
-fig1:
+  seed_offset: 0              # 0 reproduces the published graphs
+fig1:                         # replicate shown in Fig 1
   depth: 1000
-  k: 2
-  gid: 1
-  rid: 1
+  pulses: 2
+  graph: 1
+  rep: 1
   q: 4
+
+# ---------------------------------------------------------------- Human Origins (Figs 5, 6, S4-S9, Table S1)
 aadr:
-  enabled: false
-  input_dir: /ABSOLUTE/PATH/TO/data/aadr_v66p1
+  enabled: false              # false skips every Human Origins rule
+  smartpca_pcs: 10
+
 figures:
   bootstrap_resamples_fig2: 200
-  bootstrap_resamples_fig4: 200

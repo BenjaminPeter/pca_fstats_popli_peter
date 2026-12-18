@@ -4,13 +4,14 @@ Deposit accompanying Popli D. and Peter B. M., "A joint framework for studying p
 
 It contains the Snakemake pipeline that regenerates every figure, table and quoted number of the paper and its supplement, the final outputs of that pipeline, the per-replicate intermediate statistics behind them, and the manuscript sources.
 
-**Version 1.1 (text freeze, 18 December 2026).** The figures, tables and numbers of the revised manuscript in `paper/` are produced by the clean workflow in `final/` (outputs in `final/results/`); start with `final/README.md`. The `pipeline/` folder and top-level `results/` are the version 1.0 workflow and outputs, kept for reference.
+**Version 1.1 (text freeze, 18 December 2026).** `pipeline/` is the clean Snakemake workflow that produces every figure, table and quoted number of the revised manuscript, and `pipeline/results/` holds its outputs. The version 1.0 workflow is replaced. The top-level `results/` and `intermediate/` folders are the version 1.0 outputs.
 
 ## Layout
 ```
-pipeline/        Snakemake workflow (workflow/Snakefile, rules/, scripts/), configs (config/config.yaml full run, config/smoke.yaml test run),
-                 environment (workflow/envs/environment.yml, environment.lock.txt, install_rlib.R), run profile (profiles/local), resources/aadr (panel lists, plot keys)
-results/         final outputs: figures/ (main Figs 1-6, Supplementary Figs S1-S10, PDF and PNG), tables/ (figure data, Supplementary Table S1),
+pipeline/        Snakemake workflow (workflow/Snakefile, rules/, scripts/), configs (config/config.yaml full run, config/smoke.yaml test run,
+                 config/local.example.yaml for local paths), environment (workflow/envs/), run profile (profiles/local), resources/aadr,
+                 and results/ (figures/, tables/, numbers.csv with every number quoted in the text, seeds.csv); see pipeline/README.md
+results/         version 1.0 outputs: figures/ (main Figs 1-6, Supplementary Figs S1-S10, PDF and PNG), tables/ (figure data, Supplementary Table S1),
                  numbers.csv (every number quoted in the text, with its source file), seeds.csv (every random seed used)
 intermediate/    per-replicate statistics: ten-population simulations (estimates, true F-statistics, missingness rates, Fig 2 panels),
                  random admixture graphs (per-replicate metrics, z-scores, PC sweeps, truth), AADR v66.p1 analyses
@@ -22,18 +23,15 @@ MANIFEST.sha256  SHA-256 checksum of every file in this deposit
 Not included, because they are regenerated exactly by the pipeline from fixed seeds: the simulated genotype files (about 15 GB) and the EIGENSTRAT genotype panels built from the AADR (about 2 GB).
 
 ## Rerunning
-1. Create the environment: `mamba env create -f pipeline/workflow/envs/environment.yml` (environment `pca-revision`), then install the R packages that are not on conda into a private library: `mkdir -p rlib && export R_LIBS_USER=$PWD/rlib && Rscript pipeline/workflow/envs/install_rlib.R`. See `pipeline/env.sh.example`.
+1. Create the environment and the R library: see `pipeline/README.md` (Setup).
 2. Download the AADR v66.p1 Human Origins files (see `data/README_data.md`) and check them against `data/aadr_v66p1_HO.md5`.
-3. Set the three absolute paths at the top of `pipeline/config/config.yaml` (work directory, results directory, AADR directory).
-4. From `pipeline/`: `snakemake -s workflow/Snakefile -n` (dry run), then `snakemake -s workflow/Snakefile --profile profiles/local`.
-   A test at small scale: add `--configfile config/smoke.yaml` (a few minutes; values are pipeline tests, not results).
+3. From `pipeline/`: `snakemake -n` (dry run), then `snakemake --profile profiles/local`. To keep data and intermediates elsewhere, copy `config/local.example.yaml` to `config/local.yaml`, set its paths and add `--configfile config/local.yaml`.
+   A test at small scale: add `--configfile config/smoke.yaml` (minutes; values are pipeline tests, not results).
 
-Corrected EM is refitted for each rank in the missing-data plots. Allow extra time for the Human Origins panels. The simulation and panel intermediates can be reused when rebuilding plots.
-
-All random numbers derive from `global_seed: 20261125` in the config (`results/seeds.csv` lists every seed). With the same software versions, a rerun reproduces `results/` and `numbers.csv`.
+All random numbers derive from `global_seed` in `pipeline/config/config.yaml` (`pipeline/results/seeds.csv` lists every seed). With the same software versions, a rerun reproduces `pipeline/results/` and `numbers.csv`.
 
 ## Software
-Python 3.10.22, Snakemake 7.32.4, msprime 1.4.0, tskit 1.0.1, NumPy 2.2.6, pandas 2.3.3, SciPy 1.15.2; R 4.5.3 with slendr 1.6.0, admixtools 2.0.10, ggplot2 4.0.3, patchwork 1.3.2; EIGENSOFT 9.0.0 (smartpca version 18725). Exact builds: `pipeline/workflow/envs/environment.lock.txt`.
+Python 3.10.22, Snakemake 7.32.4, msprime 1.4.0, tskit 1.0.1, NumPy 2.2.6, pandas 2.3.3, SciPy 1.15.2; R 4.5.3 with slendr 1.6.0, admixtools 2.0.10, ggplot2 4.0.3, patchwork 1.3.2; EIGENSOFT 9.0.0 (smartpca version 18725). Exact builds: `pipeline/workflow/envs/full_environment.lock.txt`.
 
 ## Data provenance
 - Simulations: generated by the pipeline (slendr and msprime), parameters in `pipeline/config/config.yaml` and the Methods of the paper.
@@ -43,5 +41,5 @@ Python 3.10.22, Snakemake 7.32.4, msprime 1.4.0, tskit 1.0.1, NumPy 2.2.6, panda
 Code (`pipeline/`): MIT licence. Results, intermediate files, data notes and figures: CC BY 4.0. See `LICENSE`. The AADR itself is CC0 1.0.
 
 ## Citation
-Please cite the paper and this deposit: doi:10.5281/zenodo.25134326 (https://doi.org/10.5281/zenodo.25134326; see `CITATION.cff`).
+Please cite the paper and this deposit: doi:10.5281/zenodo.25134325 (https://doi.org/10.5281/zenodo.25134325, all versions; see `CITATION.cff`).
 Code repository: https://github.com/BenjaminPeter/pca_fstats_popli_peter

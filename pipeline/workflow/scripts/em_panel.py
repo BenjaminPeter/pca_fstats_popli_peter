@@ -10,9 +10,10 @@ def corrected_cov(g, A, N, q, iters=30, chunk=4096):
     S, M = g.shape
     if not 0 < q < M or iters < 1 or np.any(N == 0):
         raise ValueError("Invalid rank, iteration count or missing overlap")
-    # At M-1 PCs the initial centered data are reconstructed exactly.
+    # At M-1 PCs the EM reconstructs the data exactly, so the predictions carry no
+    # information; use the observed-site-corrected (pairwise) covariance instead.
     if q == M - 1:
-        return dcenter(A / S)
+        return dcenter(A / N)
     # In the low-missingness panels the changes are sparse. Reuse the
     # observed product matrix instead of recomputing all observed products.
     if np.mean(np.diag(N)) > .98 * S:
@@ -23,7 +24,7 @@ def corrected_cov(g, A, N, q, iters=30, chunk=4096):
     for it in range(iters):
         lam, U = eig_desc(gram / S)
         V = U[:, :q]
-        psi = lam[q:].mean()
+        psi = lam[q:].sum() / (len(lam) - q - 1)   # divisor M-q-1: one eigenvalue is 0 from centring
         weights = np.maximum(lam[:q] - psi, 0) / np.maximum(lam[:q], 1e-12)
         gram = np.zeros_like(A)
         for i in range(0, S, chunk):
@@ -62,7 +63,7 @@ def _sparse_cov(g, A, N, q, iters, chunk):
     for it in range(iters):
         lam, U = eig_desc(gram / S)
         V = U[:, :q]
-        weights = np.maximum(lam[:q] - lam[q:].mean(), 0) / np.maximum(lam[:q], 1e-12)
+        weights = np.maximum(lam[:q] - lam[q:].sum() / (len(lam) - q - 1), 0) / np.maximum(lam[:q], 1e-12)
         B = np.zeros_like(A)
         for k, i in enumerate(range(0, S, chunk)):
             block = g[i:i+chunk]

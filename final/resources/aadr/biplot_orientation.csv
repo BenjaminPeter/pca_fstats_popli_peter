@@ -1,9 +1,0 @@
-panel,method,pc,sign
-we_v66,hcPCA (pairwise),pc1,-1
-we_v66,hcPCA (pairwise),pc2,-1
-we_v66,PPCA,pc1,-1
-we_v66,PPCA,pc2,-1
-world_v66,hcPCA (pairwise),pc1,-1
-world_v66,hcPCA (pairwise),pc2,-1
-world_v66,PPCA,pc1,1
-world_v66,PPCA,pc2,1

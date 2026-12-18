@@ -105,9 +105,6 @@ def observed_site_cov(Xt, Of):
     """observed-site-corrected covariance for PPCA / classical PCA (no heterozygosity correction)."""
     return dcenter(Xt.T @ Xt / (Of.T @ Of))
 
-def mean_imputed_cov(Xt, M_snps):
-    return dcenter(Xt.T @ Xt / M_snps)
-
 def em_impute(Xc, miss, q, kind, iters, tol=1e-6, check_every=10, return_predictions=False, noise=None):
     """With return_predictions, also return the last reconstruction at every site.
     EM imputation (individuals x SNPs, SNP-centred on observed mean, missing = 0 start).
@@ -136,7 +133,7 @@ def em_impute(Xc, miss, q, kind, iters, tol=1e-6, check_every=10, return_predict
         else:
             l, V = eig_desc(G); Vq = V[:, :q]
             if kind == "ppca":
-                s2 = l[q:].sum() / (len(l) - q); sh = np.maximum(l[:q] - s2, 0) / np.maximum(l[:q], 1e-12)
+                d = len(l) - q - 1; s2 = l[q:].sum() / d if d > 0 else 0.0; sh = np.maximum(l[:q] - s2, 0) / np.maximum(l[:q], 1e-12)
             elif kind == "pca":
                 sh = np.ones(q)
             else:

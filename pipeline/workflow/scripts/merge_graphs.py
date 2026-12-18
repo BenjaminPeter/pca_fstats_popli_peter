@@ -27,16 +27,16 @@ for k in sorted({g["k"] for g in G}):
     for n, cs in ch.items(): seg.append(dict(panel=tag, k=k, gid=g["gid"], x=min(x[c] for c in cs), xend=max(x[c] for c in cs), y=age[n], yend=age[n]))
     for n in order: lab.append(dict(panel=tag, k=k, gid=g["gid"], x=x[n], y=0, label=n.replace("pop", "")))
     for p in g["pulses"]: pul.append(dict(panel=tag, k=k, gid=g["gid"], x=x[p["source"]], xend=x[p["target"]], y=p["time"], w=round(p["weight"], 2), source=p["source"], target=p["target"]))
-pd.DataFrame(seg).to_csv(O + "fig5_data_A_segments.csv", index=False); pd.DataFrame(lab).to_csv(O + "fig5_data_A_leaves.csv", index=False); pd.DataFrame(pul).to_csv(O + "fig5_data_A_pulses.csv", index=False)
+pd.DataFrame(seg).to_csv(O + "fig4_data_A_segments.csv", index=False); pd.DataFrame(lab).to_csv(O + "fig4_data_A_leaves.csv", index=False); pd.DataFrame(pul).to_csv(O + "fig4_data_A_pulses.csv", index=False)
 M = pd.concat([pd.read_csv(f) for f in sn.input.metrics]); S = pd.concat([pd.read_csv(f) for f in sn.input.qsweep])
 M.to_csv(O + "graphs_metrics_per_replicate.csv", index=False)
 L = M.melt(id_vars=["depth", "k", "gid", "rid", "method"], value_vars=["f2_nrmse", "f3_nrmse", "f4_nrmse"], var_name="stat", value_name="err")
 B = L.groupby(["stat", "depth", "method"]).err.agg(n="size", median="median", q25=lambda v: v.quantile(.25), q75=lambda v: v.quantile(.75)).reset_index()
-B.to_csv(O + "fig5_data_B_pooled.csv", index=False)
+B.to_csv(O + "fig4_data_B_pooled.csv", index=False)
 S["rel_at2"] = S.f2_nrmse / S.at2_nrmse
 Cq = S[(S.q >= 1) & (S.q <= 20)].groupby(["depth", "method", "q"]).agg(n=("rel_at2", "size"), med_rel=("rel_at2", "median"), q25=("rel_at2", lambda v: v.quantile(.25)),
       q75=("rel_at2", lambda v: v.quantile(.75)), med_nrmse=("f2_nrmse", "median"), med_ratio=("f2_ratio", "median")).reset_index()
-Cq.to_csv(O + "fig5_data_C_error_vs_q.csv", index=False)
+Cq.to_csv(O + "fig4_data_C_error_vs_q.csv", index=False)
 
 qe = S.drop_duplicates(["depth", "k", "gid", "rid"])[["depth", "k", "gid", "rid", "q_edge"]]
 pd.concat([qe.groupby("depth").q_edge.agg(median="median", min="min", max="max", n="size").reset_index(),

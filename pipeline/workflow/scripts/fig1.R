@@ -36,14 +36,15 @@ pB <- ggplot(long, aes(PC, lambda, col=method)) +
   geom_hline(yintercept=0, colour="grey60", linewidth=0.3) +
   geom_hline(yintercept=psi, colour=cols["PPCA"], linetype="dashed", linewidth=0.4) +
   geom_vline(xintercept=q+0.5, colour="grey40", linetype="dotted", linewidth=0.4) +
-  geom_point(data=subset(long, !(method=="PPCA" & PC > q)), size=0.6) +      # PPCA keeps q components; beyond q its noise level is psi (dashed)
-  annotate("text", x=nrow(ev), y=psi, label="psi", parse=TRUE, hjust=1, vjust=-0.6, size=2.3, colour=cols["PPCA"]) +
+  geom_point(data=subset(long, method != "PPCA"), size=0.6) +
+  geom_point(data=subset(long, method == "PPCA" & PC <= q), shape=1, size=1.8, stroke=0.5) +   # PPCA keeps q components (open rings, so hcPCA shows inside); beyond q its noise level is sigma^2 (dashed)
+  annotate("text", x=nrow(ev), y=psi, label="hat(sigma)^2", parse=TRUE, hjust=1, vjust=-0.6, size=2.3, colour=cols["PPCA"]) +
   annotate("text", x=q+0.5, y=Inf, label=paste0("q==", q), parse=TRUE, hjust=-0.15, vjust=1.4, size=2.3, colour="grey30") +
   scale_y_continuous(breaks=scales::breaks_pretty(n=5)) +   # linear eigenvalue axis
   scale_x_continuous(breaks=c(1,25,50,75,nrow(ev))) +
-  scale_colour_manual(values=cols, name=NULL) + labs(x="PC", y="eigenvalue") + th +
+  scale_colour_manual(values=cols, breaks=lev, name=NULL) + labs(x="PC", y="eigenvalue") + th +
   theme(legend.position=c(0.72,0.84), legend.background=element_blank(), legend.key.size=unit(0.3,"cm"),
-        legend.text=element_text(size=7)) + guides(colour=guide_legend(override.aes=list(size=1.5)))
+        legend.text=element_text(size=7)) + guides(colour=guide_legend(override.aes=list(size=c(1.5, 1.8, 1.5), shape=c(16, 1, 16))))
 
 ## C-F: trees, redrawn
 tips <- data.frame(lab=paste0("X[", 1:4, "]"), x=c(0,0.3,0.7,1), y=0)

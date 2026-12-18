@@ -1,5 +1,5 @@
 """Stage figures: Fig 3 (complete and missing data) inputs at every time scaling sp: mean and SD over runs of F2(X1,X4)
-against the number of PCs; ADMIXTOOLS 2 reference (extract_f2, maxmiss = 1, complete and missing data);
+against the number of PCs; ADMIXTOOLS 2 reference (complete data: extract_f2; missing data: SNPs observed in both individuals);
 truth = mean over runs of the true F2(X1,X4) per site; uncorrected F2 (classical PCA all PCs / naive pairwise). Per-site scale."""
 import pandas as pd, numpy as np
 sn = snakemake; sps, runs = sn.params.sps, sn.params.runs
@@ -13,7 +13,7 @@ for k, (sp, run) in enumerate(zip(sps, runs)):
            dict(sp=sp, run=run, panel="complete_ind", ref="ADMIXTOOLS 2", value=get(sn.input.at2_ind[k]))]
     for j, sc in enumerate("AB"):
         x = pd.read_csv(sn.input.missing[2 * k + j]); x["sp"] = sp; md.append(x)
-        a2 += [dict(sp=sp, run=run, panel="missing_" + sc, ref="ADMIXTOOLS 2 (maxmiss = 1)", value=get(sn.input.at2_mm[2 * k + j]))]
+        a2 += [dict(sp=sp, run=run, panel="missing_" + sc, ref="ADMIXTOOLS 2", value=get(sn.input.at2_mm[2 * k + j]))]
 cur = pd.concat(cur); md = pd.concat(md); meta = pd.concat(meta); a2 = pd.DataFrame(a2)
 rows = []
 for (sp, d, m, q), g in cur[cur.method != "uncorrected (all PCs)"].groupby(["sp", "design", "method", "q"]):

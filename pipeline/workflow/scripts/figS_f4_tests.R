@@ -1,4 +1,5 @@
-# Supplementary Fig. S2, scenarios A and B. Input, figure prefix, table directory, table prefix.
+# F4 admixture tests with missing data, scenarios A and B (Fig. 3G-J). Input, panel RDS, table directory, table prefix, coverage curves.
+# Writes the four panels as a list (A-C, D) to the RDS; fig_depth.R places them in Fig. 3.
 suppressMessages({library(ggplot2); library(patchwork)})
 ARGS <- commandArgs(TRUE); FIN <- ARGS[1]; OUTB <- ARGS[2]; TABD <- ARGS[3]; PFX <- if (length(ARGS) > 3) ARGS[4] else "figS_f4_tests"
 data <- read.csv(FIN)
@@ -10,11 +11,10 @@ lab <- c(b_pairwise_hcPCA_9                 = "hcPCA, pairwise, 9 PCs",
          g_EM_PPCA9_hcPCA_9               = "hcPCA, EM, 9 PCs",
          e_obscorr_PPCA_9                   = "PPCA, pairwise, 9 PCs",
          f_EM_PPCA9_PPCA_9                  = "PPCA, EM, 9 PCs",
-         at2_allsnps                        = "ADMIXTOOLS 2, allsnps = TRUE",
-         at2_maxmiss1                       = "ADMIXTOOLS 2, maxmiss = 1")
+         at2_allsnps                        = "ADMIXTOOLS 2")
 fam <- c(g_EM_PPCA9_hcPCA_9 = "hcPCA", b_pairwise_hcPCA_9 = "hcPCA", b_pairwise_hcPCA_all = "hcPCA", e_obscorr_PPCA_9 = "PPCA",
          f_EM_PPCA9_PPCA_9 = "PPCA",
-         at2_allsnps = "ADMIXTOOLS 2", at2_maxmiss1 = "ADMIXTOOLS 2 (old setting)")
+         at2_allsnps = "ADMIXTOOLS 2")
 x <- x[x$method %in% names(lab), ]   # classical PCA with EM imputation not shown
 stopifnot(all(names(lab) %in% x$method), !anyDuplicated(x[, c("mu", "run", "method")]), length(unique(table(x$method))) == 1)
 x$diff_e4 <- (x$f4_jk - x$ref) * 1e4
@@ -51,8 +51,7 @@ both <- function(key) { d <- rbind(data.frame(a[[key]], sc = "A"), data.frame(b[
   d$scenario_lab <- factor(SCN[d$sc], levels = rev(SCN)); d$lab_f <- factor(lab[d$method], levels = rev(lab)); d$fam <- fam[d$method]; d }
 x <- both("runs"); bias <- both("bias"); fp <- both("fp"); pw <- both("pw")
 pw$mu <- factor(ifelse(grepl("0.05", pw$what), "0.05", "0.01"), levels = c("0.05", "0.01"))
-cols <- c("hcPCA" = "#009E73", "PPCA" = "#CC79A7", "classical PCA" = "#E69F00", "ADMIXTOOLS 2" = "#4D4D4D",
-          "ADMIXTOOLS 2 (old setting)" = "#B3B3B3")
+cols <- c("hcPCA" = "#009E73", "PPCA" = "#CC79A7", "classical PCA" = "#E69F00", "ADMIXTOOLS 2" = "#4D4D4D")
 XL <- c(-12, 12); DG <- position_dodge(width = 0.7)
 x$clipped <- x$diff_e4 < XL[1] | x$diff_e4 > XL[2]
 cat("points outside panel A range:\n"); print(tapply(x$clipped, list(x$method, x$sc), sum))
@@ -91,7 +90,6 @@ pC <- ggplot(pw, aes(frac, lab_f, colour = fam, group = interaction(mu, scenario
   theme(axis.text.y = element_blank(), axis.ticks.y = element_blank(), legend.position = "inside", legend.position.inside = c(0.97, 0.03),
         legend.justification = c(1, 0), legend.direction = "vertical", legend.background = element_blank(),
         legend.title = element_text(size = 7), legend.text = element_text(size = 6.5), legend.key.size = unit(0.3, "cm"))
-top <- wrap_plots(list(pA, pB, pC), nrow = 1, widths = c(1.45, 0.78, 0.78))
 # The four individuals share one quartet error. The bins are descriptive.
 g <- do.call(rbind, lapply(1:4, function(i) {
   v <- b$runs
@@ -105,32 +103,26 @@ bins <- aggregate(cbind(missing, abs_error_e4) ~ method + bin, g, mean)
 bins$n <- aggregate(id ~ method + bin, g, length)$id
 write.csv(g, file.path(TABD, paste0(PFX, "_panelD_individuals.csv")), row.names = FALSE)
 write.csv(bins, file.path(TABD, paste0(PFX, "_panelD_bins.csv")), row.names = FALSE)
-grp <- c(b_pairwise_hcPCA_9 = "hcPCA", b_pairwise_hcPCA_all = "hcPCA",
-         g_EM_PPCA9_hcPCA_9 = "hcPCA", e_obscorr_PPCA_9 = "PPCA",
-         f_EM_PPCA9_PPCA_9 = "PPCA", at2_allsnps = "ADMIXTOOLS 2", at2_maxmiss1 = "ADMIXTOOLS 2")
-series <- c("Pairwise, 9 PCs", "Pairwise, all PCs", "EM, 9 PCs", "Pairwise, 9 PCs",
-            "EM, 9 PCs", "allsnps = TRUE", "maxmiss = 1")
 individual <- data.frame(method=bins$method, measure="individual", median_x=bins$missing, mae_e4=bins$abs_error_e4)
 allcurves <- rbind(individual, curves[names(individual)])
-allcurves$group <- factor(grp[allcurves$method], levels = unique(grp))
-allcurves$series <- factor(series[match(allcurves$method, names(grp))], levels = unique(series))
 shared <- subset(allcurves, measure == "sites_all4")
-pal <- c("Pairwise, 9 PCs" = "#0072B2", "Pairwise, all PCs" = "#D88600", "EM, 9 PCs" = "#009E73",
-         "allsnps = TRUE" = "#4D4D4D", "maxmiss = 1" = "#A34F85")
-gplot <- ggplot(shared, aes(median_x, mae_e4, colour = series, shape = series)) +
-  facet_wrap(~group, nrow = 1) + geom_line(linewidth = 0.45) + geom_point(size = 1.35) +
-  scale_colour_manual(values = pal) +
+# one panel: colour = method family (as in A-C), shape and line type = missing-data strategy; one legend keyed by the panel-A labels
+shared$label <- factor(lab[shared$method], levels = lab)
+dcol <- setNames(cols[fam[names(lab)]], lab)
+dshp <- setNames(c(16, 17, 15, 16, 15, 4), lab)
+dlty <- setNames(c("solid", "dashed", "dotted", "solid", "dotted", "solid"), lab)
+gplot <- ggplot(shared, aes(median_x, mae_e4, colour = label, shape = label, linetype = label)) +
+  geom_line(linewidth = 0.45) + geom_point(size = 1.35) +
+  scale_colour_manual(values = dcol) + scale_shape_manual(values = dshp) + scale_linetype_manual(values = dlty) +
   scale_x_log10(breaks = c(500, 2000, 10000, 40000), labels = c("500","2k","10k","40k")) +
   scale_y_log10(breaks = c(0.5, 1, 2, 5, 10, 20)) +
-  labs(x = "SNPs observed in all four individuals (log scale)", y = expression("Mean absolute error"~(10^-4)),
-       colour = NULL, shape = NULL, tag = "D") +
-  theme_bw(base_size = 8) + theme(panel.grid.minor = element_blank(), legend.position = "bottom",
-    legend.key.height = unit(0.28, "cm"), legend.margin = margin(0,0,0,0),
-    strip.background = element_blank(), strip.text = element_text(face = "bold"),
+  labs(x = "SNPs observed in all four (log scale)", y = expression("Mean abs. error"~(10^-4)),
+       colour = NULL, shape = NULL, linetype = NULL, tag = "D") +
+  guides(colour = guide_legend(ncol = 1, override.aes = list(linewidth = 0.45))) +
+  theme_bw(base_size = 8) + theme(panel.grid.minor = element_blank(), legend.position = "right",
+    legend.key.width = unit(0.9, "cm"), legend.key.height = unit(0.32, "cm"), legend.margin = margin(0,0,0,0),
     plot.tag = element_text(face = "bold", size = 10))
-fig <- (wrap_elements(full = top) / gplot) + plot_layout(heights = c(3.1, 2.05))
-ggsave(paste0(OUTB, ".png"), fig, width = 7.26, height = 5.7, dpi = 300)
-ggsave(paste0(OUTB, ".pdf"), fig, width = 7.26, height = 5.7, device = cairo_pdf)
+saveRDS(list(A = pA, B = pB, C = pC, D = gplot), OUTB)
 save_tables <- function(key, suffix) {
   tbl <- rbind(data.frame(scenario = "A", a[[key]]), data.frame(scenario = "B", b[[key]]))
   write.csv(tbl, file.path(TABD, paste0(PFX, suffix)), row.names = FALSE)
@@ -139,22 +131,3 @@ save_tables("runs", "_panelA_per_run.csv")
 save_tables("rates", "_panelBC_rates.csv")
 save_tables("summary", "_summary_by_method.csv")
 
-# Fig. S10: all predictors on the same y scale. Lines join bin means.
-allcurves$x <- ifelse(allcurves$measure == "sites_all4",
-                      log10(allcurves$median_x), 100 * allcurves$median_x)
-allcurves$measure <- factor(allcurves$measure,
-    levels=c("individual", "missing_mean", "missing_max", "fraction_all4", "sites_all4"),
-    labels=c("Individual\nmissing (%)", "Mean\nmissing (%)", "Maximum\nmissing (%)",
-             "Shared\nSNPs (%)", "Shared SNPs\n(log10 count)"))
-comparison <- ggplot(allcurves, aes(x, mae_e4, color=series, shape=series)) +
-    facet_grid(group ~ measure, scales="free_x") +
-    geom_line(linewidth=0.48) + geom_point(size=1.45) +
-    scale_y_log10(breaks=c(0.5,1,2,5,10,20)) + scale_x_continuous(n.breaks=4) +
-    scale_colour_manual(values=pal) +
-    labs(x=NULL, y=expression("Mean absolute error in"~F[4]~(10^-4)), colour=NULL, shape=NULL) +
-    theme_bw(base_size=9) +
-    theme(panel.grid.minor=element_blank(), strip.background=element_blank(),
-          strip.text=element_text(face="bold"), legend.position="bottom",
-          legend.key.width=unit(0.38,"cm"), legend.text=element_text(size=8))
-ggsave(paste0(ARGS[6], ".pdf"), comparison, width=7.25, height=5.7, device=cairo_pdf)
-ggsave(paste0(ARGS[6], ".png"), comparison, width=7.25, height=5.7, dpi=300)
