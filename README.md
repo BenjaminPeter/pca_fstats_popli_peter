@@ -41,5 +41,5 @@ Python 3.10.22, Snakemake 7.32.4, msprime 1.4.0, tskit 1.0.1, NumPy 2.2.6, panda
 Code (`pipeline/`): MIT licence. Results, intermediate files, data notes and figures: CC BY 4.0. See `LICENSE`. The AADR itself is CC0 1.0.
 
 ## Citation
-Please cite the paper and this deposit: doi:10.5281/zenodo.25134325 (https://doi.org/10.5281/zenodo.25134325, all versions; see `CITATION.cff`).
+Please cite the paper and this deposit: doi:10.5281/zenodo.25398623 (https://doi.org/10.5281/zenodo.25398623, version 1.1; see `CITATION.cff`).
 Code repository: https://github.com/BenjaminPeter/pca_fstats_popli_peter

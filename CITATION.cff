@@ -12,10 +12,10 @@ authors:
     orcid: "https://orcid.org/0000-0003-2526-8081"
     affiliation: "Max-Planck Institute for Evolutionary Anthropology, Leipzig, Germany; University of California, Los Angeles, CA, USA"
 version: "1.1"
-doi: "10.5281/zenodo.25134325"
+doi: "10.5281/zenodo.25398623"
 date-released: "2026-12-18"
 license: [MIT, CC-BY-4.0]
-url: "https://doi.org/10.5281/zenodo.25134325"
+url: "https://doi.org/10.5281/zenodo.25398623"
 repository-code: "https://github.com/BenjaminPeter/pca_fstats_popli_peter"
 keywords: [population structure, principal component analysis, F-statistics, ancient DNA, Snakemake]
 preferred-citation:
